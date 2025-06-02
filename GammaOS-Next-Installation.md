@@ -1,4 +1,4 @@
-## Anbernic RG556 / RG-CUBE / RG406H / RG406V
+# Anbernic RG556 / RG-CUBE / RG406H / RG406V
 
 <details>
 <summary>Installation Video Guide</summary>
