@@ -1,12 +1,15 @@
-# Anbernic RG556 / RG-CUBE / RG406H / RG406V
+## Anbernic RG556 / RG-CUBE / RG406H / RG406V
 
 <details>
-<summary>Installation Instructions (click to expand)</summary>
+<summary>Installation Video Guide</summary>
 
-### Installation Video Guide
 - [GammaOS Next - Installation Guide for Anbernic T820 Devices](https://www.youtube.com/watch?v=4Ry6ly0BOs4)
 
-## Prerequisites (Windows Only)
+</details>
+
+<details>
+<summary>Prerequisites (Windows Only)</summary>
+
 > **Note:** Unlocking the bootloader will factory-reset (wipe) your device.  
 > **Note:** Installing GammaOS will wipe your device if your bootloader is already unlocked.
 
@@ -20,18 +23,20 @@
    - Download the UnisocTools.7z flashing toolkit from the release page (https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.0.0-T820).  
    - Extract the UnisocTools folder from the archive; you’ll find subfolders for drivers, bootloader unlock, and the flashing utility (`ResearchDownload.exe`).
 
----
+</details>
 
-## Step 1: Install USB Drivers
+<details>
+<summary>Step 1: Install USB Drivers</summary>
 
 1. Open the UnisocTools folder and navigate to the **UnisocDrivers** subfolder.  
 2. Run the driver installer (e.g., `DPInst64.exe` or whichever installer is provided) to install UniSoc/Spreadtrum USB drivers.  
    - On Windows 11, the Windows 10 driver package works fine.  
    - After installation, you should see UniSoc-related drivers listed in Device Manager once a device is connected in bootloader mode.
 
----
+</details>
 
-## Step 2: Unlock the Bootloader
+<details>
+<summary>Step 2: Unlock the Bootloader</summary>
 
 1. Power off your Anbernic device completely, ensure there is no USB cable connected.  
 2. In the extracted UnisocTools/UnlockBootloader folder, open the **UnlockBootloader.bat** script.  
@@ -40,9 +45,10 @@
 5. The Unlock Bootloader tool will send the necessary commands; the device screen will show text indicating the bootloader is being unlocked. You can now let go of the Back button.  
 6. Wait until you see a confirmation message on the device (e.g., “INFO: LOCK FLAG IS: UNLOCK!!!”). Now disconnect the USB cable and ensure the device is powered off.
 
----
+</details>
 
-## Step 3: Prepare the Firmware Archive
+<details>
+<summary>Step 3: Prepare the Firmware Archive</summary>
 
 1. Download the GammaOS Next split archive files (e.g.:  
    - `RG_406H_GammaOS_Next_Full_v1.7z.001`  
@@ -52,9 +58,10 @@
 2. Right-click on the `.7z.001` file and choose “7-Zip → Extract Here”. Enter the Patreon password when prompted.  
 3. 7-Zip will automatically combine and extract all parts, producing a `.pac` file.
 
----
+</details>
 
-## Step 4: Flash the Firmware
+<details>
+<summary>Step 4: Flash the Firmware</summary>
 
 1. In the UnisocTools/SPRD_Download_Tool folder, locate and run `ResearchDownload.exe` (or the equivalent “SPD Flash Tool”).  
 2. In the Flash Tool window, click **Load Packet** (or the folder icon).  
@@ -67,18 +74,20 @@
 9. Once flashing completes, the tool will show a “Passed” or “OK” or “Reset” status. The device will automatically reboot and perform an internal format (factory reset). Disconnect your USB cable after this point.  
 10. Let the device finish formatting and then reboot. It will boot into GammaOS Next on its first launch, which can take up to 2–3 minutes as it initializes.
 
----
+</details>
 
-## Step 5: Initial Setup
+<details>
+<summary>Step 5: Initial Setup</summary>
 
 1. **First Boot** takes a bit longer—be patient while Android sets up file systems and initial configurations.  
 2. If you installed the **Full (with Google Services)** build, follow the on-screen prompts to sign into your Google account or skip it.  
 3. After Google setup (or skipping), GammaOS Next will run a brief configuration phase, installing key apps (RetroArch, Flycast, Daijisho, etc.).  
 4. Once that completes, you’ll land on the GammaOS Next home screen. Congratulations—your device is now running the new firmware!
 
----
+</details>
 
-## Troubleshooting Tips
+<details>
+<summary>Troubleshooting Tips</summary>
 
 - If the flash tool fails to detect your device, verify:  
   - USB drivers were installed correctly.  
@@ -92,9 +101,10 @@
 
 You’re all set—enjoy exploring GammaOS Next on your Anbernic T820 device! If you encounter any issues or have feedback, let me know on Discord or GitHub.
 
----
+</details>
 
-## Stock Firmware (Optional)
+<details>
+<summary>Stock Firmware (Optional)</summary>
 
 Flashed using the same instructions as GammaOS Next:
 
