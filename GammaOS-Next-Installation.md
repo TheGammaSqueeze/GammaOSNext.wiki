@@ -117,3 +117,102 @@ To fix OTAs after flashing stock again:
 - https://github.com/TheGammaSqueeze/Bootloader_Unlock_Anbernic_T820/commit/e5f7dfc160c819460d095a83baec8bf81689af1b
 
 </details>
+
+## KTPocket KT-R1
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+</details>
+
+<details>
+<summary>Prerequisites</summary>
+
+- **Grab your release**
+   - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.0.0-KTR1
+
+- **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You’ll need it to combine and extract the `.7z.001/.002/.003` files.
+   - Extract the release, open the 7z.001 file and extract all files into a folder. Enter a password when prompted.
+
+- **ADB & Fastboot tools**  
+  - Install ADB/Fastboot on your PC:
+    - **Windows:** use the Universal ADB Driver installer in `MTK_USB_DRIVER/ADB-and-Fastboot++_v1.1.1.msi`.  
+    - **macOS:**  
+      ```bash
+      brew update
+      brew install android-platform-tools
+      ```  
+    - **Linux:** distro-specific; e.g. Arch via `android-sdk-platform-tools` from AUR or Garuda with  
+      ```bash
+      sudo pacman -Syu android-sdk-platform-tools
+      ```
+
+- **USB drivers (Windows only)**  
+  1. Install Mediatek drivers: run `Mediatek_Driver_Auto-Installer_5.1632.00.exe` from the `MTK_USB_DRIVER` folder. 
+  2. Install UniSoc drivers: run `DPInst64.exe` from the `MTK_USB_DRIVER/UnisocDrivers/Win*` folder. 
+
+- **On the KT-R1 itself**  
+  - Enable **USB debugging** and **OEM unlocking** in Developer Options (Settings → About → tap Build Number seven times → back to Settings → Developer options).
+</details>
+
+<details>
+<summary>Step 1: Unlock the Bootloader</summary>
+
+1. Connect your KT-R1 via USB.  
+2. In a terminal, run:
+   ```bash
+   adb reboot bootloader
+   fastboot flashing unlock
+   ```  
+3. When prompted on the device, press **Volume Up** within 3 seconds to confirm.  
+4. Wait for the unlock to complete (you’ll see confirmation in the terminal).
+</details>
+
+<details>
+<summary>Step 2: Flash the Firmware</summary>
+
+1. Close any other ADB/fastboot windows.  
+2. Open a terminal (or double-click the `.bat`) in the extracted GammaOS folder.  
+3. Run the Flash script:
+   - **Windows:** double-click `FlashPartitions.bat`  
+   - **macOS/Linux:**  
+     ```bash
+     sh FlashPartitions.sh
+     ```  
+   (this can take up to 10 minutes)  
+4. Next, factory-reset user data (SKIP THIS IF YOU ARE UPGRADING FROM GAMMAOS V1.5.1):
+   - **Windows:** double-click `EraseUserData.bat`  
+   - **macOS/Linux:**  
+     ```bash
+     sh EraseUserData.sh
+     ```  
+5. When it finishes, press the **Power** button once to reboot.
+</details>
+
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- **Flashing fails to start/detect**  
+  - Re-install USB drivers and confirm `fastboot devices` shows your KT-R1.  
+- **Device gets stuck in bootloader**  
+  - Re-run unlock (Step 2) and then flash again (Step 4).  
+- **Other errors**  
+  - Provide full logs on the GitHub Issues page or in the KTPocket Discord.
+</details>
+
+<details>
+<summary>Stock Firmware (Optional)</summary>
+
+1. Download the stock KT-R1 firmware ZIP:  
+   https://drive.google.com/file/d/1SD--Ns0wbqkyk8FqrhD4hCi8Jgj3Sspy/view?usp=sharing  
+2. Extract it and install Mediatek drivers as above.  
+3. Run **SPFlashToolV6.exe** from the `SP_Flash_Tool_V6` folder.  
+4. Under **Download-XML**, point to:  
+   `G98_230726/download_agent/flash.xml`  
+5. Set “Download” and ensure **Auto Reboot** is ticked.  
+6. Click **Download**, then plug in your KT-R1 while holding **Power**.  
+7. When complete, it will reboot into stock OS.
+</details>
