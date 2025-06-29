@@ -316,3 +316,69 @@ To fix OTAs after flashing stock again:
 6. Click **Download**, then plug in your ZPG A1 Unicorn while holding **Power**.  
 7. When complete, it will reboot into stock OS.
 </details>
+
+## GameMT E6 Max
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+</details>
+
+<details>
+<summary>Prerequisites (Windows Only)</summary>
+
+- **Grab your release**  
+  - Download the GammaOS Next archive for E6 Max from the GitHub release page.
+
+- **7-Zip (or similar)**  
+  - Install 7-Zip (or another archive tool) to extract the split `.7z.001/.002/...` files.
+  - Extract the contents into a single folder.
+
+- **Tools Folder**  
+  - In the extracted archive, open the **tools** folder and install **every** application it contains (PhoenixSuit, USB drivers, ADB-Fastboot, etc.).  
+  - 👉 Installing these in advance is crucial before any flashing or unlocking steps.
+</details>
+
+<details>
+<summary>Step 1: Enable Developer Options & USB Debugging</summary>
+
+1. On the E6 Max, go to **Settings → About phone** → tap **Build Number** seven times to unlock Developer Options.  
+2. Back in **Settings → Developer options**, enable **USB debugging** and **OEM unlocking**.
+</details>
+
+<details>
+<summary>Step 2: Unlock the Bootloader</summary>
+
+> **Warning:** If you skip this step, flashing will brick your device.
+
+1. Connect the E6 Max to your PC via USB.  
+2. Open a command prompt in your ADB/Fastboot folder and run:
+   ```bash
+   adb reboot bootloader
+   fastboot oem unlock
+   fastboot reboot
+   ```
+3. Once it reboots back into stock Android, proceed to the next step.
+</details>
+
+<details>
+<summary>Step 3: Flash GammaOS Next with PhoenixSuit</summary>
+
+1. Launch **PhoenixSuit** (installed from the tools folder).  
+2. Click the **Firmware** tab.  
+3. Browse and select the **GammaOS Next `.img`** file for E6 Max.  
+4. Ensure **“Wipe data”** (or similar) is **checked**.  
+5. Press **Upgrade**.  
+6. The device will reboot and PhoenixSuit will flash GammaOS Next automatically.
+</details>
+
+<details>
+<summary>Troubleshooting & Unbricking</summary>
+
+- **Bootloader must be unlocked first** or the E6 Max will not accept the flash and will brick.  
+- **To unbrick**, download the factory firmware from MediaFire:  
+  https://www.mediafire.com/folder/ls6845sgcg1gd/E6Max  
+  then flash it the same way (use PhoenixSuit → Firmware → select stock `.img` → Upgrade).  
+- All other flashing steps mirror the GammaOS Next instructions above.
+</details>
