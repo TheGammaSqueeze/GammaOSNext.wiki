@@ -372,7 +372,7 @@ To fix OTAs after flashing stock again:
 5. Press **Upgrade**.  
 6. The device will reboot and PhoenixSuit will flash GammaOS Next automatically.
 
-# NOTE: If you flashed the Full version of GammaOS Next, there is a bug in Google Services that will disable the wifi on first setup. Do not connect to wifi on first setup to avoid this issue. I still recommend using the Lite version for this device. 
+### NOTE: If you flashed the Full version of GammaOS Next, there is a bug in Google Services that will disable the wifi on first setup. Do not connect to wifi on first setup to avoid this issue. I still recommend using the Lite version for this device. 
 </details>
 
 <details>
