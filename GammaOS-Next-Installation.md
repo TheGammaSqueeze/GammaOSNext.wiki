@@ -486,7 +486,7 @@ Grab it from here and follow the instructions: https://drive.google.com/drive/fo
   1. Install Mediatek drivers: run `Mediatek_Driver_Auto-Installer_5.1632.00.exe` from the `MTK_USB_DRIVER` folder. 
   2. Install UniSoc drivers: run `DPInst64.exe` from the `MTK_USB_DRIVER/UnisocDrivers/Win*` folder. 
 
-- **On the Retroid Pocket 4 Pro**  
+- **On the AYANEO Pocket Micro**  
   - Enable **USB debugging** and **OEM unlocking** in Developer Options (Settings → About → tap Build Number seven times → back to Settings → Developer options).
 </details>
 
