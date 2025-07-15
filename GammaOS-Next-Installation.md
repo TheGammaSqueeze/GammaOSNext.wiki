@@ -561,8 +561,6 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 </details>
 
 <details>
-
-<details>
 <summary>Step 1: Flash the Firmware</summary>
 
 1. Open a terminal (or double-click the `.bat`) in the extracted GammaOS folder.  
