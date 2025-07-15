@@ -522,7 +522,7 @@ Grab it from here and follow the instructions: https://drive.google.com/drive/fo
 <summary>Troubleshooting Tips</summary>
 
 - **Flashing fails to start/detect**  
-  - Re-install USB drivers and confirm `fastboot devices` shows your RP4 Pro.  
+  - Re-install USB drivers and confirm `fastboot devices` shows your device.  
 - **Device gets stuck in bootloader**  
   - Re-run unlock (Step 2) and then flash again (Step 4).  
 - **Other errors**  
@@ -532,4 +532,60 @@ Grab it from here and follow the instructions: https://drive.google.com/drive/fo
 <details>
 <summary>Stock Firmware (Optional)</summary>
 Grab it from here and follow the instructions: https://drive.google.com/file/d/1KPpVTWkue0KbxrzvCuRpUPOFeTn5LWHI/view
+</details>
+
+## Retroid Pocket Classic
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+</details>
+
+<details>
+<summary>Prerequisites</summary>
+
+- **Grab your release**
+   - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.0.0-RETROIDPOCKETCLASSIC
+
+- **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You’ll need it to combine and extract the `.7z.001/.002/.003` files.
+   - Extract the release, open the 7z.001 file and extract all files into a folder. Enter a password when prompted.
+
+- **ADB & Fastboot tools**  
+  - Install ADB/Fastboot on your PC:
+    - **Windows:** use the Universal ADB Driver installer from here: https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases.  
+
+- **On the Retroid Pocket Classic**  
+  - Enable **USB debugging** and **OEM unlocking** in Developer Options (Settings → About → tap Build Number seven times → back to Settings → Developer options).
+</details>
+
+<details>
+
+<details>
+<summary>Step 1: Flash the Firmware</summary>
+
+1. Open a terminal (or double-click the `.bat`) in the extracted GammaOS folder.  
+2. Run the Flash script:
+   - **Windows:** double-click `FlashPartitions.bat`  
+   (this can take up to 10 minutes)  
+3. Next, factory-reset user data:
+   - **Windows:** double-click `EraseUserData.bat`  
+
+4. When it finishes, press the **Power** button once to reboot.
+</details>
+
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- **Flashing fails to start/detect**  
+  - Re-install USB drivers and confirm `fastboot devices` shows your device.
+- **Other errors**  
+  - Provide full logs on the GitHub Issues page.
+</details>
+
+<details>
+<summary>Stock Firmware (Optional)</summary>
+Grab it from here and follow the instructions: https://drive.google.com/file/d/1SiLCAjCuVeweJdX1F3korIZJUU6_EvyQ/view?usp=sharing
 </details>
