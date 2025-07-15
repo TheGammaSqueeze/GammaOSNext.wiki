@@ -385,3 +385,77 @@ To fix OTAs after flashing stock again:
   then flash it the same way (use PhoenixSuit → Firmware → select stock `.img` → Upgrade).  
 - All other flashing steps mirror the GammaOS Next instructions above.
 </details>
+
+## Retroid Pocket 4 Pro
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+</details>
+
+<details>
+<summary>Prerequisites</summary>
+
+- **Grab your release**
+   - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.0.0-RETROIDPOCKET4PRO
+
+- **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You’ll need it to combine and extract the `.7z.001/.002/.003` files.
+   - Extract the release, open the 7z.001 file and extract all files into a folder. Enter a password when prompted.
+
+- **ADB & Fastboot tools**  
+  - Install ADB/Fastboot on your PC:
+    - **Windows:** use the Universal ADB Driver installer in `MTK_USB_DRIVER/ADB-and-Fastboot++_v1.1.1.msi`.  
+
+- **USB drivers (Windows only)**  
+  1. Install Mediatek drivers: run `Mediatek_Driver_Auto-Installer_5.1632.00.exe` from the `MTK_USB_DRIVER` folder. 
+  2. Install UniSoc drivers: run `DPInst64.exe` from the `MTK_USB_DRIVER/UnisocDrivers/Win*` folder. 
+
+- **On the Retroid Pocket 4 Pro**  
+  - Enable **USB debugging** and **OEM unlocking** in Developer Options (Settings → About → tap Build Number seven times → back to Settings → Developer options).
+</details>
+
+<details>
+<summary>Step 1: Unlock the Bootloader</summary>
+
+1. Connect your Retroid Pocket 4 Pro via USB.  
+2. In a terminal, run:
+   ```bash
+   adb reboot bootloader
+   fastboot flashing unlock
+   ```  
+3. When prompted on the device, press **Volume Up** within 3 seconds to confirm.  
+4. Wait for the unlock to complete (you’ll see confirmation in the terminal).
+</details>
+
+<details>
+<summary>Step 2: Flash the Firmware</summary>
+
+1. Close any other ADB/fastboot windows.  
+2. Open a terminal (or double-click the `.bat`) in the extracted GammaOS folder.  
+3. Run the Flash script:
+   - **Windows:** double-click `FlashPartitions.bat`  
+   (this can take up to 10 minutes)  
+4. Next, factory-reset user data:
+   - **Windows:** double-click `EraseUserData.bat`  
+
+5. When it finishes, press the **Power** button once to reboot.
+</details>
+
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- **Flashing fails to start/detect**  
+  - Re-install USB drivers and confirm `fastboot devices` shows your RP4 Pro.  
+- **Device gets stuck in bootloader**  
+  - Re-run unlock (Step 2) and then flash again (Step 4).  
+- **Other errors**  
+  - Provide full logs on the GitHub Issues page.
+</details>
+
+<details>
+<summary>Stock Firmware (Optional)</summary>
+Grab it from here and follow the instructions: https://drive.google.com/drive/folders/1a3IEytHEBHXsptg0ZW3Ry6A2YOisiAke
+</details>
