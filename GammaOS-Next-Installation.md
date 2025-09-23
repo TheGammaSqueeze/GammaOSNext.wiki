@@ -539,7 +539,8 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 <details>
 <summary>Installation Video Guide</summary>
 
-- _No video guide available at this time._
+- [GammaOS Next: Retroid Pocket Classic Install Guide ](https://www.youtube.com/watch?v=iD6kY9TB-7U)
+- Special thanks to https://www.youtube.com/@TeamRetrogue for the guide!
 </details>
 
 <details>
@@ -555,6 +556,7 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 - **ADB & Fastboot tools**  
   - Install ADB/Fastboot on your PC:
     - **Windows:** use the Universal ADB Driver installer from here: https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases.  
+    - **Windows:** Also install this USB driver https://developer.android.com/studio/run/win-usb
 
 - **On the Retroid Pocket Classic**  
   - Enable **USB debugging** and **OEM unlocking** in Developer Options (Settings → About → tap Build Number seven times → back to Settings → Developer options).
