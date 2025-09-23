@@ -26,6 +26,10 @@
    - Download the UnisocTools.7z flashing toolkit from the release page (https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.0.0-T820).  
    - Extract the UnisocTools folder from the archive; you’ll find subfolders for drivers, bootloader unlock, and the flashing utility (`ResearchDownload.exe`).
 
+4. **Install Latest Microsoft Visual C++ Redistributable version**
+   - https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version
+   - Install both x86 and x64.
+
 </details>
 
 <details>
