@@ -3,6 +3,9 @@
 <details>
 <summary>Installation Video Guide</summary>
 
+- [GammaOS Next on Anbernic RG406V: Installation Guide](https://www.youtube.com/watch?v=t1NIcY_LKMg)
+ by [eightiesjapan](https://www.youtube.com/@eightiesjapan)
+- [GammaOS Next is here for the Anbernic RG556, RG406H, RG406V and RG Cube!](https://www.youtube.com/watch?v=X3bgZf3mhzU) by [Joey's Retro Handhelds](https://www.youtube.com/@JoeysRetroHandhelds)
 - [GammaOS Next - Installation Guide for Anbernic T820 Devices](https://www.youtube.com/watch?v=4Ry6ly0BOs4)
 
 </details>
