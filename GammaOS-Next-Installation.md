@@ -596,3 +596,133 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 <summary>Stock Firmware (Optional)</summary>
 Grab it from here and follow the instructions: https://drive.google.com/file/d/1SiLCAjCuVeweJdX1F3korIZJUU6_EvyQ/view?usp=sharing
 </details>
+
+## MANGMI Air X
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+</details>
+
+<details>
+<summary>Prerequisites (Windows Only)</summary>
+
+- **Grab your release**  
+  - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.1.0-MANGMIAIRX  
+  Full and Lite builds are available.  
+  - **Full** includes Google Apps and Play Services.  
+  - **Lite** is leaner, faster, and contains no Google services.
+
+- **7-Zip**  
+  - Install 7-Zip (or another archive tool capable of extracting split archives).  
+  - Extract the release by opening the `.7z.001` file. Enter the Patreon password when prompted.  
+  - Extraction will produce the firmware folder containing the QFIL-compatible files (`prog_firehose_ddr.elf`, `rawprogram_unsparse0.xml`, `patch0.xml`, etc.).
+
+- **Qualcomm USB Drivers**  
+  - Install the Qualcomm USB drivers:  
+    https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.0-MANGMIAIRX/Qualcomm_USB_Driver_v1.0.10061.1.zip
+
+- **QPST (includes QFIL)**  
+  - Install QPST from the package below. QFIL is included in this bundle:  
+    https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.0-MANGMIAIRX/qpst.win.2.7_installer_00495.1.zip
+
+> **Note:** Flashing GammaOS Next or stock firmware will wipe all user data. Back up your files before proceeding.
+
+</details>
+
+<details>
+<summary>Step 1: Prepare the Device and Enter EDL Mode</summary>
+
+1. **Power off the Mangmi Air X completely.**  
+   Ensure no USB cables are connected.
+
+2. **Enter EDL mode:**  
+   - Hold **Volume Down + Volume Up together**.  
+   - While continuing to hold both buttons, **insert the USB cable**.  
+   - Keep holding until the device enumerates in Windows as  
+     **Qualcomm HS-USB QDLoader 9008**.
+
+3. If it does not appear as a QDLoader device, repeat the process ensuring:  
+   - Device was off  
+   - Buttons were held before cable insertion  
+   - Drivers are installed properly  
+
+</details>
+
+<details>
+<summary>Step 2: Launch QFIL and Load the Firmware</summary>
+
+1. Open **QFIL** from the QPST installation folder.
+
+2. Click **Select Port**.  
+   - Choose the entry that shows **Qualcomm HS-USB QDLoader 9008**.  
+   - If no port appears, return to Step 1 and confirm the device is in EDL mode.
+
+3. Ensure **Flat Build** is selected.
+
+4. In **Select Programmer**, click **Browse** and choose:  
+   - `prog_firehose_ddr.elf` inside the extracted firmware folder.
+
+5. In **Select Flat Build**, click the Load XML button, select the following files from the same firmware folder.  
+   QFIL will automatically prompt:  
+   - `rawprogram_unsparse0.xml`  
+   - `patch0.xml`
+
+6. Open **Configuration → FireHose Configuration** and set:  
+   - **Device Type:** `emmc`  
+   - **Validation Mode:** `0 - No Validation`  
+   - **Reset After Download:** checked  
+   - Leave other values at default.
+
+Your QFIL settings should match the reference screenshots.
+<img width="799" height="441" alt="image" src="https://github.com/user-attachments/assets/9c6d9699-697e-40f8-8792-addfdeeed8d6" />
+<img width="494" height="89" alt="image" src="https://github.com/user-attachments/assets/366e3ee1-a2bc-478b-a249-331b9460fc8e" />
+<img width="751" height="395" alt="image" src="https://github.com/user-attachments/assets/0fb718aa-352f-4213-9fd9-35e0ec14e43a" />
+
+</details>
+
+<details>
+<summary>Step 3: Flash the Firmware</summary>
+
+1. Confirm the correct **QDLoader 9008** port is still selected in QFIL.  
+2. Click **Download**.  
+3. QFIL will immediately begin flashing once the device is detected.  
+4. Wait for **Download Succeeded**.  
+5. The device will reboot automatically. First boot may take several minutes.
+
+These steps are identical for both GammaOS Next and stock firmware.
+
+</details>
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- **No QDLoader port appears:**  
+  - Reinstall Qualcomm drivers  
+  - Use a different USB cable or port  
+  - Hold both volume buttons before inserting the cable  
+  - Ensure the device is completely powered off
+
+- **Flashing fails or errors shown:**  
+  - Restart the PC  
+  - Reinstall drivers  
+  - Verify the correct files (`prog_firehose_ddr.elf`, rawprogram XML, patch XML)
+
+- **Device stuck on boot:**  
+  - Reflash the firmware  
+  - Ensure you used the correct Full or Lite build
+
+If issues persist, open a GitHub Issue and include screenshots or QFIL logs.
+
+</details>
+
+<details>
+<summary>Stock Firmware (Optional)</summary>
+
+Stock firmware (no password required):  
+https://drive.google.com/file/d/1WvY9WxQdlHmge1ktiVhHm7hCD2FWzPIs/view?usp=sharing
+
+Flash using the same QFIL procedure described above.
+
+</details>
