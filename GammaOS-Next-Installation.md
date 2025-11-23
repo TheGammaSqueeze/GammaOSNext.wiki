@@ -873,7 +873,7 @@ You should now see fastbootd at the top of the screen on the device.
 > This step will completely erase your existing installation (stock, GammaOS v1.5.1, or any other ROM).  
 > There is no in-place upgrade from GammaOS v1.5.1 to GammaOS Next.
 
-1. Ensure your device is in fastbootd mode and connected via USB.  
+1. Ensure your device is in fastbootd mode and connected via USB. Use the command `fastboot reboot fastboot` or `adb reboot fastboot` to get into this mode. You will know you are in the right mode when your device shows `fastbootd` in large red text in screen.
 2. Close any other terminal or command prompt windows that might be using ADB/Fastboot.  
 3. Navigate to the extracted GammaOS Next firmware folder.  
 4. Run the Flash script:
