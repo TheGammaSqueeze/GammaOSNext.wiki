@@ -726,3 +726,230 @@ https://drive.google.com/file/d/1WvY9WxQdlHmge1ktiVhHm7hCD2FWzPIs/view?usp=shari
 Flash using the same QFIL procedure described above.
 
 </details>
+
+## Anbernic RG405M / RG405V / RG505
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._  
+  Existing videos for GammaOS v1.5.1 (Android 12) are not applicable to GammaOS Next (Android 14).
+
+</details>
+
+<details>
+<summary>Prerequisites</summary>
+
+> **Note:** This is a **fresh install only**. There is **no upgrade path** from GammaOS v1.5.1 (Android 12) or stock.  
+> **Note:** Installing GammaOS Next will wipe your device, regardless of whether the bootloader is already unlocked.
+
+1. **Patreon Password**  
+   - If you’re a Patreon supporter, obtain the GammaOS Next password from the Patreon post itself (https://www.patreon.com/GammaOS). The release is locked behind that password until it goes public.
+
+2. **GammaOS Next Release (T618)**  
+   - Grab your release here:  
+     - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.1.0-ANBERNICT618  
+   - Choose the correct build for your device and edition:
+     - **RG405M Full**  
+       - RG405M_GammaOSNext_Full_v1.1.7z.001  
+       - RG405M_GammaOSNext_Full_v1.1.7z.002  
+       - RG405M_GammaOSNext_Full_v1.1.7z.003  
+       - RG405M_GammaOSNext_Full_v1.1.7z.004  
+       - RG405M_GammaOSNext_Full_v1.1.7z.005  
+       - RG405M_GammaOSNext_Full_v1.1.7z.006  
+     - **RG405M Lite**  
+       - RG405M_GammaOSNext_Lite_v1.1.7z.001  
+       - RG405M_GammaOSNext_Lite_v1.1.7z.002  
+       - RG405M_GammaOSNext_Lite_v1.1.7z.003  
+       - RG405M_GammaOSNext_Lite_v1.1.7z.004  
+       - RG405M_GammaOSNext_Lite_v1.1.7z.005  
+     - **RG405V Full**  
+       - RG405V_GammaOSNext_Full_v1.1.7z.001  
+       - RG405V_GammaOSNext_Full_v1.1.7z.002  
+       - RG405V_GammaOSNext_Full_v1.1.7z.003  
+       - RG405V_GammaOSNext_Full_v1.1.7z.004  
+       - RG405V_GammaOSNext_Full_v1.1.7z.005  
+       - RG405V_GammaOSNext_Full_v1.1.7z.006  
+     - **RG405V Lite**  
+       - RG405V_GammaOSNext_Lite_v1.1.7z.001  
+       - RG405V_GammaOSNext_Lite_v1.1.7z.002  
+       - RG405V_GammaOSNext_Lite_v1.1.7z.003  
+       - RG405V_GammaOSNext_Lite_v1.1.7z.004  
+       - RG405V_GammaOSNext_Lite_v1.1.7z.005  
+     - **RG505 Full**  
+       - RG505_GammaOSNext_Full_v1.1.7z.001  
+       - RG505_GammaOSNext_Full_v1.1.7z.002  
+       - RG505_GammaOSNext_Full_v1.1.7z.003  
+       - RG505_GammaOSNext_Full_v1.1.7z.004  
+       - RG505_GammaOSNext_Full_v1.1.7z.005  
+       - RG505_GammaOSNext_Full_v1.1.7z.006  
+     - **RG505 Lite**  
+       - RG505_GammaOSNext_Lite_v1.1.7z.001  
+       - RG505_GammaOSNext_Lite_v1.1.7z.002  
+       - RG505_GammaOSNext_Lite_v1.1.7z.003  
+       - RG505_GammaOSNext_Lite_v1.1.7z.004  
+       - RG505_GammaOSNext_Lite_v1.1.7z.005  
+   - Full includes Google Apps. Lite is recommended for maximum performance and battery life.
+
+3. **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You’ll need it to combine and extract the `.7z.001/.002/.003/...` files.
+
+4. **ADB & Fastboot tools**  
+   - **Windows:** use the Universal ADB Driver installer:  
+     https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases  
+     After installing, reboot your PC.  
+   - **macOS:** install via Homebrew (android-platform-tools).  
+   - **Linux:** install platform-tools via your distribution (for example, android-sdk-platform-tools).
+
+5. **Unisoc USB Drivers (Windows only)**  
+   - Install the Unisoc USB drivers contained in the release (`UnisocDrivers/DPInst64.exe`).
+
+6. **On the device (RG405M / RG405V / RG505)**  
+   - Enable **USB debugging** in Developer Options.  
+   - Remove any microSD card before proceeding to avoid issues entering fastboot/fastbootd.
+
+</details>
+
+<details>
+<summary>Step 1: Install USB Drivers (Windows Only)</summary>
+
+1. Open the `UnisocDrivers` folder provided with your GammaOS Next release.  
+2. Run `DPInst64.exe` (or the appropriate installer for your OS version).  
+3. After installation, when you connect the device in fastboot or fastbootd mode, Windows Device Manager should show the correct Unisoc/Android interface without warning icons.
+
+</details>
+
+<details>
+<summary>Step 2: Unlock the Bootloader (Skip if already unlocked)</summary>
+
+> **Important:** Unlocking the bootloader will factory-reset (wipe) your device.  
+> **Skip this step** if you already see the message  
+> “INFO: LOCK FLAG IS : UNLOCK!!!” briefly when the device boots. In that case, your bootloader is already unlocked.
+
+1. Connect your device to the PC while booted into Android.  
+2. In a terminal or command prompt, run `adb reboot bootloader`.  
+   - The device will reboot and display fastboot mode next to the Anbernic logo.
+
+**Option A: Chrome-based unlock (recommended for most users)**  
+
+3. Open Google Chrome and visit:  
+   https://thegammasqueeze.github.io/subut-rehost/  
+4. Click Connect, then select the fastboot device and confirm.  
+5. Click Unlock.  
+6. On the device prompt:  
+   - Do not press Volume Down.  
+   - Press the Home / Back button to confirm unlock.  
+7. Wait for the “Unlock bootloader success!” message on the device.  
+8. Close the Chrome page.  
+9. In your terminal/command prompt, run `fastboot reboot fastboot` to reboot directly into fastbootd.
+
+**Option B: Python unisoc-unlock (Linux/macOS or advanced users)**  
+
+3. Install the tool with `pip3 install unisoc-unlock`.  
+4. From fastboot mode, run `python3 -m unisoc_unlock`.  
+5. Confirm on the device using the Home / Back button (not Volume Down).  
+6. After “Unlock bootloader success!”, run `fastboot reboot fastboot` to enter fastbootd.
+
+You should now see fastbootd at the top of the screen on the device.
+
+</details>
+
+<details>
+<summary>Step 3: Prepare the Firmware Archive</summary>
+
+1. Go to the release page:  
+   - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.1.0-ANBERNICT618  
+2. Download all split parts for your exact model and edition (for example, all RG405M_GammaOSNext_Full_v1.1.7z.00X files if you have an RG405M Full build).  
+3. Place all the `.7z.00X` files for your chosen build in the same folder.  
+4. Right-click the `.7z.001` file and choose “7-Zip → Extract Here”.  
+5. Enter the Patreon password when prompted.  
+6. 7-Zip will automatically combine all parts, producing a GammaOS Next firmware folder containing the flashing scripts (FlashPartitions.bat, FlashPartitions.sh, EraseUserData.bat, EraseUserData.sh, etc.).
+
+</details>
+
+<details>
+<summary>Step 4: Flash the Firmware (Fresh Install Only)</summary>
+
+> This step will completely erase your existing installation (stock, GammaOS v1.5.1, or any other ROM).  
+> There is no in-place upgrade from GammaOS v1.5.1 to GammaOS Next.
+
+1. Ensure your device is in fastbootd mode and connected via USB.  
+2. Close any other terminal or command prompt windows that might be using ADB/Fastboot.  
+3. Navigate to the extracted GammaOS Next firmware folder.  
+4. Run the Flash script:
+   - Windows: double-click FlashPartitions.bat  
+   - macOS/Linux: open a terminal in the folder and run `sh FlashPartitions.sh`  
+5. The script will detect the device, confirm connection, and then program all required partitions.  
+6. Flashing can take up to 10 minutes. Do not disconnect the cable or power off the device.
+
+When the script reports completion, leave the device connected for the next step.
+
+</details>
+
+<details>
+<summary>Step 5: Erase User Data (Mandatory)</summary>
+
+A full data wipe is required to ensure compatibility with the new Android 14 base and partition layout.
+
+1. In the same GammaOS Next firmware folder, run the erase script:
+   - Windows: double-click EraseUserData.bat  
+   - macOS/Linux: run `sh EraseUserData.sh`  
+2. This will factory-reset the device and prepare it for GammaOS Next.  
+3. The process can take several minutes; the script will indicate when it is complete.
+
+Once this step is finished, you can safely disconnect the USB cable.
+
+</details>
+
+<details>
+<summary>Step 6: Initial Boot and Setup</summary>
+
+1. Press the Power button once to reboot the device.  
+2. The first boot into GammaOS Next can take 1–3 minutes and may appear to hang at the Anbernic logo; this is normal while Android optimizes the system.  
+3. After boot completes:
+   - If you installed the Full build, follow the standard Android setup flow (you may sign into Google or skip).  
+   - The system will then run the GammaOS provisioning scripts (installing Daijisho, RetroArch, and other key components).  
+4. When provisioning is done, you will land on the GammaOS Next home screen.
+
+Your Anbernic T618 device is now running GammaOS Next.
+
+</details>
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- Device not detected by fastboot/fastbootd  
+  - Reinstall ADB/Fastboot and Unisoc drivers (Windows).  
+  - Use `fastboot devices` to check connectivity.  
+  - Try a different USB cable and port.
+
+- Flash script fails or hangs  
+  - Ensure no other fastboot instances are active.  
+  - Confirm you removed conflicting fastboot.exe outside the ADB++ path.  
+  - Re-extract the firmware archive in a new folder and run the scripts again.
+
+- Device stuck on boot logo after flashing  
+  - Re-run EraseUserData.bat or `sh EraseUserData.sh`.  
+  - Confirm you flashed the correct T618 build (correct device and edition).  
+  - If still stuck, consider restoring stock using the unbricker and then flashing GammaOS Next again.
+
+- Bootloader appears locked again  
+  - Unlocking should persist across stock and custom firmware flashes. If you no longer see “INFO: LOCK FLAG IS : UNLOCK!!!” on boot, repeat the bootloader unlock procedure.
+
+For persistent issues, open a GitHub Issue with your device model, exact build name, and logs/output from the flash scripts.
+
+</details>
+
+<details>
+<summary>Stock Firmware / Unbricking (Optional)</summary>
+
+If your device fails to boot or you want to return to stock:
+
+- RG405M unbricker: https://www.patreon.com/posts/anbernic-rg405m-81427437  
+- RG405V unbricker: https://drive.google.com/file/d/1idODOwE197mRHwMHDU_Y7bnAiWiackbN/view  
+- RG505 unbricker: https://drive.google.com/file/d/1WNildo8TZDW6L4tzY9SDEjL3NhPGg_gG/view  
+
+Use the provided unbricker tools (via UpgradeDownload.exe or equivalent) to restore stock.  
+Once back on stock with a known-good partition layout and unlocked bootloader, you can repeat the GammaOS Next flashing procedure from Step 2 onwards.
+
+</details>
