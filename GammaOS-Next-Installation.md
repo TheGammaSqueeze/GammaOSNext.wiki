@@ -609,15 +609,16 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 <summary>Prerequisites (Windows Only)</summary>
 
 - **Grab your release**  
-  - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.1.0-MANGMIAIRX  
+  - https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v.1.1.1-MANGMIAIRX  
   Full and Lite builds are available.  
   - **Full** includes Google Apps and Play Services.  
-  - **Lite** is leaner, faster, and contains no Google services.
+  - **Lite** is leaner, faster, and contains no Google services.  
+  - Users already on **GammaOS Next v.1.1.0** can optionally perform an in-place upgrade to **v.1.1.1** using the upgrade XML to keep their data.
 
 - **7-Zip**  
   - Install 7-Zip (or another archive tool capable of extracting split archives).  
   - Extract the release by opening the `.7z.001` file. Enter the Patreon password when prompted.  
-  - Extraction will produce the firmware folder containing the QFIL-compatible files (`prog_firehose_ddr.elf`, `rawprogram_unsparse0.xml`, `patch0.xml`, etc.).
+  - Extraction will produce the firmware folder containing the QFIL-compatible files (`prog_firehose_ddr.elf`, `rawprogram_unsparse0.xml`, `rawprogram_unsparse0_upgrade.xml`, `patch0.xml`, etc.).
 
 - **Qualcomm USB Drivers**  
   - Install the Qualcomm USB drivers:  
@@ -627,7 +628,8 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
   - Install QPST from the package below. QFIL is included in this bundle:  
     https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.0-MANGMIAIRX/qpst.win.2.7_installer_00495.1.zip
 
-> **Note:** Flashing GammaOS Next or stock firmware will wipe all user data. Back up your files before proceeding.
+> **Note:** A **clean install** of GammaOS Next or stock firmware will wipe all user data. Back up your files before proceeding.  
+> The only exception is the **optional in-place upgrade** from GammaOS Next **v.1.1.0 to v.1.1.1** using `rawprogram_unsparse0_upgrade.xml`, which is designed to keep your data.
 
 </details>
 
@@ -664,10 +666,18 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 4. In **Select Programmer**, click **Browse** and choose:  
    - `prog_firehose_ddr.elf` inside the extracted firmware folder.
 
-5. In **Select Flat Build**, click the Load XML button, select the following files from the same firmware folder.  
-   QFIL will automatically prompt:  
-   - `rawprogram_unsparse0.xml`  
-   - `patch0.xml`
+5. In **Select Flat Build**, click the Load XML button. QFIL will automatically prompt you for two XML files:
+
+   - If you are performing a **new install** (coming from stock, another ROM, or if you want a completely clean GammaOS Next v.1.1.1 install):  
+     - First select: `rawprogram_unsparse0.xml`  
+     - Then select: `patch0.xml`  
+     This path will **wipe all data** and is the recommended option when you are not already on GammaOS Next v.1.1.0.
+
+   - If you are already on **GammaOS Next v.1.1.0** and want to **upgrade to v.1.1.1 without losing data** (optional upgrade):  
+     - First select: `rawprogram_unsparse0_upgrade.xml`  
+     - Then select: `patch0.xml`  
+     This path is designed to **preserve your existing data** while upgrading the system.  
+     Do **not** use `rawprogram_unsparse0_upgrade.xml` if you are not already on GammaOS Next v.1.1.0.
 
 6. Open **Configuration → FireHose Configuration** and set:  
    - **Device Type:** `emmc`  
@@ -691,7 +701,7 @@ Your QFIL settings should match the reference screenshots.
 4. Wait for **Download Succeeded**.  
 5. The device will reboot automatically. First boot may take several minutes.
 
-These steps are identical for both GammaOS Next and stock firmware.
+These steps are identical for both GammaOS Next and stock firmware, as well as for the optional in-place upgrade from v.1.1.0 to v.1.1.1.
 
 </details>
 
@@ -707,11 +717,20 @@ These steps are identical for both GammaOS Next and stock firmware.
 - **Flashing fails or errors shown:**  
   - Restart the PC  
   - Reinstall drivers  
-  - Verify the correct files (`prog_firehose_ddr.elf`, rawprogram XML, patch XML)
+  - Verify the correct files (`prog_firehose_ddr.elf`, rawprogram XML, patch XML)  
+  - Ensure you selected the correct XML for your scenario:
+    - `rawprogram_unsparse0.xml` for **new installs**  
+    - `rawprogram_unsparse0_upgrade.xml` only for **upgrading from GammaOS Next v.1.1.0**
 
 - **Device stuck on boot:**  
   - Reflash the firmware  
   - Ensure you used the correct Full or Lite build
+
+- **Device shows 32GB instead of 64GB internal storage:**  
+  - After flashing or upgrading, check your internal storage in Android settings.  
+  - If it reports ~32GB instead of ~64GB, your partition layout is not fully expanded.  
+  - In this case, perform a **new install** by reflashing using `rawprogram_unsparse0.xml` (clean install).  
+  - This will wipe your data, so back up beforehand.
 
 If issues persist, open a GitHub Issue and include screenshots or QFIL logs.
 
@@ -721,7 +740,7 @@ If issues persist, open a GitHub Issue and include screenshots or QFIL logs.
 <summary>Stock Firmware (Optional)</summary>
 
 Stock firmware (no password required):  
-https://drive.google.com/file/d/1WvY9WxQdlHmge1ktiVhHm7hCD2FWzPIs/view?usp=sharing
+https://drive.google.com/file/d/1MZlHE-069zz4_NZUlPbx6Jl3oRFtHJD-/view?usp=sharing
 
 Flash using the same QFIL procedure described above.
 
