@@ -622,11 +622,11 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 
 - **Qualcomm USB Drivers**  
   - Install the Qualcomm USB drivers:  
-    https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.0-MANGMIAIRX/Qualcomm_USB_Driver_v1.0.10061.1.zip
+    https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.1-MANGMIAIRX/Qualcomm_USB_Driver_v1.0.10061.1.zip
 
 - **QPST (includes QFIL)**  
   - Install QPST from the package below. QFIL is included in this bundle:  
-    https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.0-MANGMIAIRX/qpst.win.2.7_installer_00495.1.zip
+    https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.1.1-MANGMIAIRX/qpst.win.2.7_installer_00495.1.zip
 
 > **Note:** A **clean install** of GammaOS Next or stock firmware will wipe all user data. Back up your files before proceeding.  
 > The only exception is the **optional in-place upgrade** from GammaOS Next **v.1.1.0 to v.1.1.1** using `rawprogram_unsparse0_upgrade.xml`, which is designed to keep your data.
