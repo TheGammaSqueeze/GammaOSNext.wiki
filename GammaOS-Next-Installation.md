@@ -602,7 +602,7 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 <details>
 <summary>Installation Video Guide</summary>
 
-- _No video guide available at this time._
+- https://youtu.be/zAZT35hS7rs
 </details>
 
 <details>
