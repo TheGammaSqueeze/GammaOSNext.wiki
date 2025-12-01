@@ -387,10 +387,11 @@ To fix OTAs after flashing stock again:
 <summary>Troubleshooting & Unbricking</summary>
 
 - **Bootloader must be unlocked first** or the E6 Max will not accept the flash and will brick.  
-- **To unbrick**, download the factory firmware from MediaFire:  
-  https://www.mediafire.com/folder/ls6845sgcg1gd/E6Max  
+- **To unbrick**, download the factory firmware from:  
+  https://github.com/TheGammaSqueeze/GammaOSNext/releases/download/v.1.0.0-GAMEMTE6MAX/a527_android13_pro2_card0_secure_E6_V2.1P.img 
   then flash it the same way (use PhoenixSuit → Firmware → select stock `.img` → Upgrade).  
 - All other flashing steps mirror the GammaOS Next instructions above.
+- If truly bricked, hold down the power button to power down the device. Load up PhoenixSuit with the stock image, then while holding both volume buttons down on the device, plug in the USB. Once USB is plugged in, immediately keep tapping the power button with the volume buttons held down. Flashing process will begin. 
 </details>
 
 ## Retroid Pocket 4 Pro
