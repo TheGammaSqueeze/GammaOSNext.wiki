@@ -1,5 +1,4 @@
-## Anbernic RG556 / RG-CUBE / RG406H / RG406V
-
+## Anbernic RG556 / RG-CUBE / RG406H / RG406V / RG476H / RG Slide
 <details>
 <summary>Installation Video Guide</summary>
 
@@ -68,7 +67,9 @@
 </details>
 
 <details>
-<summary>Step 4: Flash the Firmware</summary>
+<summary>Step 4 (Fresh Install from Stock only): Flash the Firmware</summary>
+
+Use this method if you are coming from stock firmware or any non-GammaOS ROM. This will fully wipe the device.
 
 1. In the UnisocTools/SPRD_Download_Tool folder, locate and run `ResearchDownload.exe` (or the equivalent “SPD Flash Tool”).  
 2. In the Flash Tool window, click **Load Packet** (or the folder icon).  
@@ -80,6 +81,37 @@
 8. The flashing process will begin—this takes around 5 minutes. You’ll see a progress bar; do not disconnect or power on during this step.  
 9. Once flashing completes, the tool will show a “Passed” or “OK” or “Reset” status. The device will automatically reboot and perform an internal format (factory reset). Disconnect your USB cable after this point.  
 10. Let the device finish formatting and then reboot. It will boot into GammaOS Next on its first launch, which can take up to 2–3 minutes as it initializes.
+
+</details>
+
+<details>
+<summary>Step 4 (Upgrading an existing GammaOS Install only): Updating an Existing GammaOS Next Installation</summary>
+
+Use this method if you already have GammaOS Next installed and want to update to a newer GammaOS Next version while keeping your data where possible.
+
+> **Important:**  
+> - Only update **Lite → Lite** and **Full → Full**.  
+> - Do not switch variant (e.g., Lite → Full or Full → Lite) using this update method. For that, perform a full flash as described in **Step 4: Flash the Firmware (Fresh Install from Stock)**.
+
+1. Prepare the new GammaOS Next version as in **Step 3: Prepare the Firmware Archive** and extract the `.pac` file for your device. Make sure you pick the same variant you are currently running (Lite or Full).  
+2. Open `ResearchDownload.exe` from the `UnisocTools/SPRD_Download_Tool` folder.  
+3. Click **Load Packet** and select the new `.pac` file for your device model and variant. Confirm that the device name and version look correct.  
+4. Instead of pressing the **Play/Start** button, click the **Settings** icon (two cogwheels) at the top of the Research Download window.  
+5. In the **Download settings** popup, on the **Main Page** tab:  
+   - Uncheck **Select All Files**.  
+6. In the file list, ensure that **only** the following FileIDs are checked:  
+   - `FDL1`  
+   - `FDL2`  
+   - `Super`  
+   All other entries should be unchecked.  
+7. Click **OK** to return to the main Research Download window.  
+8. Make sure your device is powered off.  
+9. Click the **Play/Start** button in `ResearchDownload.exe`.  
+10. **Hold down the Back button** on the device, and while holding it, connect the USB cable to your PC. The tool will detect the device in “Download” mode and begin flashing.  
+11. Wait for the process to complete. This update is usually quicker than a full flash, but do not disconnect the device until you see a “Passed”, “OK”, or “Reset” status.  
+12. The device will reboot into the updated GammaOS Next build. First boot after an update can still take a couple of minutes while Android optimizes apps.
+
+If the device behaves unexpectedly after an update (e.g., repeated crashes or boot loops), you can fall back to the full-flash method in **Step 4** to perform a clean install.
 
 </details>
 
@@ -126,6 +158,7 @@ To fix OTAs after flashing stock again:
 - https://github.com/TheGammaSqueeze/Bootloader_Unlock_Anbernic_T820/commit/e5f7dfc160c819460d095a83baec8bf81689af1b
 
 </details>
+
 
 ## KTPocket KT-R1
 
