@@ -110,6 +110,7 @@ Use this method if you already have GammaOS Next installed and want to update to
 10. **Hold down the Back button** on the device, and while holding it, connect the USB cable to your PC. The tool will detect the device in “Download” mode and begin flashing.  
 11. Wait for the process to complete. This update is usually quicker than a full flash, but do not disconnect the device until you see a “Passed”, “OK”, or “Reset” status.  
 12. The device will reboot into the updated GammaOS Next build. First boot after an update can still take a couple of minutes while Android optimizes apps.
+13. While in the Android system, to make the new quick settings tiles appear, pull down the full quick settings/notification drawer from the top, press the Pencil icon, and press the Reset option.
 
 If the device behaves unexpectedly after an update (e.g., repeated crashes or boot loops), you can fall back to the full-flash method in **Step 4** to perform a clean install.
 
