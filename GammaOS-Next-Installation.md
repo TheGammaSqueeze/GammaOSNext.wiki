@@ -115,10 +115,12 @@ You’re all set—enjoy exploring GammaOS Next on your Anbernic T820 device! If
 
 Flashed using the same instructions as GammaOS Next:
 
-- RG556: https://drive.google.com/file/d/1hYuUPBTHAghZXXVt5urnAhJP-_vofg3K/view?usp=sharing  
-- RG Cube: https://drive.google.com/file/d/1DBl9ZwvyqUdjMmetA2ekYWKS1uUcmI0b/view?usp=sharing  
-- RG 406V: https://drive.google.com/file/d/10ivdlP5CsVInWOa66RpjjCxLI38Lo1-2/view?usp=sharing  
-- RG 406H: https://drive.google.com/file/d/1UVdcEFBBagm4Dmj28w8tyiQuGFyVhXAk/view?usp=sharing  
+- RG 556: https://drive.google.com/file/d/1hYuUPBTHAghZXXVt5urnAhJP-_vofg3K/view?usp=sharing
+- RG Cube: https://drive.google.com/file/d/1DBl9ZwvyqUdjMmetA2ekYWKS1uUcmI0b/view?usp=sharing
+- RG 406v: https://drive.google.com/file/d/10ivdlP5CsVInWOa66RpjjCxLI38Lo1-2/view?usp=sharing
+- RG 406h: https://drive.google.com/file/d/1UVdcEFBBagm4Dmj28w8tyiQuGFyVhXAk/view?usp=sharing
+- RG Slide: https://drive.google.com/file/d/1cyom-UX0uiVYRq8MovFcDb8nRYm_68nb/view?usp=sharing
+- RG 476H: https://drive.google.com/file/d/1IKqne9SkjVwHpeS-LMyrDfELTW7vb4N_/view?usp=sharing
 
 To fix OTAs after flashing stock again:  
 - https://github.com/TheGammaSqueeze/Bootloader_Unlock_Anbernic_T820/commit/e5f7dfc160c819460d095a83baec8bf81689af1b
