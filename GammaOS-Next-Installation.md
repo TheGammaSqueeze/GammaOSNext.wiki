@@ -13,7 +13,8 @@
 <summary>Prerequisites (Windows Only)</summary>
 
 > **Note:** Unlocking the bootloader will factory-reset (wipe) your device.  
-> **Note:** Installing GammaOS will wipe your device if your bootloader is already unlocked.
+> **Note:** Installing GammaOS will wipe your device if your bootloader is already unlocked.  
+> **Note:** If you are already running GammaOS Next and previously followed this guide, your bootloader is already unlocked and your USB drivers are installed. In that case, you can skip **Step 1** and **Step 2** and go straight to **Step 3** and the upgrade section.
 
 1. **Patreon Password**  
    - If you’re a Patreon supporter, obtain the GammaOS Next password from the Patreon post itself (https://www.patreon.com/GammaOS). The release is locked behind that password until it goes public in 60 days.
@@ -34,6 +35,8 @@
 <details>
 <summary>Step 1: Install USB Drivers</summary>
 
+> If you are already on GammaOS Next and have flashed your device previously using this guide, your drivers should already be installed. You can skip this step.
+
 1. Open the UnisocTools folder and navigate to the **UnisocDrivers** subfolder.  
 2. Run the driver installer (e.g., `DPInst64.exe` or whichever installer is provided) to install UniSoc/Spreadtrum USB drivers.  
    - On Windows 11, the Windows 10 driver package works fine.  
@@ -43,6 +46,8 @@
 
 <details>
 <summary>Step 2: Unlock the Bootloader</summary>
+
+> If you are already on GammaOS Next, your bootloader is already unlocked. You can skip this step and go straight to **Step 3** and then the upgrade section.
 
 1. Power off your Anbernic device completely, ensure there is no USB cable connected.  
 2. In the extracted UnisocTools/UnlockBootloader folder, open the **UnlockBootloader.bat** script.  
@@ -91,7 +96,7 @@ Use this method if you already have GammaOS Next installed and want to update to
 
 > **Important:**  
 > - Only update **Lite → Lite** and **Full → Full**.  
-> - Do not switch variant (e.g., Lite → Full or Full → Lite) using this update method. For that, perform a full flash as described in **Step 4: Flash the Firmware (Fresh Install from Stock)**.
+> - Do not switch variant (e.g., Lite → Full or Full → Lite) using this update method. For that, perform a full flash as described in **Step 4 (Fresh Install from Stock only)**.
 
 1. Prepare the new GammaOS Next version as in **Step 3: Prepare the Firmware Archive** and extract the `.pac` file for your device. Make sure you pick the same variant you are currently running (Lite or Full).  
 2. Open `ResearchDownload.exe` from the `UnisocTools/SPRD_Download_Tool` folder.  
@@ -109,10 +114,10 @@ Use this method if you already have GammaOS Next installed and want to update to
 9. Click the **Play/Start** button in `ResearchDownload.exe`.  
 10. **Hold down the Back button** on the device, and while holding it, connect the USB cable to your PC. The tool will detect the device in “Download” mode and begin flashing.  
 11. Wait for the process to complete. This update is usually quicker than a full flash, but do not disconnect the device until you see a “Passed”, “OK”, or “Reset” status.  
-12. The device will reboot into the updated GammaOS Next build. First boot after an update can still take a couple of minutes while Android optimizes apps.
+12. The device will reboot into the updated GammaOS Next build. First boot after an update can still take a couple of minutes while Android optimizes apps.  
 13. While in the Android system, to make the new quick settings tiles appear, pull down the full quick settings/notification drawer from the top, press the Pencil icon, and press the Reset option.
 
-If the device behaves unexpectedly after an update (e.g., repeated crashes or boot loops), you can fall back to the full-flash method in **Step 4** to perform a clean install.
+If the device behaves unexpectedly after an update (e.g., repeated crashes or boot loops), you can fall back to the full-flash method in **Step 4 (Fresh Install from Stock only)** to perform a clean install.
 
 </details>
 
