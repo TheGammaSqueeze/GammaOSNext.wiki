@@ -720,6 +720,7 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
      - Then select: `patch0.xml`  
      This path is designed to **preserve your existing data** while upgrading the system.  
      Do **not** use `rawprogram_unsparse0_upgrade.xml` if you are not already on GammaOS Next.
+     **Make sure to remove any PIN/Password/Lock screen gestures before performing any upgrades.**
 
 6. Open **Configuration → FireHose Configuration** and set:  
    - **Device Type:** `emmc`  
