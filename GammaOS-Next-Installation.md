@@ -51,7 +51,7 @@
 
 1. Power off your Anbernic device completely, ensure there is no USB cable connected.  
 2. In the extracted UnisocTools/UnlockBootloader folder, open the **UnlockBootloader.bat** script.  
-3. **Hold down the Back button** on the device (for RG556/RG-CUBE/RG406V/RG406H, the Back button is in the same location regardless of model).  
+3. **Hold down the Back button** on the device (for RG556/RG-CUBE/RG406V/RG406H, the Back button is in the same location regardless of model, on the RG Slide, this is the button on the RIGHT side of the screen).  
 4. While still holding Back, connect the USB cable to your PC.  
 5. The Unlock Bootloader tool will send the necessary commands; the device screen will show text indicating the bootloader is being unlocked. You can now let go of the Back button.  
 6. Wait until you see a confirmation message on the device (e.g., “INFO: LOCK FLAG IS: UNLOCK!!!”). Now disconnect the USB cable and ensure the device is powered off.
