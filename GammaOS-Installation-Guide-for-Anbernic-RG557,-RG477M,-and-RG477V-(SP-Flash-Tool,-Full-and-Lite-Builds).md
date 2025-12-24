@@ -136,6 +136,8 @@ That is all that is needed for format.
 
 <img width="1123" height="730" alt="image" src="https://github.com/user-attachments/assets/663b2c51-4f8c-4eb2-b54d-879afa2cb8a2" />
 
+## NOTE: At any point does the SP Flash tool stop responding, follow the FAQ and retry the same step again: https://github.com/TheGammaSqueeze/GammaOSNext/wiki/GammaOS-Installation-Guide-for-Anbernic-RG557,-RG477M,-and-RG477V-(SP-Flash-Tool,-Full-and-Lite-Builds)#faq
+
 ---
 
 ## 5. Flash GammaOS (Download Tab)
@@ -165,6 +167,8 @@ Flashing time:
 
 When complete:
 - You will see a green confirmation tick icon.
+
+## NOTE: At any point does the SP Flash tool stop responding, follow the FAQ and retry the same step again: https://github.com/TheGammaSqueeze/GammaOSNext/wiki/GammaOS-Installation-Guide-for-Anbernic-RG557,-RG477M,-and-RG477V-(SP-Flash-Tool,-Full-and-Lite-Builds)#faq
 
 ---
 
@@ -198,6 +202,8 @@ Now you must write the preloaders again using Write Memory.
    - Click Write Memory
    - Wait for success confirmation (green tick)
 <img width="1190" height="470" alt="image" src="https://github.com/user-attachments/assets/56306a0a-46f5-4fd5-8fba-6ec8489bf361" />
+
+## NOTE: At any point does the SP Flash tool stop responding, follow the FAQ and retry the same step again: https://github.com/TheGammaSqueeze/GammaOSNext/wiki/GammaOS-Installation-Guide-for-Anbernic-RG557,-RG477M,-and-RG477V-(SP-Flash-Tool,-Full-and-Lite-Builds)#faq
 
 ---
 
