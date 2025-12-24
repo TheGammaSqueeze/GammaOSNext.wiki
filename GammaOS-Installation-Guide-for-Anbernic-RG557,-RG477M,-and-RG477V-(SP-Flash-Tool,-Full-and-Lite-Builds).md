@@ -216,6 +216,11 @@ Now you must write the preloaders again using Write Memory.
 
 ---
 
+## UPDATE 24/12/2025
+**If you are experiencing random crashes, please install the updated thermal_safety_protection.zip Magisk module below. Copy the file to your internal storage on your device, then open the Magisk app (cancel any prompts about updating/additional setup). Open the Modules tab, and choose the Install from storage option. Select the thermal_safety_protection.zip file, and reboot the device.**
+
+[thermal_safety_protection.zip](https://github.com/user-attachments/files/24333466/thermal_safety_protection.zip)
+
 ## FAQ
 
 Q) Why is this process so complicated?
