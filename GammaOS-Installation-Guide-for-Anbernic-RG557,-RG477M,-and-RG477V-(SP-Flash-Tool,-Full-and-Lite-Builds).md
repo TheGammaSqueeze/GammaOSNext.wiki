@@ -1,6 +1,12 @@
 ## Video Guide
 https://www.youtube.com/watch?v=u_NH83XWAAU
 
+## Stock firmware
+In case at any time you want to return to stock firmware (whether you have an issue with your device, or want to go back to stock for other reasons), you can do so from the following links:
+- https://github.com/TheGammaSqueeze/Anbernic_RG557_Unbricker
+- https://github.com/TheGammaSqueeze/Anbernic_RG477M_Unbricker
+- https://github.com/TheGammaSqueeze/Anbernic_RG477V_Unbricker
+
 ## Prerequisites
 
 > ⚠️ Windows Only: This guide only works on Windows.
