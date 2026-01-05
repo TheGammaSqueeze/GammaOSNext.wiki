@@ -165,6 +165,14 @@ To fix OTAs after flashing stock again:
 
 </details>
 
+<details>
+<summary>Linux Install</summary>
+
+A big thank you to beebono for working this out: https://github.com/beebono/GammaOS-Linux-Tools
+Currently untested by me, but others have reported success.
+
+</details>
+
 
 ## KTPocket KT-R1
 
