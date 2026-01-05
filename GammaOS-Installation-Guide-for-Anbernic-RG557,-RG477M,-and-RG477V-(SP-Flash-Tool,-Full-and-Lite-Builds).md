@@ -227,6 +227,10 @@ Now you must write the preloaders again using Write Memory.
 
 [thermal_safety_protection.zip](https://github.com/user-attachments/files/24333466/thermal_safety_protection.zip)
 
+## UPDATE 05/01/2026
+**This is an updated version of the thermal safety protection module that replaces the previous one. It is EXPERIMENTAL, and should increase the thresholds for thermal throttling again, but tries to stop any forced reboots from occurring due to high temperatures. Please let me know if you have any crashes or reboots with this module**
+[thermal_safety_protection2.zip](https://github.com/user-attachments/files/24425081/thermal_safety_protection2.zip)
+
 ## FAQ
 
 Q) Why is this process so complicated?
