@@ -151,7 +151,9 @@ You’re all set—enjoy exploring GammaOS Next on your Anbernic T820 device! If
 <details>
 <summary>Stock Firmware (Optional)</summary>
 
-Flashed using the same instructions as GammaOS Next:
+Video guide, including FIXING OTA: https://youtu.be/AqGeh6AWo3s?t=482
+
+Flashed using the same instructions as GammaOS Next (use SPD Factory tool instead):
 
 - RG 556: https://drive.google.com/file/d/1hYuUPBTHAghZXXVt5urnAhJP-_vofg3K/view?usp=sharing
 - RG Cube: https://drive.google.com/file/d/1DBl9ZwvyqUdjMmetA2ekYWKS1uUcmI0b/view?usp=sharing
@@ -162,6 +164,8 @@ Flashed using the same instructions as GammaOS Next:
 
 To fix OTAs after flashing stock again:  
 - https://github.com/TheGammaSqueeze/Bootloader_Unlock_Anbernic_T820/commit/e5f7dfc160c819460d095a83baec8bf81689af1b
+
+SPO Factory tool: https://spdflashtool.com/factory-tool/spd-factory-tool-r27-24-2301
 
 </details>
 
