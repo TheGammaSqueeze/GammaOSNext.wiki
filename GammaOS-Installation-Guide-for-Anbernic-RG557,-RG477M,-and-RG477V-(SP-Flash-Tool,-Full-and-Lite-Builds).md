@@ -7,7 +7,7 @@ In case at any time you want to return to stock firmware (whether you have an is
 - https://github.com/TheGammaSqueeze/Anbernic_RG477M_Unbricker
 - https://github.com/TheGammaSqueeze/Anbernic_RG477V_Unbricker
 
-## UPDATE 24/12/2025
+## UPDATE 24/12/2025 - Thermal Throttling Patch - To be installed after GammaOS
 **Please install the updated thermal_safety_protection.zip Magisk module below for additional stability, this WILL reduce max performance slightly to ensure that your device doesn't trigger thermal shutdown. Copy the file to your internal storage on your device, then open the Magisk app (cancel any prompts about updating/additional setup). Open the Modules tab, and choose the Install from storage option. Select the thermal_safety_protection.zip file, and reboot the device.**
 
 Choose your flavor:
