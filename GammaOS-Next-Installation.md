@@ -648,7 +648,7 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 
 <details>
 <summary>Stock Firmware (Optional)</summary>
-Grab it from here and follow the instructions: https://drive.google.com/file/d/1SiLCAjCuVeweJdX1F3korIZJUU6_EvyQ/view?usp=sharing
+Grab it from here and follow the instructions: https://drive.google.com/drive/folders/1e5wLbHlx5L4WwkDnL-xESMOWZ1RtOwXC
 </details>
 
 ## MANGMI Air X
