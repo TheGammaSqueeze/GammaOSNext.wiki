@@ -1027,3 +1027,141 @@ Use the provided unbricker tools (via UpgradeDownload.exe or equivalent) to rest
 Once back on stock with a known-good partition layout and unlocked bootloader, you can repeat the GammaOS Next flashing procedure from Step 2 onwards.
 
 </details>
+
+## Anbernic RG DS
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+
+</details>
+
+<details>
+<summary>Prerequisites</summary>
+
+> **Note:** This is a **fresh install only**.  
+> **Note:** Installing GammaOS Next will wipe your device, regardless of whether the bootloader is already unlocked.
+
+1. **Password**  
+   - If you’re a Patreon supporter, obtain the GammaOS Next password from the Patreon post itself (https://www.patreon.com/GammaOS).  
+   - The release is locked behind that password until it goes public on **Thursday, April 2, 2026**.
+
+2. **GammaOS Next Release (RG DS)**  
+   - Download both split archives from the GitHub release page:  
+     - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.001`  
+     - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.002`  
+   - These contain **both** the **Lite** and **Full** editions.  
+   - **Recommendation:** Use **Lite** on this device. **Full** includes Google Services and slows the device down significantly.
+
+3. **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives).
+
+4. **ADB & Fastboot tools**  
+   - **Windows:** use the Universal ADB Driver installer:  
+     https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases  
+     After installing, reboot your PC.  
+   - **macOS:** install via Homebrew (android-platform-tools).  
+   - **Linux:** install platform-tools via your distribution (for example, android-sdk-platform-tools).
+
+5. **Unisoc USB Drivers (Windows only)**  
+   - Install the Unisoc USB drivers contained in the release (`UnisocDrivers/DPInst64.exe`).
+
+6. **On the device (RG DS)**  
+   - Enable **USB debugging** in Developer Options (Settings → About → tap Build Number seven times → back → Developer options).  
+   - Remove any microSD card before proceeding to avoid issues entering fastboot/fastbootd.
+
+</details>
+
+<details>
+<summary>Step 0: Prepare the Firmware Archive</summary>
+
+1. Place these two files in the same folder:  
+   - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.001`  
+   - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.002`  
+2. Right-click the `.7z.001` file and choose “7-Zip → Extract Here”. Enter the password when prompted.  
+3. Extraction will produce a folder containing both **Lite** and **Full** editions.  
+4. Open the folder for the edition you want to install (Lite is recommended). You should see the flashing scripts inside:  
+   - `FlashPartitions.bat` / `FlashPartitions.sh`  
+   - `EraseUserData.bat` / `EraseUserData.sh`
+
+</details>
+
+<details>
+<summary>Step 1: Install USB Drivers (Windows Only)</summary>
+
+1. Open the `UnisocDrivers` folder provided with your GammaOS Next release.  
+2. Run `DPInst64.exe` (or the appropriate installer for your OS version).  
+3. After installation, when you connect the device in fastboot or fastbootd mode, Windows Device Manager should show the correct Unisoc/Android interface without warning icons.
+
+</details>
+
+<details>
+<summary>Step 2: Flash the Firmware (Fresh Install Only)</summary>
+
+> This step will completely erase your existing installation (stock, or any other ROM).
+
+1. Ensure your device is in **fastbootd** mode and connected via USB.  
+   - If you are booted into Android with USB debugging enabled: use `adb reboot fastboot`  
+   - If you are already in fastboot: use `fastboot reboot fastboot`  
+   You will know you are in the right mode when your device shows `fastbootd` in large red text on screen.  
+2. Close any other terminal or command prompt windows that might be using ADB/Fastboot.  
+3. Navigate to the extracted RG DS folder for your chosen edition (**Lite recommended**).  
+4. Run the flash script:  
+   - **Windows:** double-click `FlashPartitions.bat`  
+   - **macOS/Linux:** open a terminal in the folder and run `sh FlashPartitions.sh`  
+5. The script will detect the device, confirm connection, and then program all required partitions.  
+6. Flashing can take up to 10 minutes. Do not disconnect the cable or power off the device.
+
+When the script reports completion, leave the device connected for the next step.
+
+</details>
+
+<details>
+<summary>Step 3: Erase User Data (Mandatory)</summary>
+
+A full data wipe is required to ensure compatibility with the new Android 14 base and partition layout.
+
+1. In the same RG DS folder, run the erase script:  
+   - **Windows:** double-click `EraseUserData.bat`  
+   - **macOS/Linux:** run `sh EraseUserData.sh`  
+2. This will factory-reset the device and prepare it for GammaOS Next.  
+3. The process can take several minutes; the script will indicate when it is complete.
+
+Once this step is finished, you can safely disconnect the USB cable.
+
+</details>
+
+<details>
+<summary>Step 4: Initial Boot and Setup</summary>
+
+1. Press the Power button once to reboot the device.  
+2. The first boot into GammaOS Next can take 1 to 3 minutes and may appear to hang at the Anbernic logo. This is normal while Android optimizes the system.  
+3. After boot completes:  
+   - Follow the standard Android setup flow.  
+   - The system will then run the GammaOS provisioning scripts (installing Daijisho, RetroArch, and other key components).  
+4. When provisioning is done, you will land on the GammaOS Next home screen.
+
+</details>
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- **Device not detected by fastboot/fastbootd**  
+  - Reinstall ADB/Fastboot tools.  
+  - Reinstall Unisoc drivers (Windows).  
+  - Try `fastboot devices` to confirm the connection.  
+  - Try a different USB cable and port.
+
+- **Flash script fails or hangs**  
+  - Ensure no other fastboot instances are active.  
+  - Re-extract the archive into a new folder and try again.  
+  - Confirm you are running the scripts from your chosen edition folder (Lite or Full).
+
+- **Device stuck on boot logo after flashing**  
+  - Re-run `EraseUserData.bat` or `sh EraseUserData.sh`.  
+  - If you installed **Full** and performance is poor, reflash using **Lite**.
+
+For persistent issues, open a GitHub Issue with your device model, exact build name, and output from the flash scripts.
+
+</details>
