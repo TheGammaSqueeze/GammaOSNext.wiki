@@ -1047,31 +1047,87 @@ Once back on stock with a known-good partition layout and unlocked bootloader, y
    - If you’re a Patreon supporter, obtain the GammaOS Next password from the Patreon post itself (https://www.patreon.com/GammaOS).  
    - The release is locked behind that password until it goes public on **Thursday, April 2, 2026**.
 
-2. **GammaOS Next Release (RG DS)**  
-   - Download both split archives from the GitHub release page:  
-     - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.001`  
-     - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.002`  
-   - These contain **both** the **Lite** and **Full** editions.  
+2. **GammaOS Next Release (RG DS)**
+   - This release can be installed in **two ways**:
+     - **SD Card Install (preferred):** burn an image to SD card, insert it, and it auto-flashes internal storage.
+     - **Fastboot Install (advanced):** flash from a PC using ADB/Fastboot.
+   - Choose the package that matches your install method:
+     - **SD Card package (preferred):**
+       - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.001`
+       - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.002`
+       - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.003`
+     - **Fastboot package (advanced):**
+       - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.001`
+       - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.002`
+   - Both install methods provide **both** editions:
+     - **GammaOS Lite** (recommended, best performance)
+     - **GammaOS Full** (includes Google Services, noticeably slower on RG DS)
    - **Recommendation:** Use **Lite** on this device. **Full** includes Google Services and slows the device down significantly.
 
 3. **7-Zip**  
    - Install 7-Zip (or another archive tool capable of extracting split archives).
 
-4. **ADB & Fastboot tools**  
+4. **SD Card Imaging Tool (for SD Card Install only)**
+   - You need a tool to write the `.img` to your microSD card (this will erase the card contents).
+   - Recommended options:
+     - **Windows:** Rufus, balenaEtcher, or `dd` (WSL).
+     - **macOS/Linux:** balenaEtcher or `dd`.
+     - **Any OS:** Raspberry Pi Imager can also be used to write raw images to SD cards.
+
+5. **ADB & Fastboot tools (for Fastboot Install only)**  
    - **Windows:** use the Universal ADB Driver installer:  
      https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases  
      After installing, reboot your PC.  
    - **macOS:** install via Homebrew (android-platform-tools).  
    - **Linux:** install platform-tools via your distribution (for example, android-sdk-platform-tools).
 
-5. **Unisoc USB Drivers (Windows only)**  
+6. **Unisoc USB Drivers (Windows only, Fastboot Install only)**  
    - Install the Unisoc USB drivers contained in the release (`UnisocDrivers/DPInst64.exe`).
 
-6. **On the device (RG DS)**  
-   - Enable **USB debugging** in Developer Options (Settings → About → tap Build Number seven times → back → Developer options).  
-   - Remove any microSD card before proceeding to avoid issues entering fastboot/fastbootd.
+7. **On the device (RG DS)**
+   - **SD Card Install (preferred):** No ADB setup required.
+   - **Fastboot Install (advanced):**
+     - Enable **USB debugging** in Developer Options (Settings → About → tap Build Number seven times → back → Developer options).
+     - Remove any microSD card before proceeding to avoid issues entering fastboot/fastbootd.
 
 </details>
+
+<details>
+<summary>SD Card Install (Preferred)</summary>
+
+> This method is the simplest and recommended. It will overwrite the existing Anbernic stock OS on internal storage.
+
+### Step A: Prepare the SD Card Image
+1. Place these three files in the same folder:  
+   - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.001`  
+   - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.002`  
+   - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.003`  
+2. Right-click the `.7z.001` file and choose “7-Zip → Extract Here”. Enter the password when prompted.  
+3. Extraction will produce **two images**:
+   - `RG_DS_GammaOS_Full_v1.2.2_SDCARDINSTALL.img`
+   - `RG_DS_GammaOS_Lite_v1.2.2_SDCARDINSTALL.img`
+4. Choose which one to install (**Lite recommended**).
+
+### Step B: Burn the Image to SD Card
+1. Use an imaging tool to write the chosen `.img` to your microSD card (this will erase the card):
+   - **Rufus** (Windows)
+   - **balenaEtcher** (Windows/macOS/Linux)
+   - **Raspberry Pi Imager** (Windows/macOS/Linux)
+   - **dd** (macOS/Linux, or Windows via WSL)
+2. After writing completes, safely eject the SD card.
+
+### Step C: Flash Internal Storage from SD Card
+1. Insert the SD card into the RG DS.
+2. Power on the device and let it flash the onboard internal storage automatically.
+3. When flashing is finished, power off and remove the SD card.
+4. You **do not** need the SD card anymore after installation (you can reuse it afterward).
+
+Then proceed to **Step 4: Initial Boot and Setup** below.
+
+</details>
+
+<details>
+<summary>Fastboot Install (Advanced)</summary>
 
 <details>
 <summary>Step 0: Prepare the Firmware Archive</summary>
@@ -1132,6 +1188,8 @@ Once this step is finished, you can safely disconnect the USB cable.
 
 </details>
 
+</details>
+
 <details>
 <summary>Step 4: Initial Boot and Setup</summary>
 
@@ -1147,20 +1205,25 @@ Once this step is finished, you can safely disconnect the USB cable.
 <details>
 <summary>Troubleshooting Tips</summary>
 
-- **Device not detected by fastboot/fastbootd**  
-  - Reinstall ADB/Fastboot tools.  
-  - Reinstall Unisoc drivers (Windows).  
-  - Try `fastboot devices` to confirm the connection.  
+- **SD card install does not start flashing**
+  - Re-burn the image to the SD card and try again.
+  - Try a different SD card (some cards are unreliable or incompatible).
+  - Ensure you wrote the correct image (`*_SDCARDINSTALL.img`) and did not just copy the file onto the card.
+
+- **Device not detected by fastboot/fastbootd (Fastboot Install)**
+  - Reinstall ADB/Fastboot tools.
+  - Reinstall Unisoc drivers (Windows).
+  - Try `fastboot devices` to confirm the connection.
   - Try a different USB cable and port.
 
-- **Flash script fails or hangs**  
-  - Ensure no other fastboot instances are active.  
-  - Re-extract the archive into a new folder and try again.  
+- **Fastboot flash script fails or hangs**
+  - Ensure no other fastboot instances are active.
+  - Re-extract the archive into a new folder and try again.
   - Confirm you are running the scripts from your chosen edition folder (Lite or Full).
 
-- **Device stuck on boot logo after flashing**  
-  - Re-run `EraseUserData.bat` or `sh EraseUserData.sh`.  
-  - If you installed **Full** and performance is poor, reflash using **Lite**.
+- **Device stuck on boot logo after flashing**
+  - Fastboot method: re-run `EraseUserData.bat` or `sh EraseUserData.sh`.
+  - If you installed **Full** and performance is poor, re-install using **Lite**.
 
 For persistent issues, open a GitHub Issue with your device model, exact build name, and output from the flash scripts.
 
