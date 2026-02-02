@@ -1165,3 +1165,13 @@ Once this step is finished, you can safely disconnect the USB cable.
 For persistent issues, open a GitHub Issue with your device model, exact build name, and output from the flash scripts.
 
 </details>
+
+<details>
+<summary>Stock Firmware / Unbricking (Optional)</summary>
+
+If your device fails to boot or you want to return to stock:
+
+- Download the official Android firmware: https://win.anbernic.com/download/640.html
+- Follow these instructions to create your bootable SD card: https://github.com/TheGammaSqueeze/GammaOS-RK3566?tab=readme-ov-file#instructions---brand-new-install-flash-using-sd-card
+
+</details>
