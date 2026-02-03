@@ -1033,7 +1033,7 @@ Once back on stock with a known-good partition layout and unlocked bootloader, y
 <details>
 <summary>Installation Video Guide</summary>
 
-- _No video guide available at this time._
+- https://youtu.be/1Gb2Uttk-W8
 
 </details>
 
