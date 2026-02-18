@@ -1238,3 +1238,132 @@ If your device fails to boot or you want to return to stock:
 - Follow these instructions to create your bootable SD card: https://github.com/TheGammaSqueeze/GammaOS-RK3566?tab=readme-ov-file#instructions---brand-new-install-flash-using-sd-card
 
 </details>
+
+## Anbernic RG Vita (T618)
+<details>
+<summary>Installation Video Guide</summary>
+
+- No video guide available yet for RG Vita (T618). If one becomes available, it will be linked here.
+
+</details>
+
+<details>
+<summary>Prerequisites (Windows Only)</summary>
+
+> **Note:** Unlocking the bootloader will factory-reset (wipe) your device.  
+> **Note:** Installing GammaOS will wipe your device if your bootloader is already unlocked.  
+> **Note:** If you are already running GammaOS Next and previously followed this guide, your bootloader is already unlocked and your USB drivers are installed. In that case, you can skip **Step 1** and **Step 2** and go straight to **Step 3**.
+
+1. **Patreon Password**  
+   - If you’re a Patreon supporter, obtain the GammaOS Next password from the Patreon post itself (https://www.patreon.com/GammaOS). The release is locked behind that password until it goes public in 60 days.
+
+2. **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You’ll need it to combine and extract the `.7z.001/.002/.003` files (if your download is split).
+
+3. **UnisocTools (RG Vita)**  
+   - Download the UnisocTools (with drivers) for RG Vita:  
+     https://drive.google.com/file/d/1-0DeYoPj314_B-A4G5Zzc75oJpjFdel0/view?usp=sharing  
+   - Extract the UnisocTools folder from the archive; you’ll find subfolders for drivers, bootloader unlock, and the flashing utility (`UpgradeDownload.exe`).
+
+4. **Install Latest, 2005, 2008 and 2010 Microsoft Visual C++ Redistributable version**
+   - https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version
+   - Install both x86 and x64.
+
+</details>
+
+<details>
+<summary>Step 1: Install USB Drivers</summary>
+
+> If you are already on GammaOS Next and have flashed your device previously using this guide, your drivers should already be installed. You can skip this step.
+
+1. Open the UnisocTools folder and navigate to the **UnisocDrivers** subfolder.  
+2. Run the driver installer (e.g., `DPInst64.exe` or whichever installer is provided) to install UniSoc/Spreadtrum USB drivers.  
+   - On Windows 11, the Windows 10 driver package works fine.  
+   - After installation, you should see UniSoc-related drivers listed in Device Manager once a device is connected in bootloader mode.
+
+</details>
+
+<details>
+<summary>Step 2: Unlock the Bootloader</summary>
+
+> If you are already on GammaOS Next, your bootloader is already unlocked. You can skip this step and go straight to **Step 3**.
+
+1. Power off your Anbernic RG Vita completely, ensure there is no USB cable connected.  
+2. In the extracted UnisocTools/UnlockBootloader folder, open the **UnlockBootloader.bat** script.  
+3. **Hold down the Back button AND the Anbernic button next to the Back button** on the device.  
+4. While still holding both buttons, connect the USB cable to your PC.  
+5. The Unlock Bootloader tool will send the necessary commands; the device screen will show text indicating the bootloader is being unlocked. You can now let go of both buttons.  
+6. Wait until you see a confirmation message on the device (e.g., “INFO: LOCK FLAG IS: UNLOCK!!!”).  
+   - **Important (RG Vita):** After the bootloader unlock, the screen may stay black. This is normal.  
+7. Now disconnect the USB cable and ensure the device is powered off, then proceed to **Step 3**.
+
+</details>
+
+<details>
+<summary>Step 3: Prepare the Firmware Archive</summary>
+
+1. Download the GammaOS Next Lite firmware file for RG Vita (T618):  
+   - **ASK GAMMA FOR THIS*** 
+2. If the download is split (for example `.7z.001/.002/.003`), right-click on the `.7z.001` file and choose “7-Zip → Extract Here”. Enter the Patreon password when prompted.  
+3. If the download is a single archive (for example `.7z`), extract it normally. Enter the Patreon password when prompted (if applicable).  
+4. After extraction, you should have a `.pac` file ready to flash.
+
+</details>
+
+<details>
+<summary>Step 4 (Fresh Install from Stock only): Flash the Firmware</summary>
+
+Use this method if you are coming from stock firmware or any non-GammaOS ROM. This will fully wipe the device.
+
+1. In the UnisocTools/SPRD_Download_Tool folder, locate and run `UpgradeDownload.exe` (or the equivalent “SPD Flash Tool”).  
+2. In the Flash Tool window, click **Load Packet** (or the folder icon).  
+3. Browse to the folder you just extracted and select the `.pac` file for RG Vita (Lite).  
+4. The tool will parse the file and display information like device name and firmware version. Confirm it matches.  
+5. Ensure your device is still powered off (after bootloader unlock, it should remain off).  
+6. Click the **Play/Start** button in `UpgradeDownload.exe`.  
+7. **Hold down the Back button AND the Anbernic button next to the Back button**, and while holding both, connect the USB cable to your PC. The flash tool will detect the device in “Download” mode.  
+8. The flashing process will begin. You’ll see a progress bar; do not disconnect or power on during this step.  
+9. Once flashing completes, the tool will show a “Passed” or “OK” or “Reset” status. The device will automatically reboot and perform an internal format (factory reset). Disconnect your USB cable after this point.  
+10. Let the device finish formatting and then reboot. It will boot into GammaOS Next on its first launch, which can take up to 2–3 minutes as it initializes.
+
+</details>
+
+<details>
+<summary>Step 5: Initial Setup</summary>
+
+1. **First Boot** takes a bit longer. Be patient while Android sets up file systems and initial configurations.  
+2. Follow the on-screen prompts to complete initial setup.  
+3. Once setup completes, you’ll land on the GammaOS Next home screen. Congratulations, your device is now running the new firmware!
+
+</details>
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- If the flash tool fails to detect your device, verify:  
+  - USB drivers were installed correctly.  
+  - The Back button and the Anbernic button are held down firmly during connection.  
+  - USB cable and port are functional.  
+- If the device doesn’t boot into GammaOS Next after flashing:  
+  - Double-check that you used the correct `.pac` for RG Vita (T618).  
+  - Ensure the device filesystem was formatted (it may reboot and re-format automatically).  
+  - Try unlocking the bootloader again and re-flash.  
+- **RG Vita bootloader unlock note:** If the screen stays black after unlocking, that is normal. Disconnect the USB cable after the unlock completes and proceed to flashing.  
+- For any errors or unexpected behavior, post details (error messages, device model) on the GammaOS Next GitHub Issues page.
+
+You’re all set. Enjoy exploring GammaOS Next on your Anbernic RG Vita (T618) device! If you encounter any issues or have feedback, let me know on Discord or GitHub.
+
+</details>
+
+<details>
+<summary>Stock Firmware (Optional)</summary>
+
+Original stock firmware (RG Vita):  
+- https://drive.google.com/file/d/1bgenKjxYMUcs4gThPzHY3r0WEq8jFZs9/view?usp=sharing
+
+Flashed using the same instructions as GammaOS Next (use the stock `.pac` instead):  
+- Extract the stock firmware archive until you have the `.pac` file.  
+- Use `UpgradeDownload.exe` from the RG Vita UnisocTools package.  
+- Use the same button combination for download mode: hold **Back + Anbernic button**, then connect USB.
+
+</details>
