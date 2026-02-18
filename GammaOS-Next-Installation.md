@@ -1292,8 +1292,8 @@ If your device fails to boot or you want to return to stock:
 2. In the extracted UnisocTools/UnlockBootloader folder, open the **UnlockBootloader.bat** script.  
 3. **Hold down the Back button AND the Anbernic button next to the Back button** on the device.  
 4. While still holding both buttons, connect the USB cable to your PC.  
-5. The Unlock Bootloader tool will send the necessary commands; the device screen will show text indicating the bootloader is being unlocked. You can now let go of both buttons.  
-6. Wait until you see a confirmation message on the device (e.g., “INFO: LOCK FLAG IS: UNLOCK!!!”).  
+5. The Unlock Bootloader tool will send the necessary commands; the device screen will show text indicating the bootloader is being unlocked. You can now let go of both buttons while the process continues.  
+6. Wait until you see a confirmation message on the terminal that the bootloader is unlocked.  
    - **Important (RG Vita):** After the bootloader unlock, the screen may stay black. This is normal.  
 7. Now disconnect the USB cable and ensure the device is powered off, then proceed to **Step 3**.
 
