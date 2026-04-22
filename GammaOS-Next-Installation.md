@@ -1384,56 +1384,32 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 > **Note:** Installing GammaOS Next will wipe your device.
 
 1. **GammaOS Next Release (RG Vita Pro)**
-   - This release can be installed in **two ways**:
-     - **SD Card Install (preferred):** burn an image to SD card, insert it, and it auto-flashes internal storage.
-     - **Fastboot Install (advanced):** flash from a PC using ADB/Fastboot.
-   - Choose the package that matches your install method:
-     - **SD Card package (preferred):**
-       - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001`
-       - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.002`
-       - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.003`
-     - **Fastboot package (advanced):**
-       - `RG_VITA_PRO_GammaOS_v1.3.0_FASTBOOT.7z.001`
-       - `RG_VITA_PRO_GammaOS_v1.3.0_FASTBOOT.7z.002`
-   - Both install methods provide **both** editions:
+   - This release is installed via **SD Card**: burn the image to a microSD card, insert it, and the device auto-flashes internal storage.
+   - Download all parts of the split archive:
+     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.00x` (all split parts - download every part together)
+   - The package provides **both** editions:
      - **GammaOS Lite** (recommended, best performance and battery)
      - **GammaOS Full** (includes Google Services)
 
 2. **7-Zip**
    - Install 7-Zip (or another archive tool capable of extracting split archives).
 
-3. **SD Card Imaging Tool (for SD Card Install only)**
+3. **SD Card Imaging Tool**
    - You need a tool to write the `.img` to your microSD card (this will erase the card contents).
    - Recommended options:
      - **Windows:** Rufus, balenaEtcher, or `dd` (WSL).
      - **macOS/Linux:** balenaEtcher or `dd`.
      - **Any OS:** Raspberry Pi Imager can also be used to write raw images to SD cards.
 
-4. **ADB & Fastboot tools (for Fastboot Install only)**
-   - **Windows:** use the Universal ADB Driver installer:  
-     https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases  
-     After installing, reboot your PC.  
-   - **macOS:** install via Homebrew (android-platform-tools).  
-   - **Linux:** install platform-tools via your distribution (for example, android-sdk-platform-tools).
-
-5. **On the device (RG Vita Pro)**
-   - **SD Card Install (preferred):** No ADB setup required.
-   - **Fastboot Install (advanced):**
-     - Enable **USB debugging** in Developer Options (Settings -> About -> tap Build Number seven times -> back -> Developer options).
-     - Remove any microSD card before proceeding to avoid issues entering fastboot/fastbootd.
-
 </details>
 
 <details>
-<summary>SD Card Install (Preferred)</summary>
+<summary>SD Card Install</summary>
 
-> This method is the simplest and recommended. It will overwrite the existing Anbernic stock OS on internal storage.
+> This method will overwrite the existing Anbernic stock OS on internal storage.
 
 ### Step A: Prepare the SD Card Image
-1. Place these three files in the same folder:  
-   - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001`  
-   - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.002`  
-   - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.003`  
+1. Place all split archive parts in the same folder (every `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.00x` file).  
 2. Right-click the `.7z.001` file and choose "7-Zip -> Extract Here".  
 3. Extraction will produce **two images**:
    - `RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.img`
@@ -1454,67 +1430,12 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 3. When flashing is finished, power off and remove the SD card.
 4. You **do not** need the SD card anymore after installation (you can reuse it afterward).
 
-Then proceed to **Step 4: Initial Boot and Setup** below.
+Then proceed to **Initial Boot and Setup** below.
 
 </details>
 
 <details>
-<summary>Fastboot Install (Advanced)</summary>
-
-<details>
-<summary>Step 0: Prepare the Firmware Archive</summary>
-
-1. Place these two files in the same folder:  
-   - `RG_VITA_PRO_GammaOS_v1.3.0_FASTBOOT.7z.001`  
-   - `RG_VITA_PRO_GammaOS_v1.3.0_FASTBOOT.7z.002`  
-2. Right-click the `.7z.001` file and choose "7-Zip -> Extract Here".  
-3. Extraction will produce a folder containing both **Lite** and **Full** editions.  
-4. Open the folder for the edition you want to install (Lite is recommended). You should see the flashing scripts inside:  
-   - `FlashPartitions.bat` / `FlashPartitions.sh`  
-   - `EraseUserData.bat` / `EraseUserData.sh`
-
-</details>
-
-<details>
-<summary>Step 1: Flash the Firmware (Fresh Install Only)</summary>
-
-> This step will completely erase your existing installation (stock, or any other ROM).
-
-1. Ensure your device is in **fastbootd** mode and connected via USB.  
-   - If you are booted into Android with USB debugging enabled: use `adb reboot fastboot`  
-   - If you are already in fastboot: use `fastboot reboot fastboot`  
-   You will know you are in the right mode when your device shows `fastbootd` on screen.  
-2. Close any other terminal or command prompt windows that might be using ADB/Fastboot.  
-3. Navigate to the extracted RG Vita Pro folder for your chosen edition (**Lite recommended**).  
-4. Run the flash script:  
-   - **Windows:** double-click `FlashPartitions.bat`  
-   - **macOS/Linux:** open a terminal in the folder and run `sh FlashPartitions.sh`  
-5. The script will detect the device, confirm connection, and then program all required partitions.  
-6. Flashing can take up to 10 minutes. Do not disconnect the cable or power off the device.
-
-When the script reports completion, leave the device connected for the next step.
-
-</details>
-
-<details>
-<summary>Step 2: Erase User Data (Mandatory)</summary>
-
-A full data wipe is required to ensure compatibility with the new Android 14 base and partition layout.
-
-1. In the same RG Vita Pro folder, run the erase script:  
-   - **Windows:** double-click `EraseUserData.bat`  
-   - **macOS/Linux:** run `sh EraseUserData.sh`  
-2. This will factory-reset the device and prepare it for GammaOS Next.  
-3. The process can take several minutes; the script will indicate when it is complete.
-
-Once this step is finished, you can safely disconnect the USB cable.
-
-</details>
-
-</details>
-
-<details>
-<summary>Step 4: Initial Boot and Setup</summary>
+<summary>Initial Boot and Setup</summary>
 
 1. Press the Power button once to reboot the device.  
 2. The first boot into GammaOS Next can take 1 to 3 minutes and may appear to hang at the Anbernic logo. This is normal while Android optimizes the system.  
@@ -1533,21 +1454,11 @@ Once this step is finished, you can safely disconnect the USB cable.
   - Try a different SD card (some cards are unreliable or incompatible).
   - Ensure you wrote the correct image (`*_SDCARDINSTALL.img`) and did not just copy the file onto the card.
 
-- **Device not detected by fastboot/fastbootd (Fastboot Install)**
-  - Reinstall ADB/Fastboot tools.
-  - Try `fastboot devices` to confirm the connection.
-  - Try a different USB cable and port.
-
-- **Fastboot flash script fails or hangs**
-  - Ensure no other fastboot instances are active.
-  - Re-extract the archive into a new folder and try again.
-  - Confirm you are running the scripts from your chosen edition folder (Lite or Full).
-
 - **Device stuck on boot logo after flashing**
-  - Fastboot method: re-run `EraseUserData.bat` or `sh EraseUserData.sh`.
   - If you installed **Full** and performance is poor, re-install using **Lite**.
+  - Re-burn the SD card image and flash again.
 
-For persistent issues, open a GitHub Issue with your device model, exact build name, and output from the flash scripts.
+For persistent issues, open a GitHub Issue with your device model and exact build name.
 
 </details>
 
