@@ -1394,29 +1394,25 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 
 1. **GammaOS Next Release (RG Vita Pro)**
    - This release is installed via **SD Card**: burn the image to a microSD card, insert it, and the device auto-flashes internal storage.
-   - Two firmware packages are provided. Pick **one** and download every part of that package (do not mix parts between packages):
-     - **Option 1: Standard (Overclocked)** - recommended for most users. Ships with the factory overclock.
-     - **Option 2: No Overclock** - fallback package for users whose devices fail to boot, reboot unexpectedly, or refuse to start on the overclocked build. Runs the CPU, GPU, and memory at Rockchip stock clocks and voltages.
-   - **Option 1 (Overclocked) - 12 parts:**
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.002`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.003`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.004`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.005`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.006`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.007`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.008`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.009`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.010`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.011`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.012`
-   - **Option 2 (No Overclock) - 3 parts:**
-     - `RG_VITA_PRO_GammaOS_v1.3.0_NO_OC_SDCARDINSTALL.7z.001`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_NO_OC_SDCARDINSTALL.7z.002`
-     - `RG_VITA_PRO_GammaOS_v1.3.0_NO_OC_SDCARDINSTALL.7z.003`
-   - Each package provides **both** editions:
-     - **GammaOS Lite** (recommended, best performance and battery)
-     - **GammaOS Full** (includes Google Services)
+   - There are **four** separate archives to choose from. Pick the one that matches your edition and overclock preference, then download **both parts** of that archive. Do not mix parts between archives.
+   - **Edition:**
+     - **GammaOS Lite** (recommended) - no Google Services, best performance and battery.
+     - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
+   - **Overclock:**
+     - **Standard (Overclocked)** - recommended. Ships with the factory overclock.
+     - **No Overclock** - fallback for users whose devices fail to boot on the overclock. Runs at Rockchip stock clocks and voltages.
+   - **Standard (Overclocked) - Lite (recommended):**
+     - `RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.7z.001`
+     - `RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.7z.002`
+   - **Standard (Overclocked) - Full:**
+     - `RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.7z.001`
+     - `RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.7z.002`
+   - **No Overclock - Lite:**
+     - `NO_OC_RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.7z.001`
+     - `NO_OC_RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.7z.002`
+   - **No Overclock - Full:**
+     - `NO_OC_RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.7z.001`
+     - `NO_OC_RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.7z.002`
 
 2. **7-Zip**
    - Install 7-Zip (or another archive tool capable of extracting split archives).
@@ -1436,18 +1432,13 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 > This method will overwrite the existing Anbernic stock OS on internal storage.
 
 ### Step A: Prepare the SD Card Image
-1. Place the split archive parts for the package you downloaded in the same folder:
-   - **Overclocked package:** all **12** parts (`RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001` through `.012`).
-   - **No Overclock package:** all **3** parts (`RG_VITA_PRO_GammaOS_v1.3.0_NO_OC_SDCARDINSTALL.7z.001` through `.003`).
-2. Right-click the `.7z.001` file of your chosen package and choose "7-Zip -> Extract Here".
-3. Extraction will produce **two images**. For the overclocked package:
-   - `RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.img`
-   - `RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.img`
-
-   For the No Overclock package:
-   - `RG_VITA_PRO_GammaOS_Full_v1.3.0_NO_OC_SDCARDINSTALL.img`
-   - `RG_VITA_PRO_GammaOS_Lite_v1.3.0_NO_OC_SDCARDINSTALL.img`
-4. Choose which one to install (**Lite recommended** for best performance and battery).
+1. Place both parts of the archive you downloaded in the same folder.
+2. Right-click the `.7z.001` file and choose "7-Zip -> Extract Here".
+3. Extraction will produce a single `.img` file matching your choice:
+   - `RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.img` (OC Lite)
+   - `RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.img` (OC Full)
+   - `NO_OC_RG_VITA_PRO_GammaOS_Lite_v1.3.0_SDCARDINSTALL.img` (No OC Lite)
+   - `NO_OC_RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.img` (No OC Full)
 
 ### Step B: Burn the Image to SD Card
 1. Use an imaging tool to write the chosen `.img` to your microSD card (this will erase the card):
