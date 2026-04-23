@@ -1385,7 +1385,7 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 
 1. **GammaOS Next Release (RG Vita Pro)**
    - This release is installed via **SD Card**: burn the image to a microSD card, insert it, and the device auto-flashes internal storage.
-   - Download all **11** parts of the split archive (every part is required to extract):
+   - Download all **12** parts of the split archive (every part is required to extract):
      - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001`
      - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.002`
      - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.003`
@@ -1397,6 +1397,7 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
      - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.009`
      - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.010`
      - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.011`
+     - `RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.012`
    - The package provides **both** editions:
      - **GammaOS Lite** (recommended, best performance and battery)
      - **GammaOS Full** (includes Google Services)
@@ -1419,7 +1420,7 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 > This method will overwrite the existing Anbernic stock OS on internal storage.
 
 ### Step A: Prepare the SD Card Image
-1. Place all **11** split archive parts in the same folder (`RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001` through `.011`).  
+1. Place all **12** split archive parts in the same folder (`RG_VITA_PRO_GammaOS_v1.3.0_SDCARDINSTALL.7z.001` through `.012`).  
 2. Right-click the `.7z.001` file and choose "7-Zip -> Extract Here".  
 3. Extraction will produce **two images**:
    - `RG_VITA_PRO_GammaOS_Full_v1.3.0_SDCARDINSTALL.img`
