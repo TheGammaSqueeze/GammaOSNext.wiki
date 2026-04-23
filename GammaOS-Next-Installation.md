@@ -597,6 +597,15 @@ Grab it from here and follow the instructions: https://drive.google.com/file/d/1
 
 ## Retroid Pocket Classic
 
+> ### ⚠️ Hardware Compatibility Notice ⚠️
+>
+> **Retroid silently revised the Pocket Classic hardware in March 2026.** Units manufactured **after March 2026** are **no longer compatible** with GammaOS Next and will **boot loop on the Retroid logo** if flashed.
+>
+> - Units manufactured **before March 2026**: fully compatible, flash as normal.
+> - Units manufactured **March 2026 and later**: **do not flash this release** - your device will boot loop and require reflashing stock firmware to recover.
+>
+> Check the sticker on the box or the back of the device for the manufacturing date before proceeding.
+
 <details>
 <summary>Installation Video Guide</summary>
 
