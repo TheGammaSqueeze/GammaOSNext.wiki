@@ -1489,3 +1489,116 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
 4. When flashing finishes, power off, remove the SD card, and power the device back on. It will boot into the factory Anbernic Android.
 
 </details>
+
+## AYANEO Pocket Air Mini
+
+<details>
+<summary>Installation Video Guide</summary>
+
+- _No video guide available at this time._
+
+</details>
+
+<details>
+<summary>Prerequisites (Windows Only)</summary>
+
+> **Note:** Installing GammaOS will wipe your device.
+> **Note:** If you have flashed your device previously using this guide, your USB drivers are already installed. You can skip the driver installation step.
+
+1. **GammaOS Next Release (AYANEO Pocket Air Mini)**
+   - Download the firmware from the latest release:
+     https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.3.1-AYANEOPOCKETAIRMINI
+   - The archive contains both Lite and Full builds. Choose the one that suits you:
+     - **GammaOS Lite** (recommended) - no Google Services, best performance and battery life.
+     - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
+   - Download all three parts of the firmware archive:
+     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.001`
+     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.002`
+     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.003`
+
+2. **7-Zip**
+   - Install 7-Zip (or another archive tool capable of extracting split archives).
+
+3. **MediaTek USB Drivers**
+   - Included in the firmware archive (Driver_Auto_Installer_EXE_v5.2307.00 folder).
+
+4. **SP Flash Tool**
+   - Included in the firmware archive (SP_Flash_Tool_v5_NO_Format folder).
+
+</details>
+
+<details>
+<summary>Step 1: Install USB Drivers</summary>
+
+> If you have flashed your device previously using this guide, your drivers should already be installed. You can skip this step.
+
+1. In the extracted archive, open the **Driver_Auto_Installer_EXE_v5.2307.00** folder.
+2. Double-click **DriverInstall.exe** to install MediaTek USB drivers.
+3. Restart your computer after installation completes.
+
+</details>
+
+<details>
+<summary>Step 2: Prepare the Firmware Archive</summary>
+
+1. Place all three `.7z` parts in the same folder.
+2. Right-click on the `.7z.001` file and choose "7-Zip -> Extract Here".
+3. After extraction, you will have two folders:
+   - `AYANEO_Pocket_Air_Mini_GammaOS_Next_Full_v1.3.1` - Full edition (with Google Services)
+   - `AYANEO_Pocket_Air_Mini_GammaOS_Next_Lite_v1.3.1` - Lite edition (no Google Services)
+4. Open the folder for the edition you want to flash.
+
+</details>
+
+<details>
+<summary>Step 3: Flash the Firmware</summary>
+
+This will fully wipe the device.
+
+1. In the extracted archive, open the **SP_Flash_Tool_v5_NO_Format** folder.
+2. Run **flash_tool.exe**.
+3. Click **"choose"** next to **Scatter-loading File** and select the **MT6785_Android_scatter.txt** file from your chosen firmware folder (Full or Lite).
+4. The tool will load the partition list. Verify the images are loaded correctly.
+5. In the dropdown menu (top-left), select **"Format All + Download"**.
+6. Scroll through the partition list and ensure **"userdata" is unchecked** (this allows Android to claim the full storage on first boot).
+7. **Turn off the AYANEO Pocket Air Mini completely.**
+8. Click the **Download** button in SP Flash Tool.
+9. **While the device is off**, connect the USB cable from your PC to the device. SP Flash Tool will detect the device automatically and begin flashing.
+10. You will see a progress bar at the bottom. **Do not disconnect the USB cable or interrupt the process.**
+11. When flashing completes, a green circle with **"Download OK"** will appear.
+12. Disconnect the USB cable and power on the device.
+
+</details>
+
+<details>
+<summary>Step 4: Initial Setup</summary>
+
+1. **First Boot** takes a bit longer (1 to 3 minutes). Be patient while Android sets up file systems and initial configurations. The screen may appear to hang on the boot logo - this is normal.
+2. Follow the on-screen prompts to complete initial setup.
+3. Once setup completes, you will land on the GammaOS Next home screen.
+
+</details>
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- If SP Flash Tool fails to detect your device, verify:
+  - USB drivers were installed correctly.
+  - USB cable and port are functional.
+  - The device is completely powered off before connecting.
+- If the device does not boot into GammaOS Next after flashing:
+  - Try re-flashing using Format All + Download mode.
+  - Ensure you selected the correct scatter file.
+- For any errors or unexpected behavior, post details on the GammaOS Next GitHub Issues page.
+
+</details>
+
+<details>
+<summary>Stock Firmware (Optional)</summary>
+
+Original stock firmware (AYANEO Pocket Air Mini):
+- https://drive.google.com/file/d/1EueuMf8R8Q-VzJJpLYujaHnc7EGY5W-4/view
+
+Flashed using the same SP Flash Tool process with the stock firmware's scatter file.
+
+</details>
