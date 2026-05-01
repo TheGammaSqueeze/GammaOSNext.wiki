@@ -1511,19 +1511,17 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
    - The archive contains both Lite and Full builds. Choose the one that suits you:
      - **GammaOS Lite** (recommended) - no Google Services, best performance and battery life.
      - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
-   - Download all three parts of the firmware archive:
+   - Download all three parts of the firmware archive plus the tools:
      - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.001`
      - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.002`
      - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.003`
+     - `tools.zip`
 
 2. **7-Zip**
    - Install 7-Zip (or another archive tool capable of extracting split archives).
 
-3. **MediaTek USB Drivers**
-   - Included in the firmware archive (Driver_Auto_Installer_EXE_v5.2307.00 folder).
-
-4. **SP Flash Tool**
-   - Included in the firmware archive (SP_Flash_Tool_v5_NO_Format folder).
+3. **tools.zip**
+   - Contains MediaTek USB drivers and SP Flash Tool. Download from the release assets.
 
 </details>
 
@@ -1532,9 +1530,11 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
 
 > If you have flashed your device previously using this guide, your drivers should already be installed. You can skip this step.
 
-1. In the extracted archive, open the **Driver_Auto_Installer_EXE_v5.2307.00** folder.
-2. Double-click **DriverInstall.exe** to install MediaTek USB drivers.
-3. Restart your computer after installation completes.
+1. Extract **tools.zip**.
+2. Open the **MTK_USB_DRIVER** folder.
+3. Run **Mediatek_Driver_Auto-Installer_5.1632.00.exe** to install MediaTek USB drivers.
+4. Run **ADB-and-Fastboot++_v1.1.1.msi** to install ADB and Fastboot tools.
+5. Restart your computer after installation completes.
 
 </details>
 
@@ -1555,7 +1555,7 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
 
 This will fully wipe the device.
 
-1. In the extracted archive, open the **SP_Flash_Tool_v5_NO_Format** folder.
+1. From the extracted **tools.zip**, open the **SP_Flash_Tool_v5.1924_Win** folder.
 2. Run **flash_tool.exe**.
 3. Click **"choose"** next to **Scatter-loading File** and select the **MT6785_Android_scatter.txt** file from your chosen firmware folder (Full or Lite).
 4. The tool will load the partition list. Verify the images are loaded correctly.
