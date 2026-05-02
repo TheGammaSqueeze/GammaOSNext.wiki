@@ -1560,13 +1560,12 @@ This will fully wipe the device.
 3. Click **"choose"** next to **Scatter-loading File** and select the **MT6785_Android_scatter.txt** file from your chosen firmware folder (Full or Lite).
 4. The tool will load the partition list. Verify the images are loaded correctly.
 5. In the dropdown menu (top-left), select **"Format All + Download"**.
-6. Scroll through the partition list and ensure **"userdata" is unchecked** (this allows Android to claim the full storage on first boot).
-7. **Turn off the AYANEO Pocket Air Mini completely.**
-8. Click the **Download** button in SP Flash Tool.
-9. **While the device is off**, connect the USB cable from your PC to the device. SP Flash Tool will detect the device automatically and begin flashing.
-10. You will see a progress bar at the bottom. **Do not disconnect the USB cable or interrupt the process.**
-11. When flashing completes, a green circle with **"Download OK"** will appear.
-12. Disconnect the USB cable and power on the device.
+6. **Turn off the AYANEO Pocket Air Mini completely.**
+7. Click the **Download** button in SP Flash Tool.
+8. **While the device is off**, connect the USB cable from your PC to the device. SP Flash Tool will detect the device automatically and begin flashing.
+9. You will see a progress bar at the bottom. **Do not disconnect the USB cable or interrupt the process.**
+10. When flashing completes, a green circle with **"Download OK"** will appear.
+11. Disconnect the USB cable and power on the device.
 
 </details>
 
