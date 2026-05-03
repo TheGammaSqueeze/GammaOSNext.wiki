@@ -1550,15 +1550,15 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
 </details>
 
 <details>
-<summary>Step 3: Flash the Firmware</summary>
+<summary>Step 3 (Fresh Install): Flash the Firmware</summary>
 
-This will fully wipe the device.
+> Use this if you are coming from **stock firmware** or any non-GammaOS ROM. **This will fully wipe the device.**
 
 1. From the extracted **tools.zip**, open the **SP_Flash_Tool_v5.1924_Win** folder.
 2. Run **flash_tool.exe**.
 3. Click **"choose"** next to **Scatter-loading File** and select the **MT6785_Android_scatter.txt** file from your chosen firmware folder (Full or Lite).
 4. The tool will load the partition list. Verify the images are loaded correctly.
-5. In the dropdown menu (top-left), select **"Format All + Download"**.
+5. In the dropdown menu (top-left), change from "Download Only" to **"Format All + Download"**.
 6. **Turn off the AYANEO Pocket Air Mini completely.**
 7. Click the **Download** button in SP Flash Tool.
 8. **While the device is off**, connect the USB cable from your PC to the device. SP Flash Tool will detect the device automatically and begin flashing.
@@ -1569,10 +1569,29 @@ This will fully wipe the device.
 </details>
 
 <details>
+<summary>Step 3 (Upgrading from a previous version): Update the Firmware</summary>
+
+> Use this if you are **already running GammaOS Next** and want to update to a newer version **without losing your data**.
+
+1. From the extracted **tools.zip**, open the **SP_Flash_Tool_v5.1924_Win** folder.
+2. Run **flash_tool.exe**.
+3. Click **"choose"** next to **Scatter-loading File** and select the **MT6785_Android_scatter.txt** file from your chosen firmware folder (Full or Lite). **Make sure you choose the same variant you already have installed** (Lite to Lite, Full to Full).
+4. The tool will load the partition list. Verify the images are loaded correctly.
+5. **Important:** ensure the dropdown menu (top-left) is set to **"Download Only"**. Do **NOT** select "Format All + Download" as that will wipe your data.
+6. **Turn off the AYANEO Pocket Air Mini completely.**
+7. Click the **Download** button in SP Flash Tool.
+8. **While the device is off**, connect the USB cable from your PC to the device. SP Flash Tool will detect the device automatically and begin flashing.
+9. You will see a progress bar at the bottom. **Do not disconnect the USB cable or interrupt the process.**
+10. When flashing completes, a green circle with **"Download OK"** will appear.
+11. Disconnect the USB cable and power on the device. First boot after the update may take a couple of minutes.
+
+</details>
+
+<details>
 <summary>Step 4: Initial Setup</summary>
 
 1. **First Boot** takes a bit longer (1 to 3 minutes). Be patient while Android sets up file systems and initial configurations. The screen may appear to hang on the boot logo - this is normal.
-2. Follow the on-screen prompts to complete initial setup.
+2. Follow the on-screen prompts to complete initial setup (fresh install only - upgrades will boot straight to your existing setup).
 3. Once setup completes, you will land on the GammaOS Next home screen.
 
 </details>
