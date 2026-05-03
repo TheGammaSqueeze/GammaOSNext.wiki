@@ -1511,10 +1511,9 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
    - The archive contains both Lite and Full builds. Choose the one that suits you:
      - **GammaOS Lite** (recommended) - no Google Services, best performance and battery life.
      - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
-   - Download all three parts of the firmware archive plus the tools:
-     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.001`
-     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.002`
-     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.1.7z.003`
+   - Download both parts of the firmware archive plus the tools:
+     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.2.7z.001`
+     - `AYANEO_Pocket_Air_Mini_GammaOS_Next_v1.3.2.7z.002`
      - `tools.zip`
 
 2. **7-Zip**
@@ -1541,11 +1540,11 @@ If your device fails to boot or you want to return to stock Anbernic Android, yo
 <details>
 <summary>Step 2: Prepare the Firmware Archive</summary>
 
-1. Place all three `.7z` parts in the same folder.
+1. Place both `.7z` parts in the same folder.
 2. Right-click on the `.7z.001` file and choose "7-Zip -> Extract Here".
 3. After extraction, you will have two folders:
-   - `AYANEO_Pocket_Air_Mini_GammaOS_Next_Full_v1.3.1` - Full edition (with Google Services)
-   - `AYANEO_Pocket_Air_Mini_GammaOS_Next_Lite_v1.3.1` - Lite edition (no Google Services)
+   - `AYANEO_Pocket_Air_Mini_GammaOS_Next_Full_v1.3.2` - Full edition (with Google Services)
+   - `AYANEO_Pocket_Air_Mini_GammaOS_Next_Lite_v1.3.2` - Lite edition (no Google Services)
 4. Open the folder for the edition you want to flash.
 
 </details>
