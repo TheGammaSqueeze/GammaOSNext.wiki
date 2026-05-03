@@ -1,3 +1,20 @@
+## v1.3.2 (May 2026)
+
+A stability and compatibility release focused on lock screen reliability, Nano boot improvements, and input fixes.
+
+### Fixed
+- **Lock screen unlock loop on software keymaster devices** (e.g. AYANEO Pocket AIR Mini): entering the correct PIN/password/pattern crashed SystemUI in a loop instead of unlocking. Root cause was the HIDL Keymaster 4.0 compat layer rejecting auth tokens for SID-bound synthetic password keys. The SP protector key now skips auth-binding when the keymaster security level is SOFTWARE - the inner credential-derived encryption layer still protects the blob. Devices with hardware-backed keymaster/KeyMint are unaffected.
+- **GammaPad grabbed the touchscreen when no controller was defined**, leaving the user with only a mouse cursor and no touch input. When `persist.gammaos.gamepad.devices` was empty, `shouldGrabDevice()` returned true for all devices, bypassing gamepad capability checks. Now returns false so only devices passing the standard stick-axes + gamepad-button checks are grabbed.
+- **`locksettings verify` crashed in Nano minimal boot** with a NullPointerException on TrustManager and DevicePolicyManager. Added null guards in `LockPatternUtils.reportSuccessful/FailedPasswordAttempt()`.
+- **Libretro Quick Resume preview** broken for zip ROMs, CE storage race on early boot, and RZIP save state format not recognised.
+- **SensorService crash-loop** on Nano boot from residual boot timing log calls.
+
+### Added
+- **Nano CE auto-unlock**: when a PIN/password/pattern is set in normal Android, the credential is cached in DE storage. On Nano boot, a new `nano-ce-unlock` service reads it and verifies against LockSettingsService, unlocking CE storage so game saves and ROM data are accessible without the Android lock screen.
+- **Boot animation** with 60 fps fade-in/out and XP-style loading bar.
+
+---
+
 ## v1.3.0 / v1.3.1 (April 2026)
 
 This is a milestone release: a brand-new **boot-to-game** experience called **GammaOS Nano**, a full **in-place OTA update system**, a **native gamepad daemon** that replaces the older input plumbing, a **Settings Toolbox** that finally exposes GammaOS's hidden `persist.gammaos.*` knobs to end users, and a mountain of stability and boot-speed wins underneath.
