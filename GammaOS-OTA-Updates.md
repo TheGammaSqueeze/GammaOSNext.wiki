@@ -1,5 +1,9 @@
 # GammaOS OTA Updates
 
+> **Important:** OTA updates are only available for devices running **GammaOS Next v1.3.x or higher**. If your device is on an older version (v1.2.x or below), the OTA system is not yet included in your build. A new device-specific release that incorporates the OTA system will be made available at a future date - please wait for that release before attempting to use OTA.
+>
+> **Do not attempt to install OTA packages through the Android Recovery UI.** GammaOS OTA packages are not standard Android recovery zips and will not work there. Always install through the built-in updater as described below.
+
 GammaOS Next includes a built-in system update mechanism that lets you download and install updates directly on-device, without needing a PC, fastboot, or recovery mode. Updates are applied in-place while the device is running.
 
 ## Requirements
