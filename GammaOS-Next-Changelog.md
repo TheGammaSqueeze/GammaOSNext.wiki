@@ -12,6 +12,10 @@ A stability and compatibility release focused on lock screen reliability, Nano b
 ### Added
 - **Nano CE auto-unlock**: when a PIN/password/pattern is set in normal Android, the credential is cached in DE storage. On Nano boot, a new `nano-ce-unlock` service reads it and verifies against LockSettingsService, unlocking CE storage so game saves and ROM data are accessible without the Android lock screen.
 - **Boot animation** with 60 fps fade-in/out and XP-style loading bar.
+- **Rockchip DP and HDMI audio output**: auto-detects Rockchip boards via `ro.hardware` and registers external audio devices on hotplug. DP over USB-C registers as SPDIF (matching the vendor HAL's internal mapping of the `rockchipdp0` card), HDMI registers as DEVICE_OUT_HDMI (for boards with the `rockchiphdmi` card via DTBO). Preferred routing: HDMI > DP > speaker, with independent hotplug tracking and automatic fallback to speakers on disconnect.
+
+### Fixed
+- **WiFi unable to connect on Rockchip devices**: `customization.sh` killed `tee-supplicant` on every boot, breaking the OPTEE-backed KeyMint HAL. All `keystore2` key generation calls hung indefinitely, preventing WPA authentication. Removed the `tee-supplicant` kill so the TEE stays available for cryptographic operations.
 
 ---
 
