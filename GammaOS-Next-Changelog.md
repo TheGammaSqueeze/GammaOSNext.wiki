@@ -16,6 +16,7 @@ A stability and compatibility release focused on lock screen reliability, Nano b
 
 ### Fixed
 - **WiFi unable to connect on Rockchip devices**: `customization.sh` killed `tee-supplicant` on every boot, breaking the OPTEE-backed KeyMint HAL. All `keystore2` key generation calls hung indefinitely, preventing WPA authentication. Removed the `tee-supplicant` kill so the TEE stays available for cryptographic operations.
+- **logcat permanently broken and app launches delayed on Pocket AIR Mini** (GApps build only): logd's reader thread called `waitForService("logcat")` when a privileged Google Play Services process connected to the log socket, deadlocking `logd_lock` and blocking all future log reads plus any code path that writes to logd. Fixed by starting `LogcatManagerService` in the Nano minimal boot path so the binder endpoint is available immediately.
 
 ---
 
