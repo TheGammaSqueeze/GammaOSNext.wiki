@@ -4,6 +4,8 @@
 >
 > **Do not attempt to install OTA packages through the Android Recovery UI.** GammaOS OTA packages are not standard Android recovery zips and will not work there. Always install through the built-in updater as described below.
 
+See the [GammaOS Next Changelog](GammaOS-Next-Changelog) for a full list of changes in each version.
+
 GammaOS Next includes a built-in system update mechanism that lets you download and install updates directly on-device, without needing a PC, fastboot, or recovery mode. Updates are applied in-place while the device is running.
 
 ## Requirements
