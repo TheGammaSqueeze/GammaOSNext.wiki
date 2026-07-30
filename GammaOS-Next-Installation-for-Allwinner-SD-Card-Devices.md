@@ -19,7 +19,7 @@ GammaOS Next for Allwinner A133P devices boots and runs entirely from a microSD 
 
 ![Recommended Card](images/allwinner-sd/recommended_card.png)
 
-## Method A: PhoenixCard (Windows)
+## Flash with PhoenixCard (Windows)
 
 Use this method if you want the image to auto-expand to your card size.
 
@@ -31,19 +31,6 @@ Use this method if you want the image to auto-expand to your card size.
 
 4. Once PhoenixCard finishes, remove the card, insert it into the device, and power on.
 
-## Method B: OpenixCard (Linux / Other)
-
-1. Install **OpenixCard**: https://github.com/YuzukiTsuru/OpenixCard
-2. Download the relevant `OpenixCard_` file from the release and extract it using the password from Patreon. You will have a subfolder called `GammaOS_Next_XXX.img.files`.
-3. Edit the `GammaOS_Next_XXX.cfg` file inside the `GammaOS_Next_XXX.img.files/` folder, and change the size of the last partition (called `UDISK`) to match your SD card size minus 8GB.
-4. Generate an image that can be used with dd or another tool:
-
-   ```
-   OpenixCard -p GammaOS_Next_XXX.img.files/
-   ```
-
-5. Your image will be in the `GammaOS_Next_XXX.img.files/` subfolder, called `GammaOS_Next_XXX.img`. Flash it to your card with dd, then insert it and power on.
-
 ## First Boot
 
 1. Insert the flashed microSD card and power on the device.
@@ -54,7 +41,7 @@ Use this method if you want the image to auto-expand to your card size.
 ## Troubleshooting Tips
 
 - If the device does not boot from the card:
-  - Re-flash using a different tool or method.
+  - Re-flash with PhoenixCard.
   - Verify the card is genuine and meets the A2 speed recommendation.
   - Make sure the download and extraction completed without errors.
 - To return to stock firmware, simply power off and remove the microSD card; the internal firmware is untouched.
