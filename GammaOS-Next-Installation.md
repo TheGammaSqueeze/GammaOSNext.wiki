@@ -1388,9 +1388,9 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
      - **GammaOS Lite** (recommended) - no Google Services, best performance and battery life.
      - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
    - Download all three parts of the firmware archive:
-     - `ums512_1h10_rg_rotate_gammaos_1.4.7z.001`
-     - `ums512_1h10_rg_rotate_gammaos_1.4.7z.002`
-     - `ums512_1h10_rg_rotate_gammaos_1.4.7z.003`
+     - `ums512_1h10_rg_rotate_gammaos_1.4_splpatched.7z.001`
+     - `ums512_1h10_rg_rotate_gammaos_1.4_splpatched.7z.002`
+     - `ums512_1h10_rg_rotate_gammaos_1.4_splpatched.7z.003`
    - Also download:
      - `UnisocTools_RG_ROTATE.zip`
 
@@ -1422,8 +1422,8 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 1. Place all three `.7z` parts in the same folder.  
 2. Right-click on the `.7z.001` file and choose "7-Zip -> Extract Here".  
 3. After extraction, you will have two `.pac` files:
-   - `ums512_1h10_rg_rotate_gammaos_1.4_lite.pac` - Lite edition (no Google Services)
-   - `ums512_1h10_rg_rotate_gammaos_1.4_full.pac` - Full edition (with Google Services)
+   - `ums512_1h10_rg_rotate_gammaos_1.4_lite_splpatched.pac` - Lite edition (no Google Services)
+   - `ums512_1h10_rg_rotate_gammaos_1.4_full_splpatched.pac` - Full edition (with Google Services)
 4. Choose the `.pac` file you want to flash.
 
 </details>
