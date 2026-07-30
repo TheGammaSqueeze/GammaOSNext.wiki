@@ -1433,11 +1433,13 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 
 This will fully wipe the device.
 
+> **Remove all SD cards from the device before flashing.** A patched SPL can otherwise try to boot from an SD card and leave you on a black screen (see the Troubleshooting Tips below).
+
 1. In the UnisocTools/SPRD_Download_Tool folder, locate and run `UpgradeDownload.exe`.  
 2. In the Flash Tool window, click **Load Packet** (or the folder icon).  
 3. Browse to the folder you extracted and select the `.pac` file you want to flash (Lite or Full).  
 4. The tool will parse the file and display information like device name and firmware version. Confirm it matches.  
-5. Ensure your device is powered off and no USB cable is connected.  
+5. Ensure your device is powered off, no USB cable is connected, and all SD cards are removed.  
 6. Click the **Play/Start** button in `UpgradeDownload.exe`.  
 7. **Open the RG Rotate to the open (slid-open) position.** Then **hold down the Back button in the middle of the joypad** and, while holding it, connect the USB cable to your PC. The flash tool will detect the device in "Download" mode.  
 8. The flashing process will begin. You will see a progress bar - do not disconnect or power on during this step.  
@@ -1467,6 +1469,7 @@ This will fully wipe the device.
   - The device is opened to the slid-open position and the Back button (in the middle of the joypad) is held down firmly during connection.  
   - USB cable and port are functional.  
 - If the flash stalls or errors partway through, restart it by holding the **Back button, Volume Down and Power** together until flashing starts again.  
+- If the device shows a black screen on boot or reboot, the patched SPL may be trying to boot from an invalid OS SD card. Remove the SD card and reboot the device by holding **Volume Down and Power** until it restarts.  
 - If the device does not boot into GammaOS Next after flashing:  
   - Double-check that you used the correct `.pac` file for RG Rotate.  
   - Ensure the device filesystem was formatted (it may reboot and re-format automatically).  
