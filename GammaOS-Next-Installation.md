@@ -1475,6 +1475,19 @@ This will fully wipe the device.
 
 </details>
 
+<details>
+<summary>Stock Firmware (Optional)</summary>
+
+If you ever need to unbrick or revert to the original firmware, download the stock firmware for the RG Rotate:  
+- https://drive.google.com/file/d/1dPmJk1nY9gvTtups1CF1hXQ-WHGoiF3P/view?usp=sharing
+
+Flash it using the same instructions as GammaOS Next (use the stock `.pac` instead):  
+- Extract the stock firmware archive until you have the `.pac` file.  
+- Run `UpgradeDownload.exe` from the UnisocTools package and load the stock `.pac`.  
+- Enter download mode the same way: open the RG Rotate to the open position, hold the **Back button in the middle of the joypad**, then connect the USB cable. If the flash stalls, restart it by holding the **Back button, Volume Down and Power** together until flashing starts again.
+
+</details>
+
 ## Anbernic RG Vita Pro
 
 <details>
