@@ -4,8 +4,6 @@
 
 GammaOS Next for Allwinner A133P devices boots and runs entirely from a microSD card, so it leaves the device's internal stock firmware untouched. You simply flash the image to a card, insert it, and boot. To go back to stock, remove the card.
 
-This guide covers the supported Allwinner A133P SD card handhelds, currently the **TrimUI Smart Pro** and **MagicX Zero28**.
-
 ## Prerequisites
 
 1. **Patreon Password**
