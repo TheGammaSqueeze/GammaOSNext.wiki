@@ -1367,6 +1367,112 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 
 </details>
 
+## Anbernic RG Rotate
+<details>
+<summary>Installation Video Guide</summary>
+
+- No video guide available yet for RG Rotate. If one becomes available, it will be linked here.
+
+</details>
+
+<details>
+<summary>Prerequisites (Windows Only)</summary>
+
+> **Note:** Installing GammaOS will wipe your device.  
+> **Note:** If you are already running GammaOS Next and previously followed this guide, your USB drivers are already installed. In that case, you can skip **Step 1** and go straight to **Step 2**.
+
+1. **GammaOS Next Release (RG Rotate)**
+   - Download the firmware and tools from the latest release:  
+     https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.0-ANBERNICRGROTATE
+   - The archive contains both Lite and Full `.pac` files. Choose the one that suits you:
+     - **GammaOS Lite** (recommended) - no Google Services, best performance and battery life.
+     - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
+   - Download all three parts of the firmware archive:
+     - `ums512_1h10_rg_rotate_gammaos_1.4.7z.001`
+     - `ums512_1h10_rg_rotate_gammaos_1.4.7z.002`
+     - `ums512_1h10_rg_rotate_gammaos_1.4.7z.003`
+   - Also download:
+     - `UnisocTools_RG_ROTATE.zip`
+
+2. **7-Zip**  
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You will need it to combine and extract the `.7z.001` through `.7z.003` files.
+
+3. **Install Latest, 2005, 2008 and 2010 Microsoft Visual C++ Redistributable version**
+   - https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version
+   - Install both x86 and x64.
+
+</details>
+
+<details>
+<summary>Step 1: Install USB Drivers</summary>
+
+> If you are already on GammaOS Next and have flashed your device previously using this guide, your drivers should already be installed. You can skip this step.
+
+1. Extract `UnisocTools_RG_ROTATE.zip` and open the UnisocTools folder.  
+2. Navigate to the **UnisocDrivers** subfolder.  
+3. Run the driver installer (e.g., `DPInst64.exe` or whichever installer is provided) to install UniSoc/Spreadtrum USB drivers.  
+   - On Windows 11, the Windows 10 driver package works fine.  
+   - After installation, you should see UniSoc-related drivers listed in Device Manager once a device is connected in bootloader mode.
+
+</details>
+
+<details>
+<summary>Step 2: Prepare the Firmware Archive</summary>
+
+1. Place all three `.7z` parts in the same folder.  
+2. Right-click on the `.7z.001` file and choose "7-Zip -> Extract Here".  
+3. After extraction, you will have two `.pac` files:
+   - `ums512_1h10_rg_rotate_gammaos_1.4_lite.pac` - Lite edition (no Google Services)
+   - `ums512_1h10_rg_rotate_gammaos_1.4_full.pac` - Full edition (with Google Services)
+4. Choose the `.pac` file you want to flash.
+
+</details>
+
+<details>
+<summary>Step 3: Flash the Firmware</summary>
+
+This will fully wipe the device.
+
+1. In the UnisocTools/SPRD_Download_Tool folder, locate and run `UpgradeDownload.exe`.  
+2. In the Flash Tool window, click **Load Packet** (or the folder icon).  
+3. Browse to the folder you extracted and select the `.pac` file you want to flash (Lite or Full).  
+4. The tool will parse the file and display information like device name and firmware version. Confirm it matches.  
+5. Ensure your device is powered off and no USB cable is connected.  
+6. Click the **Play/Start** button in `UpgradeDownload.exe`.  
+7. **Open the RG Rotate to the open (slid-open) position.** Then **hold down the Back button in the middle of the joypad** and, while holding it, connect the USB cable to your PC. The flash tool will detect the device in "Download" mode.  
+8. The flashing process will begin. You will see a progress bar - do not disconnect or power on during this step.  
+9. Once flashing completes, the tool will show a "Passed" or "OK" or "Reset" status. The device will automatically reboot and perform an internal format (factory reset). Disconnect your USB cable after this point.  
+10. Let the device finish formatting and then reboot. It will boot into GammaOS Next on its first launch, which can take up to 2-3 minutes as it initializes.
+
+> **If you ever need to restart the flash** (for example if it stalls or errors), hold down the **Back button, Volume Down and Power** together until flashing starts again.
+
+</details>
+
+<details>
+<summary>Step 4: Initial Setup</summary>
+
+1. **First Boot** takes a bit longer. Be patient while Android sets up file systems and initial configurations.  
+2. Follow the on-screen prompts to complete initial setup.  
+3. Once setup completes, you will land on the GammaOS Next home screen. You are all set!
+
+</details>
+
+<details>
+<summary>Troubleshooting Tips</summary>
+
+- If the flash tool fails to detect your device, verify:  
+  - USB drivers were installed correctly.  
+  - The device is opened to the slid-open position and the Back button (in the middle of the joypad) is held down firmly during connection.  
+  - USB cable and port are functional.  
+- If the flash stalls or errors partway through, restart it by holding the **Back button, Volume Down and Power** together until flashing starts again.  
+- If the device does not boot into GammaOS Next after flashing:  
+  - Double-check that you used the correct `.pac` file for RG Rotate.  
+  - Ensure the device filesystem was formatted (it may reboot and re-format automatically).  
+  - Try re-flashing.  
+- For any errors or unexpected behavior, post details (error messages, device model) on the GammaOS Next GitHub Issues page.
+
+</details>
+
 ## Anbernic RG Vita Pro
 
 <details>
