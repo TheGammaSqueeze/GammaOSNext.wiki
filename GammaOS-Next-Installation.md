@@ -1444,6 +1444,8 @@ This will fully wipe the device.
 9. Once flashing completes, the tool will show a "Passed" or "OK" or "Reset" status. The device will automatically reboot and perform an internal format (factory reset). Disconnect your USB cable after this point.  
 10. Let the device finish formatting and then reboot. It will boot into GammaOS Next on its first launch, which can take up to 2-3 minutes as it initializes.
 
+> **On the very first boot after flashing, the screen may stay blank for up to a minute.** This is completely normal while the device initializes. Just wait and the GammaOS Next boot will appear.
+
 > **If you ever need to restart the flash** (for example if it stalls or errors), hold down the **Back button, Volume Down and Power** together until flashing starts again.
 
 </details>
