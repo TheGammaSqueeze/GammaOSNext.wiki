@@ -1524,6 +1524,57 @@ Flash it using the same instructions as GammaOS Next (use the stock `.pac` inste
 
 </details>
 
+## GKD RG350H Ultra
+
+The GKD RG350H Ultra runs GammaOS entirely from a microSD card, using the Rockchip SDDiskTool to create a bootable card. Your device's internal storage is left untouched - to return to stock, just remove the card.
+
+<details>
+<summary>Recommended SD Card</summary>
+
+A **32GB A2 spec microSD card** is required, with performance equivalent to:
+- [Samsung Pro Plus](https://www.samsung.com/uk/memory-storage/memory-card/memory-card-pro-plus-microsd-card-128gb-mb-md128sa-eu/)
+- [SanDisk Extreme Gaming](https://shop.sandisk.com/en-gb/products/memory-cards/microsd-cards/sandisk-extreme-uhs-i-for-mobile-gaming-microsd?sku=SDSQXAH-064G-GN6GN)
+
+**Do NOT use Amazon Basics or cheap brands - these are unreliable.** Using low-quality cards may result in poor performance or boot failures.
+
+</details>
+
+<details>
+<summary>Instructions (Windows Only)</summary>
+
+### Important Notes
+- **Do NOT use DD, Win32DiskImager, or balenaEtcher** etc. Tools like these will not work. Only use the supplied SDDiskTool.
+- Ensure you have **7-Zip** installed to extract files.
+
+### Steps
+1. **Download Required Files** from the latest GKD RG350H Ultra release:  
+   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.1-GKDRG350HULTRA
+   - `GKD_350H_Ultra_GammaOS_Nano_v1.4.1.7z.001` (the GammaOS image, password-protected)
+   - `SDDiskTool_v1.69_SDBootOnly.zip` (the SD card tool)
+
+2. **Extract Files**:
+   - Extract `SDDiskTool_v1.69_SDBootOnly.zip`.
+   - Extract `GKD_350H_Ultra_GammaOS_Nano_v1.4.1.7z.001` using the password from the release. You will get `GKD_350H_Ultra_GammaOS_Nano_v1.4.1.img`.
+
+3. **Insert SD Card**:
+   - Use a reliable card reader to insert your microSD card.
+
+4. **Open SD Firmware Tool**:
+   - Launch `SD_Firmware_Tool.exe` from the extracted `SDDiskTool` folder.
+
+5. **Select Options**:
+   - Choose **SD Boot** in the application.
+   - Click **Firmware** and select the extracted `GKD_350H_Ultra_GammaOS_Nano_v1.4.1.img` file.
+
+6. **Create the Bootable Card**:
+   - Click **Create**. This may take a few attempts to succeed.
+
+7. **Finish**:
+   - Eject the microSD card once completed.
+   - Insert the card into your GKD RG350H Ultra and power on. First boot can take a couple of minutes as it initialises.
+
+</details>
+
 ## Anbernic RG Vita Pro
 
 <details>
