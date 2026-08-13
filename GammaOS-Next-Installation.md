@@ -1524,9 +1524,9 @@ Flash it using the same instructions as GammaOS Next (use the stock `.pac` inste
 
 </details>
 
-## GKD RG350H Ultra
+## GKD 350H Ultra
 
-The GKD RG350H Ultra runs GammaOS entirely from a microSD card, using the Rockchip SDDiskTool to create a bootable card. Your device's internal storage is left untouched - to return to stock, just remove the card.
+The GKD 350H Ultra runs GammaOS entirely from a microSD card, using the Rockchip SDDiskTool to create a bootable card. Your device's internal storage is left untouched - to return to stock, just remove the card.
 
 <details>
 <summary>Recommended SD Card</summary>
@@ -1547,8 +1547,8 @@ A **32GB A2 spec microSD card** is required, with performance equivalent to:
 - Ensure you have **7-Zip** installed to extract files.
 
 ### Steps
-1. **Download Required Files** from the latest GKD RG350H Ultra release:  
-   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.1-GKDRG350HULTRA
+1. **Download Required Files** from the latest GKD 350H Ultra release:  
+   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.1-GKD350HULTRA
    - `GKD_350H_Ultra_GammaOS_Nano_v1.4.1.7z.001` (the GammaOS image, password-protected)
    - `SDDiskTool_v1.69_SDBootOnly.zip` (the SD card tool)
 
@@ -1571,7 +1571,7 @@ A **32GB A2 spec microSD card** is required, with performance equivalent to:
 
 7. **Finish**:
    - Eject the microSD card once completed.
-   - Insert the card into your GKD RG350H Ultra and power on. First boot can take a couple of minutes as it initialises.
+   - Insert the card into your GKD 350H Ultra and power on. First boot can take a couple of minutes as it initialises.
 
 </details>
 
