@@ -1383,19 +1383,19 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 
 1. **GammaOS Next Release (RG Rotate)**
    - Download the firmware and tools from the latest release:  
-     https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.0-ANBERNICRGROTATE
-   - The archive contains both Lite and Full `.pac` files. Choose the one that suits you:
+     https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.1-ANBERNICRGROTATE
+   - Two builds are available, each as its own split archive. Choose the one that suits you and download **every part** of that archive:
      - **GammaOS Lite** (recommended) - no Google Services, best performance and battery life.
+       - `ums512_1h10_rg_rotate_gammaos_1.4.1_lite.7z.001`
+       - `ums512_1h10_rg_rotate_gammaos_1.4.1_lite.7z.002`
      - **GammaOS Full** - includes Google Services, useful for Play Store and streaming apps.
-   - Download all three parts of the firmware archive:
-     - `ums512_1h10_rg_rotate_gammaos_1.4_splpatched.7z.001`
-     - `ums512_1h10_rg_rotate_gammaos_1.4_splpatched.7z.002`
-     - `ums512_1h10_rg_rotate_gammaos_1.4_splpatched.7z.003`
+       - `ums512_1h10_rg_rotate_gammaos_1.4.1_full.7z.001`
+       - `ums512_1h10_rg_rotate_gammaos_1.4.1_full.7z.002`
    - Also download:
      - `UnisocTools_RG_ROTATE.zip`
 
 2. **7-Zip**  
-   - Install 7-Zip (or another archive tool capable of extracting split archives). You will need it to combine and extract the `.7z.001` through `.7z.003` files.
+   - Install 7-Zip (or another archive tool capable of extracting split archives). You will need it to combine and extract the `.7z.001` and `.7z.002` files. You will also need the archive password from the release.
 
 3. **Install Latest, 2005, 2008 and 2010 Microsoft Visual C++ Redistributable version**
    - https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version
@@ -1419,12 +1419,12 @@ Flashed using the same instructions as GammaOS Next (use the stock `.pac` instea
 <details>
 <summary>Step 2: Prepare the Firmware Archive</summary>
 
-1. Place all three `.7z` parts in the same folder.  
-2. Right-click on the `.7z.001` file and choose "7-Zip -> Extract Here".  
-3. After extraction, you will have two `.pac` files:
-   - `ums512_1h10_rg_rotate_gammaos_1.4_lite_splpatched.pac` - Lite edition (no Google Services)
-   - `ums512_1h10_rg_rotate_gammaos_1.4_full_splpatched.pac` - Full edition (with Google Services)
-4. Choose the `.pac` file you want to flash.
+1. Place both parts of your chosen build (`.7z.001` and `.7z.002`) in the same folder.  
+2. Right-click on the `.7z.001` file and choose "7-Zip -> Extract Here", entering the archive password from the release when prompted.  
+3. After extraction, you will have a single `.pac` file for the build you downloaded:
+   - `ums512_1h10_rg_rotate_gammaos_1.4.1_lite.pac` - Lite edition (no Google Services), or
+   - `ums512_1h10_rg_rotate_gammaos_1.4.1_full.pac` - Full edition (with Google Services)
+4. This is the `.pac` file you will flash.
 
 </details>
 
@@ -1475,6 +1475,39 @@ This will fully wipe the device.
   - Ensure the device filesystem was formatted (it may reboot and re-format automatically).  
   - Try re-flashing.  
 - For any errors or unexpected behavior, post details (error messages, device model) on the GammaOS Next GitHub Issues page.
+
+</details>
+
+<details>
+<summary>Recovery: OTA failed and the device no longer boots (restore the Super partition)</summary>
+
+This is for one specific symptom: **after an OTA update the screen just stays black, and holding Power + Volume Down does not bring it back.** In rare cases the OTA can leave the **Super partition corrupted** (this has not been reproducible on our side). You do not need a full reflash to fix it - you can reflash just the Super partition and the device will boot again, keeping the rest of your install intact.
+
+You will use the same firmware from the RG Rotate release, just flashed a different way.
+
+1. **Get the firmware and tools** from the latest RG Rotate release:  
+   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.1-ANBERNICRGROTATE
+   - Download and extract your build's split archive to get the `.pac` file (the same Lite or Full `.pac` as a normal install - it is the `.pac` from this release).
+   - Download and extract `UnisocTools_RG_ROTATE.zip`.
+2. In the UnisocTools/SPRD_Download_Tool folder, run **`ResearchDownload.exe`** - **not** `UpgradeDownload.exe` this time.
+3. Click **Load Packet** and select your `.pac` file. Confirm it loads (the title bar shows the RG Rotate packet and version).
+
+   ![Open ResearchDownload settings](images/rotate-recovery/01_researchdownload_settings.png)
+
+4. Click the **Settings** button (the gear). On the **Main Page** tab, **untick "Select All Files"**.
+
+   ![Untick Select All Files](images/rotate-recovery/02_untick_select_all_files.png)
+
+5. Scroll down the file list and tick **only `Super`**, then click **OK**.
+
+   ![Tick Super only, then OK](images/rotate-recovery/03_tick_super_only.png)
+
+6. Click the **Play** button (the arrow) to arm the tool.
+
+   ![Press Play](images/rotate-recovery/04_press_play.png)
+
+7. Now plug the RG Rotate into your PC while **holding Volume Down + Power + the Back button** (the Back button in the middle of the joypad). The tool will detect the device and start flashing.
+8. Wait for it to finish. This rewrites only the Super partition and restores it, after which the device should boot normally again. If it still does not boot, follow the full flash steps above to reinstall from scratch.
 
 </details>
 
