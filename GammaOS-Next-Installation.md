@@ -1489,7 +1489,7 @@ You will use the same firmware from the RG Rotate release, just flashed a differ
    https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.1-ANBERNICRGROTATE
    - Download and extract your build's split archive to get the `.pac` file (the same Lite or Full `.pac` as a normal install - it is the `.pac` from this release).
    - Download and extract `UnisocTools_RG_ROTATE.zip`.
-2. In the UnisocTools/SPRD_Download_Tool folder, run **`ResearchDownload.exe`** - **not** `UpgradeDownload.exe` this time.
+2. In the UnisocTools/SPRD_Download_Tool folder, run **`ResearchDownload.exe`** - **not** `UpgradeDownload.exe` this time. If your copy does not include ResearchDownload, download the SPD Research Tool here: https://spdflashtool.com/research-tool/spd-research-tool-r27-25-4601/
 3. Click **Load Packet** and select your `.pac` file. Confirm it loads (the title bar shows the RG Rotate packet and version).
 
    ![Open ResearchDownload settings](images/rotate-recovery/01_researchdownload_settings.png)
