@@ -1575,6 +1575,57 @@ A **32GB A2 spec microSD card** is required, with performance equivalent to:
 
 </details>
 
+## Anbernic RG DS Plus
+
+The Anbernic RG DS Plus runs GammaOS entirely from a microSD card, using the Rockchip SDDiskTool to create a bootable card. Your device's internal storage is left untouched - to return to stock, just remove the card.
+
+<details>
+<summary>Recommended SD Card</summary>
+
+A **32GB A2 spec microSD card** is required, with performance equivalent to:
+- [Samsung Pro Plus](https://www.samsung.com/uk/memory-storage/memory-card/memory-card-pro-plus-microsd-card-128gb-mb-md128sa-eu/)
+- [SanDisk Extreme Gaming](https://shop.sandisk.com/en-gb/products/memory-cards/microsd-cards/sandisk-extreme-uhs-i-for-mobile-gaming-microsd?sku=SDSQXAH-064G-GN6GN)
+
+**Do NOT use Amazon Basics or cheap brands - these are unreliable.** Using low-quality cards may result in poor performance or boot failures.
+
+</details>
+
+<details>
+<summary>Instructions (Windows Only)</summary>
+
+### Important Notes
+- **Do NOT use DD, Win32DiskImager, or balenaEtcher** etc. Tools like these will not work. Only use the supplied SDDiskTool.
+- Ensure you have **7-Zip** installed to extract files.
+
+### Steps
+1. **Download Required Files** from the latest RG DS Plus release:  
+   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.2-ANBERNICRGDSPLUS
+   - `RG_DS_Plus_GammaOS_Core_v1.4.2.7z.001` and `RG_DS_Plus_GammaOS_Core_v1.4.2.7z.002` (the GammaOS image, password-protected, two parts)
+   - `GammaOS_SDDiskTool_v1.69_SDBootOnly.zip` (the SD card tool, patched to avoid the corruption the stock tool causes on large cards)
+
+2. **Extract Files**:
+   - Extract `GammaOS_SDDiskTool_v1.69_SDBootOnly.zip`.
+   - Extract `RG_DS_Plus_GammaOS_Core_v1.4.2.7z.001` with the `.002` part in the same folder, using the password from the release. You will get `RG_DS_Plus_GammaOS_Core_v1.4.2.img`.
+
+3. **Insert SD Card**:
+   - Use a reliable card reader to insert your microSD card.
+
+4. **Open SD Firmware Tool**:
+   - Launch `SD_Firmware_Tool.exe` from the extracted `SDDiskTool` folder.
+
+5. **Select Options**:
+   - Choose **SD Boot** in the application.
+   - Click **Firmware** and select the extracted `RG_DS_Plus_GammaOS_Core_v1.4.2.img` file.
+
+6. **Create the Bootable Card**:
+   - Click **Create**. Writing takes up to 10 minutes; leave it to finish. This may take a few attempts to succeed.
+
+7. **Finish**:
+   - Eject the microSD card once completed.
+   - Insert the card into your RG DS Plus and power on. First boot can take a few minutes as it initialises.
+
+</details>
+
 ## Anbernic RG Vita Pro
 
 <details>
