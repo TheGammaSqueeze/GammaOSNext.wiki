@@ -1,3 +1,150 @@
+## v1.4.2 (September 2026)
+
+A release centred on the built-in DS player and the dual-screen handhelds: DraStic-nano now runs its 3D on the GPU, plays audio with a fraction of the delay, sounds right in the games that lean on the DS audio hardware, and gains per-game settings, undo for quick saves, a fast-forward speed limit and 38 RetroArch shaders. Around it: an ES-DE theme engine, Syncthing built in, a home that returns instantly from a game, first-boot and memory fixes for 1 GB devices, and a long list of DSi theme, media and settings improvements. Build lineage-21.0-20260926.
+
+### Themes and the home look
+
+- **ES-DE theme engine.** A fourth home theme renders real EmulationStation-DE theme sets with their variants, colour schemes and per-game art, with a built-in theme downloader and the Slate theme preinstalled.
+- **Startup Menu.** Pick which category or which game system the home opens on at boot, so you can land straight in your Nintendo DS list.
+- **Custom accent colour.** The Colour setting gains a Custom entry with a d-pad colour picker that drives the accent in XMB, DSi and Minima live.
+- **DSi theme shows each DS game's own icon and title.** DS ROMs without a scraped cover show the icon and name stored in the cartridge, with a Titles From ROM toggle.
+- **DSi Background Effect on both screens.** The wallpaper effect picker comes to the DSi home, rendered behind a see-through canvas, name balloon and scroll rail.
+- **DSi top screen follows your Colour setting.** Any accent other than Original recolours the top-screen canvas, text and selection frame in its true hue.
+- **DSi top screen button legends.** Contextual X and Y prompts (Options, Sort, Pin, Info) sit in the top screen corners, DSi style, in light and dark variants.
+- **DSi launch effect plays to the end.** The tile lift, sparkle and white wash complete at 60 fps before a game appears, and the carousel returns to the game you launched.
+- **DSi settings pages and scroll bar.** Game Settings and Theme Settings render as lists in the DSi theme, and the scroll bar lands exactly on the last card.
+- **Half Resolution options for XMB.** Separate Wave and Clock toggles render just those parts at half size so weaker GPUs keep a full frame rate with sharp text.
+- **Boot Sound and Menu Music toggles.** Turn the boot chime off in any theme, and the DSi menu music on or off.
+- **Show Battery Percent.** A toggle shows the charge as a number in the Minima status pill and the DSi status bar.
+- **New confirmation toast.** Setting, sort and pin confirmations appear as a compact per-theme corner card, and slot into the XMB clock bar as frosted glass.
+- **Right-to-left languages and better translations.** Arabic and Hebrew render correctly everywhere, with over 800 translation fixes across all 14 languages.
+- **Faster DSi theme.** The DSi home draws far less per frame and holds 60 fps even in power saver mode.
+- **Slide clock: pause the game underneath.** A Freeze App Under Clock option pauses the game while the slide clock is up, and the frame behind the clock is pixel-crisp.
+- **Slide clock parallax settings.** Parallax on or off, strength and direction replace the raw calibration field.
+- **DSi setup wizard polish.** Solid DSi background, 60 fps transitions, a progress bar, centred screens and your chosen language applied before the Wi-Fi step.
+- **Minima dialogs page long text.** Network status and connection-test dialogs wrap and page with L and R instead of truncating.
+
+### Game library
+
+- **Show Display Names.** Games list and sort by their scraped or custom name, with a toggle to go back to raw file names.
+- **Arcade systems stay separate.** Adding CPS1, FBNeo or MAME no longer pulls in every other arcade folder, and a system with chosen scan folders scans only those.
+- **Your own PNG as a system icon.** Press X in the Game Systems icon grid to pick any PNG or JPG as that system's icon.
+- **Manual system order sticks.** Reordering systems in the editor is what shows on the home.
+- **Live box art reload.** Changes made by the PC GammaOS Boxart Tool appear without restarting the home.
+- **English scraped titles.** Scraped names prefer the English region name.
+
+### Apps and home
+
+- **Home returns instantly after a DS game.** The home stays resident during a DraStic-nano session and is back in a fraction of a second when the game ends.
+- **Faster app launches on 1 GB devices.** The home frees its GPU memory while a game runs, so RetroArch opens in about 6 seconds instead of up to 22, and Mupen64Plus AE launches straight into the game.
+- **Lower idle CPU at a static menu.** The DSi, Minima and ES-DE homes stop redrawing when nothing moves, dropping from about 45 percent of a core to under 3.
+- **Landscape-only apps on portrait devices.** Landscape-locked apps such as PPSSPP and Flycast render upright and fill the panel.
+- **Install apps from file managers and stores.** Apps that request install permission can install APKs without the unreachable per-app toggle.
+- **Device sleeps after the Android Screen Timeout.** The menu and boot intro sleep after the timeout you set in Android.
+- **Control Centre virtual mouse tile.** The fifth tile on the RG DS Plus toggles GammaPad's virtual mouse, with the pointer on the top panel.
+- **Control Centre brightness sticks.** A brightness change on the Control Centre slider is kept when you return to the menu.
+- **Video wallpaper on 1 GB devices.** Clips above 720p are refused on low-memory devices so a wallpaper can no longer drain the device into a reboot.
+- **System Information.** The XMB System Information page shows the GammaOS version, Android version and build date.
+- **Tidier Quick Settings.** The unused Immersive Mode and Analog Calibration tiles are gone.
+- **Network category hidden on 1 GB devices.** Re-enable it from Home Categories if you need it.
+
+### Media
+
+- **Embedded MKV subtitles.** The video player finds SubRip and ASS/SSA tracks inside Matroska files and renders typeset ASS with positions, sizes and colours.
+- **Chapter previews in Scene Search.** Chapters show real frame thumbnails, pre-cached when a video opens.
+- **Global Shaders from the video player.** Pick Off, CRT, LCD3x, LCD, Blur Fill or a custom shader without leaving the video.
+- **Large video files play reliably.** Seeking, chapter jumps and audio track switches on big MKV files no longer crash, freeze or desync.
+- **Playlist management everywhere.** Add, remove and reorder tracks, videos and photos in playlists from any theme.
+- **Menu sounds survive a headphone plug.** Sound effects keep working after you plug or unplug headphones.
+- **Boot chime on the RG DS Plus speaker.** The chime and DSi ambience play from the first second of boot.
+- **Volume overlay follows headphones.** The on-screen level tracks the real volume after a headset change, and volume keys no longer stall input.
+
+### DraStic-nano (DS emulation)
+
+- **GPU-accelerated hi-res 3D.** The DS 3D scene renders on the GPU with multisampling, DS-accurate blending, toon shading and stencil shadows, so hi-res 3D no longer costs CPU frames.
+- **GPU 3D fixes and speed.** Mario Kart DS, Pokemon White 2 and GTA Chinatown Wars render correctly, and the 3D layer keeps 60 fps in heavy scenes.
+- **Low-latency audio.** Game audio uses an exclusive low-latency stream, cutting output delay from roughly 300 ms to a few tens of milliseconds.
+- **Wired headphones work in games.** Audio routes to the jack with a headset plugged in and back to the speaker path on unplug.
+- **Clean, pop-free audio.** The clicks and pops in heavy scenes, after state loads and in steady play are gone.
+- **Golden Sun Dark Dawn speech and capture-echo games.** Streamed speech no longer grinds, and games that build echo through the DS capture units (Yoshi's Island DS, Animal Crossing, Mario Kart DS and others) sound as they do on hardware.
+- **Smoother frame pacing.** Heavy scenes pace to the panel's real refresh rate, ending the periodic micro stutter in titles like Pokemon White 2.
+- **RG DS and RG DS Plus low-latency pipeline.** DS games on the dual-panel path present with less lag through a vblank-locked zero-copy flip path, a Low Latency toggle and a dedicated input thread.
+- **Threaded 3D without extra lag.** Threaded 3D overlaps with CPU emulation so heavy scenes run faster with the same frames.
+- **Fast-forward without corruption or flicker.** No garbage or black flicker in games that show their own screen captures, and no strobing after returning to normal speed.
+- **Fast Forward Speed limit.** Cap fast-forward from 10 percent to 300 percent or leave it Uncapped, with every frame rendered so 50 percent is a smooth slow motion.
+- **Fast-forward toggle and badge.** Fast-forward is a press-to-toggle with an amber badge, and input keeps responding while it is on.
+- **Two FPS counters.** Separate BLIT and GAME counters show the present rate and the real emulation rate, on the dual-panel path too.
+- **Run-Ahead (experimental).** An optional one-frame run-ahead, off by default, lets a press reach the screen up to two frames sooner.
+- **38 RetroArch LCD and CRT shaders.** Faithful ports of RetroArch's handheld and CRT shaders that adapt to any screen size and never double their pattern under hi-res 3D.
+- **Per-game settings override.** Create Per-Game Override snapshots every setting for the current ROM so later changes apply to that game only; delete it and the global settings return at once.
+- **Undo Quick Save and Undo Quick Load.** A wrong hotkey press can be undone from the General page.
+- **Quick Save and Quick Load on the landing page.** Slot 0 save and load sit on the General page.
+- **Close Lid button and physical lid option.** A mappable Close Lid action toggles the DS hinge, and a quick physical lid close can pause and resume the game.
+- **DraStic-nano no longer needs the DraStic APK.** Libraries, BIOS, firmware and default shaders ship in the system image, with saves in /sdcard/drastic-nano and an import offer on first launch.
+- **DraStic Data Folder relocates your saves.** Move saves, states and shader overrides to any folder, SD card, removable media or network share.
+- **Loading screen and zip ROM fix.** A progress screen shows while a zipped ROM extracts, and zipped ROMs no longer lose their save state.
+- **DS Game Language.** Pick the DS console language from the General page.
+- **RetroAchievements toast and badge toggles.** Turn the progress toast and challenge indicators on or off separately.
+- **Cheat list paging.** L2 and R2 page through long cheat lists.
+- **In-game menu without delays.** The overlay opens and navigates without stalls, toggles show their new value immediately, and long cheat names scroll.
+- **Menu polish and full translations.** Power Off and Reboot ask for confirmation, every label is translated in all 14 languages, and controls bind to any pad button.
+- **Quiet, faster exit.** Audio is muted the moment you exit, with no screech, and a back-hold exit takes about 2 seconds.
+- **In-game brightness persists.** Brightness set in a game survives leaving it and rebooting, and works on the Brick.
+- **Layout rows hidden on dual-panel devices.** Single-window layout rows are hidden on the RG DS and RG DS Plus, where each DS screen has its own panel.
+
+### Gamepad and navigation
+
+- **Faster list skipping.** L1 and R1 page in XMB, L2 and R2 jump to the ends, and the shoulder buttons jump by initial letter in DSi and Minima.
+- **Trigger to axis while keeping the button.** GammaPad button-to-axis rules can send both the analog value and the original button.
+- **Slide launch target picker.** The slide and rotate Launch target is chosen from an app and activity list, and a Close launched app action force-stops it.
+
+### Network and Bluetooth
+
+- **Syncthing built in.** The official Syncthing daemon ships as a background service you control from Network Shares in every home theme, Settings and TV Settings.
+- **SD card paths stay stable.** A card ejected or remounted keeps the same volume id, so paths into it no longer break.
+- **USB File Transfer switch works.** The USB Settings row actually switches between MTP and charge only.
+
+### System and settings
+
+- **Brightness remembered across boots.** The brightness you set is what the device boots to, with no flashes while the system comes up over the home.
+- **Control Centre screen options (RG DS).** Double Tap to Wake and Screen Timeout for the bottom screen, from the Control Centre or GammaOS Toolbox.
+- **First-boot setup on 1 GB devices.** Setup no longer runs out of memory, uses swap where needed, and retries failed app installs.
+- **Faster first-boot setup.** Repacked app payloads and a data-driven setup script get a fresh device ready sooner.
+- **MTP transfers stay alive.** A dedicated MTP screen holds the transfer in front and the MTP service can no longer be killed mid-transfer.
+- **Apps get optimised on nano devices.** Installed apps are dexopted in the nano boot like on a full Android boot.
+- **Silent intro dismiss before setup.** The NDS intro dismisses silently before the setup wizard instead of playing a cut-off sound.
+
+### Full-Android and desktop mode
+
+- **Auto-granted permissions in normal Android too.** Storage and microphone grants apply to frontends launched from a normal launcher, and stick after store updates.
+- **Secondary-display home on Lite and Full.** The dual-screen secondary launcher ships on the Lite and Full images.
+- **Sharper dual-stack apps on the RG DS and RG DS Plus.** Dual-screen apps render at the panels' native 1024x1536 instead of an upscaled 640x960.
+
+### Fixed
+
+- **Settings crashes in nano.** Network and Internet, Security, VPN, Wi-Fi Direct, credentials and Printing screens no longer crash.
+- **30 Hz compositing on 61 Hz panels.** The framework follows the panel's real refresh rate.
+- **Large libraries vanishing.** Big scraped and media libraries no longer lose their covers, names and playlists past an old size cap.
+- **RG DS Plus home crash and starvation.** The home no longer aborts itself shortly after start on the 1 GB RG DS Plus.
+- **Menu audio cutting in and out.** Navigation sounds no longer take all audio down on the RK3568 handhelds.
+- **RetroArch and DraStic exits.** Holding Back returns to the home instead of restarting the app, and stock DraStic no longer launches on wake.
+- **DraStic-nano cheats.** Cheats work again.
+- **DraStic-nano stale exit request.** A leftover exit request no longer quits the next game on its first frame.
+- **First-launch import keeps vendor defaults.** The one-time DraStic settings import no longer produces red panels on a factory-reset first launch.
+- **Parked home returns upright.** The home no longer comes back from a DS session flipped on the RG DS Plus.
+- **Touch in DS games.** Touch works after pressing the d-pad, and rotated panels get the home's touch calibration.
+- **App crashes on AndroidKeyStore.** Apps using the Android keystore no longer crash in nano.
+- **Video keeps playing after exit.** Leaving the video player in DSi or Minima stops the decoder and audio.
+- **Control Center screenshot.** The Screenshot tile on the RG DS captures the game, not the Control Center.
+- **Boot chime and Quick Resume.** Quick Resume boots no longer hang on force-SF devices, and normal boots chime.
+- **Home wedged by a stale overlay flag.** The home recovers instead of hanging.
+- **Silent audio after setup.** Menu sounds and music play after finishing the setup wizard on a fresh device.
+- **Setup wizard on dual-screen devices.** The secondary panel is fully released during the wizard.
+- **DSi theme polish.** Dark theme edge lines and scrollbar, the Gamma clock contrast, stale setting values and missing checkboxes are fixed, and Minima glyphs stay readable on light accents.
+- **L1/R1 sound.** An XMB page-skip plays one cursor cue instead of a clipping burst.
+- **Slide On Key Up and Down dialogs.** Ticked actions can be saved now that the dialogs have OK and Cancel.
+- **Duplicate gamepad.** The hidden source controller no longer reappears next to the virtual pad after boot.
+
 ## v1.4.1 (August 2026)
 
 A follow-up release that builds on the 1.4 foundation with a big round of theming, game-library and media additions, more DraStic-nano layout and save-state control, a faster and more reliable network and Bluetooth stack, a fuller desktop (normal Android) experience, and a set of important boot and compatibility fixes. Build lineage-21.0-20260806.
