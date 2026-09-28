@@ -32,6 +32,8 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Your own PNG as a system icon.** Press X in the Game Systems icon grid to pick any PNG or JPG as that system's icon.
 - **Manual system order sticks.** Reordering systems in the editor is what shows on the home.
 - **Live box art reload.** Changes made by the PC GammaOS Boxart Tool appear without restarting the home.
+- **Boxart Folder.** Boxart Scraper gains a folder picker so scraped covers and background art can live on the SD card instead of internal storage; existing art is moved over, and the art follows the card at boot and on hotplug.
+- **Clear Boxart per system.** The Game Systems editor gains a Clear Boxart action that deletes a system's downloaded covers and background art.
 - **Quick Resume toggle.** Game Settings gains a Quick Resume switch, off by default, so booting straight back into your last game is a choice.
 - **English scraped titles.** Scraped names prefer the English region name.
 
