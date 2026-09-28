@@ -137,6 +137,7 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### Fixed
 
+- **Wi-Fi dead after sleep on the RG DS Plus.** The Wi-Fi driver never woke up after the ultra low power sleep, so Wi-Fi looked connected but nothing loaded, then dropped and could not reconnect until a reboot; this is what made scraping fail when the device slept. The driver now resumes with the device and is back online about two seconds after wake.
 - **Settings crashes in nano.** Network and Internet, Security, VPN, Wi-Fi Direct, credentials and Printing screens no longer crash.
 - **30 Hz compositing on 61 Hz panels.** The framework follows the panel's real refresh rate.
 - **Large libraries vanishing.** Big scraped and media libraries no longer lose their covers, names and playlists past an old size cap.
