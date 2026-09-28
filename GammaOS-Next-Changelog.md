@@ -8,6 +8,7 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Startup Menu.** Pick which category or which game system the home opens on at boot, so you can land straight in your Nintendo DS list.
 - **Custom accent colour.** The Colour setting gains a Custom entry with a d-pad colour picker that drives the accent in XMB, DSi and Minima live.
 - **DSi theme shows each DS game's own icon and title.** DS ROMs without a scraped cover show the icon and name stored in the cartridge, with a Titles From ROM toggle.
+- **DS Icons On Tiles.** A DSi theme option keeps each DS game's own cartridge icon on the carousel tile while the scraped box art shows on the top screen.
 - **DSi Background Effect on both screens.** The wallpaper effect picker comes to the DSi home, rendered behind a see-through canvas, name balloon and scroll rail.
 - **DSi top screen follows your Colour setting.** Any accent other than Original recolours the top-screen canvas, text and selection frame in its true hue.
 - **DSi top screen button legends.** Contextual X and Y prompts (Options, Sort, Pin, Info) sit in the top screen corners, DSi style, in light and dark variants.
