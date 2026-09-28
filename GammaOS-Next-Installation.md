@@ -1577,6 +1577,7 @@ Amazon Basics A2 cards are fine, but their quality has been inconsistent in the 
    - Insert the card into your GKD 350H Ultra and power on. First boot can take a couple of minutes as it initialises.
 
 </details>
+
 ## Anbernic RG DS Plus
 
 The Anbernic RG DS Plus runs GammaOS entirely from a microSD card. Your device's internal storage is left untouched - to return to stock, just remove the card.
@@ -1631,6 +1632,7 @@ Amazon Basics A2 cards are fine, but their quality has been inconsistent in the 
    - Insert the card into your RG DS Plus and power on. First boot can take a few minutes as it initialises.
 
 </details>
+
 ## Anbernic RG Vita Pro
 
 <details>
