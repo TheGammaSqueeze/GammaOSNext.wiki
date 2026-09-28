@@ -71,7 +71,7 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **RG DS and RG DS Plus low-latency pipeline.** DS games on the dual-panel path present with less lag through a vblank-locked zero-copy flip path, a Low Latency toggle and a dedicated input thread.
 - **Threaded 3D without extra lag.** Threaded 3D overlaps with CPU emulation so heavy scenes run faster with the same frames.
 - **Fast-forward without corruption or flicker.** No garbage or black flicker in games that show their own screen captures, and no strobing after returning to normal speed.
-- **Fast Forward Speed limit.** Cap fast-forward from 10 percent to 300 percent or leave it Uncapped, with every frame rendered so 50 percent is a smooth slow motion.
+- **Fast Forward Speed limit.** Cap fast-forward anywhere from 110 percent to 300 percent, or leave it Uncapped, with every frame rendered at the capped speed.
 - **Fast-forward toggle and badge.** Fast-forward is a press-to-toggle with an amber badge, and input keeps responding while it is on.
 - **Two FPS counters.** Separate BLIT and GAME counters show the present rate and the real emulation rate, on the dual-panel path too.
 - **Run-Ahead (experimental).** An optional one-frame run-ahead, off by default, lets a press reach the screen up to two frames sooner.
