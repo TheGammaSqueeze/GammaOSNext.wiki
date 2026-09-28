@@ -32,11 +32,14 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Your own PNG as a system icon.** Press X in the Game Systems icon grid to pick any PNG or JPG as that system's icon.
 - **Manual system order sticks.** Reordering systems in the editor is what shows on the home.
 - **Live box art reload.** Changes made by the PC GammaOS Boxart Tool appear without restarting the home.
+- **Quick Resume toggle.** Game Settings gains a Quick Resume switch, off by default, so booting straight back into your last game is a choice.
 - **English scraped titles.** Scraped names prefer the English region name.
 
 ### Apps and home
 
 - **Home returns instantly after a DS game.** The home stays resident during a DraStic-nano session and is back in a fraction of a second when the game ends.
+- **Back to the right system after a game.** Quitting a game returns to the system you launched it from, not the tile before it.
+- **Screen stays on while scraping.** Artwork scraping no longer lets the device sleep part way through.
 - **Faster app launches on 1 GB devices.** The home frees its GPU memory while a game runs, so RetroArch opens in about 6 seconds instead of up to 22, and Mupen64Plus AE launches straight into the game.
 - **Lower idle CPU at a static menu.** The DSi, Minima and ES-DE homes stop redrawing when nothing moves, dropping from about 45 percent of a core to under 3.
 - **Landscape-only apps on portrait devices.** Landscape-locked apps such as PPSSPP and Flycast render upright and fill the panel.
@@ -73,6 +76,10 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Threaded 3D without extra lag.** Threaded 3D overlaps with CPU emulation so heavy scenes run faster with the same frames.
 - **Fast-forward without corruption or flicker.** No garbage or black flicker in games that show their own screen captures, and no strobing after returning to normal speed.
 - **Fast Forward Speed limit.** Cap fast-forward anywhere from 110 percent to 300 percent, or leave it Uncapped, with every frame rendered at the capped speed.
+- **Fast-forward exits cleanly.** Releasing a capped fast-forward no longer leaves a heavy 3D scene crawling until the next toggle.
+- **Volume keys respond at once in heavy scenes.** The volume moves within a few milliseconds of the press even when the system is busy.
+- **Experimental settings apply together.** Turning on the GPU 3D renderer and Run-Ahead in the same session no longer crashes the emulator, and GPU 3D and 4x now apply with Threaded 3D off.
+- **Mario and Luigi renders correctly on the GPU.** Rooms with many textures no longer lose their walls, floor and characters on the GPU 3D renderer.
 - **Fast-forward toggle and badge.** Fast-forward is a press-to-toggle with an amber badge, and input keeps responding while it is on.
 - **Two FPS counters.** Separate BLIT and GAME counters show the present rate and the real emulation rate, on the dual-panel path too.
 - **Run-Ahead (experimental).** An optional one-frame run-ahead, off by default, lets a press reach the screen up to two frames sooner.
@@ -103,6 +110,7 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 - **Syncthing built in.** The official Syncthing daemon ships as a background service you control from Network Shares in every home theme, Settings and TV Settings.
 - **SD card paths stay stable.** A card ejected or remounted keeps the same volume id, so paths into it no longer break.
+- **Syncthing web interface reachable.** Turning the Web Interface option on now really opens it to your network.
 - **USB File Transfer switch works.** The USB Settings row actually switches between MTP and charge only.
 
 ### System and settings
@@ -114,6 +122,10 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **MTP transfers stay alive.** A dedicated MTP screen holds the transfer in front and the MTP service can no longer be killed mid-transfer.
 - **Apps get optimised on nano devices.** Installed apps are dexopted in the nano boot like on a full Android boot.
 - **Silent intro dismiss before setup.** The NDS intro dismisses silently before the setup wizard instead of playing a cut-off sound.
+- **Setup wizard finishes by itself.** After system configuration completes the wizard counts down and moves on, so no one is left guessing which button to press.
+- **Setup wizard at 60 fps.** The first-boot wizard and the boot intro no longer stutter at half rate on the RG DS Plus.
+- **No Bluetooth step in the setup wizard.** A fresh install boots with Bluetooth off; turn it on from Bluetooth & Accessories or the Quick Menu when you want it.
+- **Bluetooth stays off when you turn it off.** Listing or scanning for devices no longer switches the radio back on behind your back; only the Turn On toggle does.
 
 ### Full-Android and desktop mode
 
