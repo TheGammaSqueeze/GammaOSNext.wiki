@@ -139,6 +139,8 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### Fixed
 
+- **Syncthing folders can be picked again.** The folder browser opened from a new Syncthing folder's Path row listed files and had no Select This Folder row, so a folder could not be chosen or saved; the picker is fixed and the whole add, share, pending request and remove flow was verified against a real peer.
+- **Keyboard prompts on their own line.** Text fields such as Syncthing labels and IDs, the web interface login and system names show their guidance above the typed text instead of cramming both on one line.
 - **Mouse mode no longer relaunches or crashes the app.** Switching mouse mode on or off (Select+R1 or the Control Center tile) adds and removes a virtual mouse and touchscreen, which made the display's touch configuration flip and relaunch the foreground app; native games such as Sonic Mania crashed on that relaunch. The virtual devices no longer count towards the display configuration.
 - **Control Center gauges.** The CPU and GPU rings now show the clock against the chip's top clock instead of utilisation, and the gauge labels are white so they stay readable however full the ring is.
 - **Wi-Fi dead after sleep on the RG DS Plus.** The Wi-Fi driver never woke up after the ultra low power sleep, so Wi-Fi looked connected but nothing loaded, then dropped and could not reconnect until a reboot; this is what made scraping fail when the device slept. The driver now resumes with the device and is back online about two seconds after wake.
