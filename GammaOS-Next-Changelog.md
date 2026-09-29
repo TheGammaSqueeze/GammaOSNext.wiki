@@ -1,3 +1,58 @@
+## v1.4.3 (September 2026)
+
+A follow-up to 1.4.2 focused on the RG DS Plus and the DS player: headphones get the low latency audio path, the GPU 3D renderer now matches DraStic's own rasterizer on fine texture detail and shading, touch works the moment the device wakes, the Plus no longer powers off during setup on battery or loses Wi-Fi after sleep, and the Quick Resume loop is gone. The home gains a Boxart Folder on the SD card, vertical arcade folders, your own DS cheat files and per-game performance modes.
+
+### Themes and the home look
+
+- **DS Icons On Tiles.** A DSi theme option keeps each DS game's own cartridge icon on the carousel tile while the scraped box art shows on the top screen.
+- **Charging indicator.** The battery icon in the DSi, XMB and Minima status bars shows a lightning bolt while the device is charging, on top of the existing colour change.
+- **Control Center gauges.** The CPU and GPU rings now show the clock against the chip's top clock instead of utilisation, and the gauge labels are white so they stay readable however full the ring is.
+- **Keyboard prompts on their own line.** Text fields such as Syncthing labels and IDs, the web interface login and system names show their guidance above the typed text instead of cramming both on one line.
+
+### Game library
+
+- **Boxart Folder.** Boxart Scraper gains a folder picker so scraped covers and background art can live on the SD card instead of internal storage; existing art is moved over, and the art follows the card at boot and on hotplug.
+- **Clear Boxart per system.** The Game Systems editor gains a Clear Boxart action that deletes a system's downloaded covers and background art.
+- **Vertical arcade folders.** VERTICAL, VARCADE, TATE and TateGame folders auto-add and scan as their own Arcade (Vertical) system, with the FBNeo and MAME players, instead of being ignored or folded into MAME.
+- **Search finds games in every system.** The global search capped the Games section at the first 80 matches in system order, so games in systems added last (hand-added arcade cores) could never appear on a big library; every match is now considered and the best 250 are shown.
+- **Back to the right system after a game.** Quitting a game returns to the system you launched it from, not the tile before it.
+- **Screen stays on while scraping.** Artwork scraping no longer lets the device sleep part way through.
+
+### Apps and home
+
+- **Quick Resume toggle.** Game Settings gains a Quick Resume switch, off by default, so booting straight back into your last game is a choice.
+- **Holding Back after a Quick Resume always brings the home back.** Leaving a resumed DS game with the Back hold could leave the screen frozen on the last frame with no home, and a reboot resumed the game again (the "quick resume loop"). DraStic-nano no longer faults during its teardown, a fault there can no longer be mistaken for a crashed session, the home ignores a stale overlay flag when no overlay is alive, DraStic-nano picks up controllers that appear after it started, and two resumed sessions in a row without any button press make the next boot land on the home.
+- **Mouse mode ends with the app.** If an app quits or crashes while mouse mode is on, the home switches the mode off as soon as it is back, so the d-pad and sticks work again without a power cycle.
+- **Mouse mode no longer relaunches or crashes the app.** Switching mouse mode on or off (Select+R1 or the Control Center tile) adds and removes a virtual mouse and touchscreen, which made the display's touch configuration flip and relaunch the foreground app; native games such as Sonic Mania crashed on that relaunch. The virtual devices no longer count towards the display configuration.
+- **System Update check speaks plainly.** Checking for updates on a device with no published build no longer shows a curl error code. It reports the software as up to date, and network, server and connection problems are described in plain words with what to try next.
+
+### DraStic-nano (DS emulation)
+
+- **Save folder shown in the menu.** The Save States page names the folders your saves and save states are written to, so a relocated DraStic data folder is visible at a glance.
+- **Your own cheat files.** Drop R4 style usrcheat.dat databases into the DraStic cheats folder (default drastic-nano/cheats, or any folder picked in Game Settings > DraStic Cheats Folder) and they are merged with the built-in cheats when a DS game starts. The in-game Cheats page can show built-in and custom cheats separately, and folders from your files are marked.
+- **Per-game performance mode.** A per-game override now includes the Performance setting: the game switches to its own mode when it starts, and the global mode you had before comes back when you exit, even after a crash or a reboot mid-game.
+- **Fast Forward Speed limit starts at 110 percent.** The cap now runs from 110 percent to 300 percent or Uncapped; the sub-100 slow-motion range is gone, and every frame is still rendered at the capped speed.
+- **Fast-forward exits cleanly.** Releasing a capped fast-forward no longer leaves a heavy 3D scene crawling until the next toggle.
+- **Volume keys respond at once in heavy scenes.** The volume moves within a few milliseconds of the press even when the system is busy.
+- **Experimental settings apply together.** Turning on the GPU 3D renderer and Run-Ahead in the same session no longer crashes the emulator, and GPU 3D and 4x now apply with Threaded 3D off.
+- **Mario and Luigi renders correctly on the GPU.** Rooms with many textures no longer lose their walls, floor and characters on the GPU 3D renderer.
+- **GPU 3D textures now match the CPU rasterizer pixel for pixel on fine detail.** Games such as Crash of the Titans drew their ferns and flowers with visibly different leaf patterns on the GPU 3D path, because the GPU picked texels from a slightly different position than DraStic's own rasterizer does. The GPU path now walks each polygon's spans exactly the way DraStic does and samples along them, so minified textures come out the same as on the CPU path, at native and hi-res, with no frame rate cost. Lighting and shading match too: the GPU path was rounding its texture modulation and vertex colours one to two levels darker than DraStic, and lit objects such as the ferns two to four levels; both now follow DraStic's arithmetic.
+- **Low latency audio on headphones (RG DS Plus).** The DraStic low latency audio path only ever reached the speakers on the Plus, because its jack and its speaker amps were two separate sound cards and the audio HAL's low latency stream is tied to one. The kernel now presents them as a single card fed from one stream, mutes the amps and switches the codec to the headphone output when a plug goes in, and DraStic keeps its low latency sink on the jack instead of falling back to the slower mixer path. The speaker EQ is bypassed while headphones are plugged in, on the low latency path as well.
+
+### Network and Bluetooth
+
+- **Syncthing web interface reachable.** Turning the Web Interface option on now really opens it to your network.
+- **Syncthing folders can be picked again.** The folder browser opened from a new Syncthing folder's Path row listed files and had no Select This Folder row, so a folder could not be chosen or saved; the picker is fixed and the whole add, share, pending request and remove flow was verified against a real peer.
+- **Bluetooth stays off when you turn it off.** Listing or scanning for devices no longer switches the radio back on behind your back; only the Turn On toggle does.
+- **No Bluetooth step in the setup wizard.** A fresh install boots with Bluetooth off; turn it on from Bluetooth & Accessories or the Quick Menu when you want it.
+- **Wi-Fi dead after sleep on the RG DS Plus.** The Wi-Fi driver never woke up after the ultra low power sleep, so Wi-Fi looked connected but nothing loaded, then dropped and could not reconnect until a reboot; this is what made scraping fail when the device slept. The driver now resumes with the device and is back online about two seconds after wake.
+
+### System and settings
+
+- **Setup wizard finishes by itself.** After system configuration completes the wizard counts down and moves on, so no one is left guessing which button to press.
+- **Setup wizard at 60 fps.** The first-boot wizard and the boot intro no longer stutter at half rate on the RG DS Plus.
+- **Touch works right after waking from deep sleep.** In DS games (and on the home) the touchscreen ignored taps for up to ten seconds after a wake. The touch controller was never told the device was asleep: it kept polling a suspended bus, reset itself while the panel was dark, and then took seconds to recalibrate against the lit panel. It now sleeps when the panel goes off and wakes only once the panel is back on, so the first tap after a wake lands.
+- **RG DS Plus no longer switches itself off during first time setup on battery.** A freshly flashed device could shut down part way through the setup wizard unless a charger was connected. The kernel's battery driver reported the charge percentage from the real gauge but its low battery level from a stale PMIC register left by the previous firmware; when that register said under one percent, Android saw a critical battery and shut down. The level now follows the real gauge, and critical is only reported when the battery is actually at its cut-off voltage.
 ## v1.4.2 (September 2026)
 
 A release centred on the built-in DS player and the dual-screen handhelds: DraStic-nano now runs its 3D on the GPU, plays audio with a fraction of the delay, sounds right in the games that lean on the DS audio hardware, and gains per-game settings, undo for quick saves, a fast-forward speed limit and 38 RetroArch shaders. Around it: an ES-DE theme engine, Syncthing built in, a home that returns instantly from a game, first-boot and memory fixes for 1 GB devices, and a long list of DSi theme, media and settings improvements. Build lineage-21.0-20260926.
@@ -8,7 +63,6 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Startup Menu.** Pick which category or which game system the home opens on at boot, so you can land straight in your Nintendo DS list.
 - **Custom accent colour.** The Colour setting gains a Custom entry with a d-pad colour picker that drives the accent in XMB, DSi and Minima live.
 - **DSi theme shows each DS game's own icon and title.** DS ROMs without a scraped cover show the icon and name stored in the cartridge, with a Titles From ROM toggle.
-- **DS Icons On Tiles.** A DSi theme option keeps each DS game's own cartridge icon on the carousel tile while the scraped box art shows on the top screen.
 - **DSi Background Effect on both screens.** The wallpaper effect picker comes to the DSi home, rendered behind a see-through canvas, name balloon and scroll rail.
 - **DSi top screen follows your Colour setting.** Any accent other than Original recolours the top-screen canvas, text and selection frame in its true hue.
 - **DSi top screen button legends.** Contextual X and Y prompts (Options, Sort, Pin, Info) sit in the top screen corners, DSi style, in light and dark variants.
@@ -31,18 +85,12 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Arcade systems stay separate.** Adding CPS1, FBNeo or MAME no longer pulls in every other arcade folder, and a system with chosen scan folders scans only those.
 - **Your own PNG as a system icon.** Press X in the Game Systems icon grid to pick any PNG or JPG as that system's icon.
 - **Manual system order sticks.** Reordering systems in the editor is what shows on the home.
-- **Charging indicator.** The battery icon in the DSi, XMB and Minima status bars shows a lightning bolt while the device is charging, on top of the existing colour change.
 - **Live box art reload.** Changes made by the PC GammaOS Boxart Tool appear without restarting the home.
-- **Boxart Folder.** Boxart Scraper gains a folder picker so scraped covers and background art can live on the SD card instead of internal storage; existing art is moved over, and the art follows the card at boot and on hotplug.
-- **Clear Boxart per system.** The Game Systems editor gains a Clear Boxart action that deletes a system's downloaded covers and background art.
-- **Quick Resume toggle.** Game Settings gains a Quick Resume switch, off by default, so booting straight back into your last game is a choice.
 - **English scraped titles.** Scraped names prefer the English region name.
 
 ### Apps and home
 
 - **Home returns instantly after a DS game.** The home stays resident during a DraStic-nano session and is back in a fraction of a second when the game ends.
-- **Back to the right system after a game.** Quitting a game returns to the system you launched it from, not the tile before it.
-- **Screen stays on while scraping.** Artwork scraping no longer lets the device sleep part way through.
 - **Faster app launches on 1 GB devices.** The home frees its GPU memory while a game runs, so RetroArch opens in about 6 seconds instead of up to 22, and Mupen64Plus AE launches straight into the game.
 - **Lower idle CPU at a static menu.** The DSi, Minima and ES-DE homes stop redrawing when nothing moves, dropping from about 45 percent of a core to under 3.
 - **Landscape-only apps on portrait devices.** Landscape-locked apps such as PPSSPP and Flycast render upright and fill the panel.
@@ -68,9 +116,6 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### DraStic-nano (DS emulation)
 
-- **Save folder shown in the menu.** The Save States page names the folders your saves and save states are written to, so a relocated DraStic data folder is visible at a glance.
-- **Your own cheat files.** Drop R4 style usrcheat.dat databases into the DraStic cheats folder (default drastic-nano/cheats, or any folder picked in Game Settings > DraStic Cheats Folder) and they are merged with the built-in cheats when a DS game starts. The in-game Cheats page can show built-in and custom cheats separately, and folders from your files are marked.
-- **Per-game performance mode.** A per-game override now includes the Performance setting: the game switches to its own mode when it starts, and the global mode you had before comes back when you exit, even after a crash or a reboot mid-game.
 - **GPU-accelerated hi-res 3D.** The DS 3D scene renders on the GPU with multisampling, DS-accurate blending, toon shading and stencil shadows, so hi-res 3D no longer costs CPU frames.
 - **GPU 3D fixes and speed.** Mario Kart DS, Pokemon White 2 and GTA Chinatown Wars render correctly, and the 3D layer keeps 60 fps in heavy scenes.
 - **Low-latency audio.** Game audio uses an exclusive low-latency stream, cutting output delay from roughly 300 ms to a few tens of milliseconds.
@@ -82,10 +127,6 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **Threaded 3D without extra lag.** Threaded 3D overlaps with CPU emulation so heavy scenes run faster with the same frames.
 - **Fast-forward without corruption or flicker.** No garbage or black flicker in games that show their own screen captures, and no strobing after returning to normal speed.
 - **Fast Forward Speed limit.** Cap fast-forward anywhere from 110 percent to 300 percent, or leave it Uncapped, with every frame rendered at the capped speed.
-- **Fast-forward exits cleanly.** Releasing a capped fast-forward no longer leaves a heavy 3D scene crawling until the next toggle.
-- **Volume keys respond at once in heavy scenes.** The volume moves within a few milliseconds of the press even when the system is busy.
-- **Experimental settings apply together.** Turning on the GPU 3D renderer and Run-Ahead in the same session no longer crashes the emulator, and GPU 3D and 4x now apply with Threaded 3D off.
-- **Mario and Luigi renders correctly on the GPU.** Rooms with many textures no longer lose their walls, floor and characters on the GPU 3D renderer.
 - **Fast-forward toggle and badge.** Fast-forward is a press-to-toggle with an amber badge, and input keeps responding while it is on.
 - **Two FPS counters.** Separate BLIT and GAME counters show the present rate and the real emulation rate, on the dual-panel path too.
 - **Run-Ahead (experimental).** An optional one-frame run-ahead, off by default, lets a press reach the screen up to two frames sooner.
@@ -116,7 +157,6 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 - **Syncthing built in.** The official Syncthing daemon ships as a background service you control from Network Shares in every home theme, Settings and TV Settings.
 - **SD card paths stay stable.** A card ejected or remounted keeps the same volume id, so paths into it no longer break.
-- **Syncthing web interface reachable.** Turning the Web Interface option on now really opens it to your network.
 - **USB File Transfer switch works.** The USB Settings row actually switches between MTP and charge only.
 
 ### System and settings
@@ -128,10 +168,6 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 - **MTP transfers stay alive.** A dedicated MTP screen holds the transfer in front and the MTP service can no longer be killed mid-transfer.
 - **Apps get optimised on nano devices.** Installed apps are dexopted in the nano boot like on a full Android boot.
 - **Silent intro dismiss before setup.** The NDS intro dismisses silently before the setup wizard instead of playing a cut-off sound.
-- **Setup wizard finishes by itself.** After system configuration completes the wizard counts down and moves on, so no one is left guessing which button to press.
-- **Setup wizard at 60 fps.** The first-boot wizard and the boot intro no longer stutter at half rate on the RG DS Plus.
-- **No Bluetooth step in the setup wizard.** A fresh install boots with Bluetooth off; turn it on from Bluetooth & Accessories or the Quick Menu when you want it.
-- **Bluetooth stays off when you turn it off.** Listing or scanning for devices no longer switches the radio back on behind your back; only the Turn On toggle does.
 
 ### Full-Android and desktop mode
 
@@ -141,20 +177,6 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### Fixed
 
-- **Vertical arcade folders.** VERTICAL, VARCADE, TATE and TateGame folders auto-add and scan as their own Arcade (Vertical) system, with the FBNeo and MAME players, instead of being ignored or folded into MAME.
-- **Mouse mode ends with the app.** If an app quits or crashes while mouse mode is on, the home switches the mode off as soon as it is back, so the d-pad and sticks work again without a power cycle.
-- **Search finds games in every system.** The global search capped the Games section at the first 80 matches in system order, so games in systems added last (hand-added arcade cores) could never appear on a big library; every match is now considered and the best 250 are shown.
-- **Syncthing folders can be picked again.** The folder browser opened from a new Syncthing folder's Path row listed files and had no Select This Folder row, so a folder could not be chosen or saved; the picker is fixed and the whole add, share, pending request and remove flow was verified against a real peer.
-- **Keyboard prompts on their own line.** Text fields such as Syncthing labels and IDs, the web interface login and system names show their guidance above the typed text instead of cramming both on one line.
-- **Mouse mode no longer relaunches or crashes the app.** Switching mouse mode on or off (Select+R1 or the Control Center tile) adds and removes a virtual mouse and touchscreen, which made the display's touch configuration flip and relaunch the foreground app; native games such as Sonic Mania crashed on that relaunch. The virtual devices no longer count towards the display configuration.
-- **Control Center gauges.** The CPU and GPU rings now show the clock against the chip's top clock instead of utilisation, and the gauge labels are white so they stay readable however full the ring is.
-- **Wi-Fi dead after sleep on the RG DS Plus.** The Wi-Fi driver never woke up after the ultra low power sleep, so Wi-Fi looked connected but nothing loaded, then dropped and could not reconnect until a reboot; this is what made scraping fail when the device slept. The driver now resumes with the device and is back online about two seconds after wake.
-- **Touch works right after waking from deep sleep.** In DS games (and on the home) the touchscreen ignored taps for up to ten seconds after a wake. The touch controller was never told the device was asleep: it kept polling a suspended bus, reset itself while the panel was dark, and then took seconds to recalibrate against the lit panel. It now sleeps when the panel goes off and wakes only once the panel is back on, so the first tap after a wake lands.
-- **RG DS Plus no longer switches itself off during first time setup on battery.** A freshly flashed device could shut down part way through the setup wizard unless a charger was connected. The kernel's battery driver reported the charge percentage from the real gauge but its low battery level from a stale PMIC register left by the previous firmware; when that register said under one percent, Android saw a critical battery and shut down. The level now follows the real gauge, and critical is only reported when the battery is actually at its cut-off voltage.
-- **Holding Back after a Quick Resume always brings the home back.** Leaving a resumed DS game with the Back hold could leave the screen frozen on the last frame with no home, and a reboot resumed the game again (the "quick resume loop"). DraStic-nano no longer faults during its teardown, a fault there can no longer be mistaken for a crashed session, the home ignores a stale overlay flag when no overlay is alive, DraStic-nano picks up controllers that appear after it started, and two resumed sessions in a row without any button press make the next boot land on the home.
-- **System Update check speaks plainly.** Checking for updates on a device with no published build no longer shows a curl error code. It reports the software as up to date, and network, server and connection problems are described in plain words with what to try next.
-- **Low latency audio on headphones (RG DS Plus).** The DraStic low latency audio path only ever reached the speakers on the Plus, because its jack and its speaker amps were two separate sound cards and the audio HAL's low latency stream is tied to one. The kernel now presents them as a single card fed from one stream, mutes the amps and switches the codec to the headphone output when a plug goes in, and DraStic keeps its low latency sink on the jack instead of falling back to the slower mixer path. The speaker EQ is bypassed while headphones are plugged in, on the low latency path as well.
-- **GPU 3D textures now match the CPU rasterizer pixel for pixel on fine detail.** Games such as Crash of the Titans drew their ferns and flowers with visibly different leaf patterns on the GPU 3D path, because the GPU picked texels from a slightly different position than DraStic's own rasterizer does. The GPU path now walks each polygon's spans exactly the way DraStic does and samples along them, so minified textures come out the same as on the CPU path, at native and hi-res, with no frame rate cost. Lighting and shading match too: the GPU path was rounding its texture modulation and vertex colours one to two levels darker than DraStic, and lit objects such as the ferns two to four levels; both now follow DraStic's arithmetic.
 - **Settings crashes in nano.** Network and Internet, Security, VPN, Wi-Fi Direct, credentials and Printing screens no longer crash.
 - **30 Hz compositing on 61 Hz panels.** The framework follows the panel's real refresh rate.
 - **Large libraries vanishing.** Big scraped and media libraries no longer lose their covers, names and playlists past an old size cap.
