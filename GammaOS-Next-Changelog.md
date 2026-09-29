@@ -140,6 +140,8 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### Fixed
 
+- **Vertical arcade folders.** VERTICAL, VARCADE, TATE and TateGame folders auto-add and scan as their own Arcade (Vertical) system, with the FBNeo and MAME players, instead of being ignored or folded into MAME.
+- **Mouse mode ends with the app.** If an app quits or crashes while mouse mode is on, the home switches the mode off as soon as it is back, so the d-pad and sticks work again without a power cycle.
 - **Search finds games in every system.** The global search capped the Games section at the first 80 matches in system order, so games in systems added last (hand-added arcade cores) could never appear on a big library; every match is now considered and the best 250 are shown.
 - **Syncthing folders can be picked again.** The folder browser opened from a new Syncthing folder's Path row listed files and had no Select This Folder row, so a folder could not be chosen or saved; the picker is fixed and the whole add, share, pending request and remove flow was verified against a real peer.
 - **Keyboard prompts on their own line.** Text fields such as Syncthing labels and IDs, the web interface login and system names show their guidance above the typed text instead of cramming both on one line.
