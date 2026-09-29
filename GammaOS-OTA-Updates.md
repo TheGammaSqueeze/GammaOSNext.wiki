@@ -104,7 +104,9 @@ If you are unsure which variant you are running, go to **Settings > About device
 - Ensure your battery is at 25% or higher, or plug in the charger
 - Make sure you have enough free storage space (at least 2 GB)
 - Try downloading the update again in case the file was corrupted
+- If it keeps failing on an SD card device, update the card instead with the **Upgrade, keep user data** option described under [Device does not boot after update](#device-does-not-boot-after-update). It keeps your data and is the safest way out of a half-finished update.
 
 ### Device does not boot after update
 - Hold the power button for 10+ seconds to force a reboot
+- On a device that boots GammaOS from a microSD card (the Anbernic RG DS Plus and the other Rockchip SD card devices), the safest recovery is to rewrite the card with **Rockchip SD Tool v1.1.0 or newer** using the **Upgrade, keep user data** option and the latest image for your device: https://github.com/TheGammaSqueeze/rockchip_sd_tool/releases/tag/v1.1.0 . It replaces the loader and every partition the image carries, keeps the partition table as it is, and does not touch `userdata`, so your games, saves and settings survive. It checks the card against the image first and refuses a card that does not match.
 - If the issue persists, re-flash your device using the standard installation method for your device

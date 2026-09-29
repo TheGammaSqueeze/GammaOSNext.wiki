@@ -1603,33 +1603,59 @@ Amazon Basics A2 cards are fine, but their quality has been inconsistent in the 
 
 ### Steps
 1. **Download Required Files** from the latest RG DS Plus release:  
-   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.2-ANBERNICRGDSPLUS
-   - `RG_DS_Plus_GammaOS_Core_v1.4.2.7z.001` and `RG_DS_Plus_GammaOS_Core_v1.4.2.7z.002` (the GammaOS image, password-protected, two parts)
+   https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.3-ANBERNICRGDSPLUS
+   - `RG_DS_Plus_GammaOS_Core_v1.4.3.7z.001` and `RG_DS_Plus_GammaOS_Core_v1.4.3.7z.002` (the GammaOS image, password-protected, two parts)
 
-2. **Download a flashing tool** (either one works):
-   - **Rockchip SD Tool** (Windows, Linux and macOS, recommended): https://github.com/TheGammaSqueeze/rockchip_sd_tool - download the build for your system from the Releases page. It verifies every block it writes. On macOS the app is not notarized, so open it the first time with right-click, Open.
-   - **GammaOS SDDiskTool** (Windows only): `GammaOS_SDDiskTool_v1.69_SDBootOnly.zip` from the release above, a patched SD_Firmware_Tool that avoids the corruption the stock tool causes on large cards.
+2. **Download a flashing tool**:
+   - **Rockchip SD Tool** (Windows, Linux and macOS, **use this one**): https://github.com/TheGammaSqueeze/rockchip_sd_tool - download the build for your system from the Releases page. It verifies every block it writes and retries the bad ones, so it tells you when a card is failing instead of leaving you with a card that silently will not boot. On macOS the app is not notarized, so open it the first time with right-click, Open.
+   - **GammaOS SDDiskTool** (Windows only, legacy fallback): `GammaOS_SDDiskTool_v1.69_SDBootOnly.zip` from the release above, a patched SD_Firmware_Tool that avoids the corruption the stock tool causes on large cards. It does not verify what it writes and often needs several attempts, so only use it if the Rockchip SD Tool will not run on your machine.
 
 3. **Extract the image**:
-   - Extract `RG_DS_Plus_GammaOS_Core_v1.4.2.7z.001` with the `.002` part in the same folder, using the password from the release. You will get `RG_DS_Plus_GammaOS_Core_v1.4.2.img`.
+   - Extract `RG_DS_Plus_GammaOS_Core_v1.4.3.7z.001` with the `.002` part in the same folder, using the password from the release. You will get `RG_DS_Plus_GammaOS_Core_v1.4.3.img`.
 
 4. **Insert SD Card**:
    - Use a reliable card reader to insert your microSD card. If a write fails or the card does not boot, try a different reader or adapter before blaming the card.
 
 5. **Write the card with Rockchip SD Tool**:
    - Launch `rockchip_sd_tool` (on Windows it asks for administrator rights; on Linux and macOS it asks for your password when it writes).
-   - **Choose image** and select `RG_DS_Plus_GammaOS_Core_v1.4.2.img`.
+   - **Choose image** and select `RG_DS_Plus_GammaOS_Core_v1.4.3.img`.
    - **Choose storage** and pick your microSD card.
    - Click **Write** and wait for the verification to finish.
 
    **Or with GammaOS SDDiskTool (Windows)**:
    - Extract `GammaOS_SDDiskTool_v1.69_SDBootOnly.zip` and launch `SD_Firmware_Tool.exe`.
-   - Choose **SD Boot**, click **Firmware** and select `RG_DS_Plus_GammaOS_Core_v1.4.2.img`.
+   - Choose **SD Boot**, click **Firmware** and select `RG_DS_Plus_GammaOS_Core_v1.4.3.img`.
    - Click **Create**. This may take a few attempts to succeed.
 
 6. **Finish**:
    - Eject the microSD card once completed.
    - Insert the card into your RG DS Plus and power on. First boot can take a few minutes as it initialises.
+
+</details>
+
+<details>
+<summary>Updating an existing GammaOS install</summary>
+
+If the card already runs GammaOS, you do not need to write it again. There are three routes, in order of preference.
+
+### 1. Over the air (recommended)
+
+On the device, open **Quick Menu > Settings > System Update > Update via Internet**. The device checks for a newer build, downloads it and installs it in place. There is no reflash and no card rewrite, and your games, saves and settings are kept.
+
+### 2. From storage, if the download will not run
+
+Download the OTA zip on a PC, copy it to the **root of the device's internal storage** (not the external SD card, which the updater does not scan), then choose **Update via Storage Media** in the same menu.
+
+The current package is:
+https://updates.gammaos.net/anbernicrgdsplus/1.4.3/RG_DS_Plus_GammaOS_Core_v1.4.3-OTA.zip
+
+### 3. Upgrade the card and keep your data (safest fallback)
+
+If an update fails part way, warns that it failed, or leaves the device unable to boot, rewrite the card with **Rockchip SD Tool v1.1.0 or newer** using the **Upgrade, keep user data** option and the latest RG DS Plus image:
+
+https://github.com/TheGammaSqueeze/rockchip_sd_tool/releases/tag/v1.1.0
+
+It replaces the loader and every partition the image carries, keeps the partition table exactly as it is, resizes nothing, and leaves the partitions the image does not carry alone, `userdata` above all. Your games, saves and settings survive. It also checks the card's layout against the image before it writes anything and refuses a card that does not match, so it cannot leave you worse off.
 
 </details>
 
