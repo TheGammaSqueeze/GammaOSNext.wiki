@@ -140,6 +140,7 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### Fixed
 
+- **Search finds games in every system.** The global search capped the Games section at the first 80 matches in system order, so games in systems added last (hand-added arcade cores) could never appear on a big library; every match is now considered and the best 250 are shown.
 - **Syncthing folders can be picked again.** The folder browser opened from a new Syncthing folder's Path row listed files and had no Select This Folder row, so a folder could not be chosen or saved; the picker is fixed and the whole add, share, pending request and remove flow was verified against a real peer.
 - **Keyboard prompts on their own line.** Text fields such as Syncthing labels and IDs, the web interface login and system names show their guidance above the typed text instead of cramming both on one line.
 - **Mouse mode no longer relaunches or crashes the app.** Switching mouse mode on or off (Select+R1 or the Control Center tile) adds and removes a virtual mouse and touchscreen, which made the display's touch configuration flip and relaunch the foreground app; native games such as Sonic Mania crashed on that relaunch. The virtual devices no longer count towards the display configuration.
