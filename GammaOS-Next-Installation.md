@@ -1651,11 +1651,13 @@ https://updates.gammaos.net/anbernicrgdsplus/1.4.3/RG_DS_Plus_GammaOS_Core_v1.4.
 
 ### 3. Upgrade the card and keep your data (safest fallback)
 
-If an update fails part way, warns that it failed, or leaves the device unable to boot, rewrite the card with **Rockchip SD Tool v1.1.0 or newer** using the **Upgrade, keep user data** option and the latest RG DS Plus image:
+If an update fails part way, warns that it failed, or leaves the device unable to boot, rewrite the card with **Rockchip SD Tool v1.1.1 or newer** using the **Upgrade, keep user data** option and the latest RG DS Plus image:
 
-https://github.com/TheGammaSqueeze/rockchip_sd_tool/releases/tag/v1.1.0
+https://github.com/TheGammaSqueeze/rockchip_sd_tool/releases/tag/v1.1.1
 
-It replaces the loader and every partition the image carries, keeps the partition table exactly as it is, resizes nothing, and leaves the partitions the image does not carry alone, `userdata` above all. Your games, saves and settings survive. It also checks the card's layout against the image before it writes anything and refuses a card that does not match, so it cannot leave you worse off.
+It replaces the loader and every partition the image carries, keeps the partition table exactly as it is, resizes nothing, and leaves the partitions that belong to the device alone: `userdata`, `metadata`, `misc`, `cache`, `frp`, `swap` and `backup`. Your games, saves and settings survive. It also checks the card's layout against the image before it writes anything and refuses a card that does not match, so it cannot leave you worse off.
+
+> **Use v1.1.1 or newer, not v1.1.0.** In v1.1.0 an upgrade also rewrote `misc`. Rockchip firmware ships that partition carrying a wipe-all instruction for the card's first boot, so the device wiped the very user data the upgrade was meant to keep. v1.1.1 leaves it alone.
 
 </details>
 
