@@ -68,6 +68,7 @@ A release centred on the built-in DS player and the dual-screen handhelds: DraSt
 
 ### DraStic-nano (DS emulation)
 
+- **Save folder shown in the menu.** The Save States page names the folders your saves and save states are written to, so a relocated DraStic data folder is visible at a glance.
 - **Your own cheat files.** Drop R4 style usrcheat.dat databases into the DraStic cheats folder (default drastic-nano/cheats, or any folder picked in Game Settings > DraStic Cheats Folder) and they are merged with the built-in cheats when a DS game starts. The in-game Cheats page can show built-in and custom cheats separately, and folders from your files are marked.
 - **Per-game performance mode.** A per-game override now includes the Performance setting: the game switches to its own mode when it starts, and the global mode you had before comes back when you exit, even after a crash or a reboot mid-game.
 - **GPU-accelerated hi-res 3D.** The DS 3D scene renders on the GPU with multisampling, DS-accurate blending, toon shading and stencil shadows, so hi-res 3D no longer costs CPU frames.
