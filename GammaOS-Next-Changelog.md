@@ -1,3 +1,59 @@
+## v1.4.4 (October 2026)
+
+New in this release: Screen Calibration for the RG DS and RG DS Plus, a way to hide games from the lists, a System settings page in DraStic-nano, and the low latency audio path on the RG DS. Most of the release is bug fixes: system updates can no longer leave a device that does not boot, the DS microphone no longer chops or distorts, Hotel Dusk and Pokemon Ranger render correctly, the ES-DE theme engine from 1.4.2 renders themes the way ES-DE does, PICO-8 carts show up in the PICO-8 system, and the RG DS and RG DS Plus get kernel fixes for SD cards, touch on some Plus units and powering off after trying ROCKNIX. Build lineage-21.0-20261002.
+
+### New
+
+- **Screen Calibration (RG DS and RG DS Plus).** Display > Screen Calibration sets brightness, contrast, saturation, hue and red, green and blue levels for each screen separately, with a live preview, Copy Top Screen to Bottom and a Reset for each screen. The existing LiveDisplay colour calibration is applied by Android's compositor, which DS games in DraStic-nano bypass; Screen Calibration is applied by the display controller itself, so it reaches DS games too, and it holds from the boot logo onwards.
+- **Hide games without deleting them.** A game's options gain Hide Game, which takes it out of the game lists, Recently Played and search. Game Settings > Hidden Games lists everything you have hidden so you can bring it back.
+- **DraStic-nano System settings page.** The in-game menu gains a System tab like DraStic's own: Nickname, Birthday, Language for multi-language games (moved here from General), Favorite Color, Slot-2 Cartridge, Always use System Time for RTC and a Custom Clock. Until now these could only be set in the DraStic app; your existing DraStic settings for them are imported once.
+- **Low latency audio on the RG DS.** The RG DS gets the low latency audio path the RG DS Plus has had since 1.4.2, cutting the delay between a game and its sound. It works with headphones too: the low latency stream follows the headphone output instead of always using the speaker, and plugging or unplugging headphones in the middle of a game moves the sound across and switches the speaker off or back on. Before, the speaker was only switched when a sound started or stopped, which the old audio path did on every output change but a low latency stream that stays open does not.
+
+### Fixes: themes and the home
+
+- **ES-DE theme engine fixes.** The ES-DE theme engine added in 1.4.2 read theme files in a different order from ES-DE, so variants, aspect ratio layouts and languages could apply wrongly. Slate piled its text into a corner, the Analogue OS Menu tiles overlapped, images in themes such as Art Book Next were drawn upside down, and game art was missing when the theme asked for a cover, box or fan art type. Horizontal game lists now scroll with left and right, grid background and selector images are drawn, and the search keyboard shows its letters instead of solid blocks.
+- **App icons no longer turn black after using an app.** Since 1.4.2 the home frees its graphics memory while an app runs, to speed up launches on 1 GB devices, but a list that was still open kept pointing at the freed icons. Returning to the home could leave every icon in the open Applications list as a black square, or showing an unrelated picture, until you left the list and came back.
+- **DSi slider dialogs respond to touch properly.** Tapping the Back or OK bar of a slider dialog did nothing, and a drag stopped tracking as soon as the finger drifted off the track; both are fixed.
+- **Button badges no longer look grainy.** The round X and Y badges on the DSi top screen are drawn as one clean ring instead of a speckled one.
+
+### Fixes: game library
+
+- **PICO-8 carts now appear in the PICO-8 system.** PICO-8 games are usually distributed as .p8.png cartridge images, and the system scan threw away every .png as stray artwork, so these carts never showed up. They are now listed without the file extension, carts saved as .p8 that are really PNG images are recognised, and each cart's own label is used as its cover art on every theme, drawn pixel sharp, with Boxart on or off.
+
+### Fixes: apps and home
+
+- **Apps with background work are no longer closed when you leave them.** Going back to the home closes the app you left, which also stopped work meant to carry on, such as a file manager's FTP server. Apps running a foreground service are now left running; emulators and other apps are still closed as before, and holding Home still closes whatever is in front.
+- **Apps are no longer closed while their file picker is open.** On 1 GB devices, an app that opened the Android file picker (the PICO-8 wrapper's zip selection, for example) was closed to free memory while the picker was open, and you were dropped back on the home. The app now stays alive and receives the file you picked.
+- **Show All Apps no longer comes up with only Settings.** With Show All Apps on in Applications, the list could show only Settings after a boot, and some app icons were missing, because the app list was built before Android had finished unlocking the user.
+- **Select+Volume no longer changes the volume too.** The Select+Volume brightness hotkey changed the volume as well as the brightness inside apps; it now changes only the brightness.
+
+### Fixes: system updates
+
+- **Updates can no longer leave a device that does not boot.** Writes were not checked properly, so a failed write could be reported as done and leave a device that did not start. Every partition an update writes is now read back and checked against the update, a bad write is retried and repaired, the bootloader and boot partitions are saved before they are written and put back if writing them fails, and an update that still cannot complete stops with an error instead of rebooting into a half-written device. This also fixes the crash part way through installing that some RG DS Plus devices hit with the 1.4.3 update.
+- **The progress bar shows the whole update.** It restarted for each stage, which made it look further along than it was; it now covers the entire update from download to install.
+- **The device no longer sleeps during an update download.** The device or the screen could go to sleep part way through a download.
+- **Bootloader and recovery in updates.** Updates that carry the bootloader and recovery could fail part way through flashing them, and an installed build could keep being offered again; both are fixed.
+
+### Fixes: DraStic-nano (DS emulation)
+
+- **Microphone fixes.** Speech through the DS microphone could chop, repeat or distort: DraStic sometimes handed the game audio from an earlier moment when it ran slightly ahead of the microphone, and squared every sample, which crushed quiet speech and clipped loud speech. It also ignored the amplifier gain the game sets, so games such as Brain Age heard speech much quieter than on a real DS. All three are fixed, and Mic Level now defaults to 0, the level speech recognition such as Brain Age's responds to best. Separately, since the low latency audio path in 1.4.2 the microphone stopped working after the first visit to the in-game menu; that is fixed too.
+- **The DS birthday and system clock setting reach games.** A DraStic-nano patch forced the firmware birthday to June 6 and the RTC system time option on, whatever DraStic was set to; both now follow your setting. DraStic itself also hands games the birthday one month late, which is corrected. GBA cartridge files for Slot-2 are now kept in the user folder next to your saves, where you can reach them, instead of the private data folder.
+- **No more slow motion after fast-forward.** After using the Fast Forward Speed limit added in 1.4.2, heavy scenes could later run at a third of their speed until the next fast-forward toggle.
+- **Hotel Dusk no longer flickers or bobs.** Scenes with a character portrait jumped between frames because DraStic rendered each frame with the 3D settings meant for the next one. The 3D settings are now taken at the start of vblank as on the DS.
+- **Hotel Dusk with Hi-res 3D no longer crashes.** Loading a state with Hi-res 3D on crashed the game on its first frame, because DraStic's high resolution copy of a small screen capture overran its buffer.
+- **Pokemon Ranger's top screen no longer drifts.** The header, map and text boxes on the top screen drifted off position after the slide animations, for example after each Start press. The game reads display registers back that a DS returns as zero, and DraStic returned their last value instead; they now read as zero, as on the hardware. A check across 18 other games showed no change in any of them.
+
+### Fixes: network
+
+- **Network Shares fixes.** Every option was tested against real SMB, NFS, WebDAV and FTP servers. SMB shares could not create files or folders, WebDAV showed a wrong password as an empty share and hid failed transfers, FTP over TLS never connected, switching a share off left it half unmounted for a while, and some connection errors were misreported. All of these are fixed.
+
+### Fixes: RG DS and RG DS Plus
+
+- **Touch now reaches the whole screen on every RG DS Plus.** On some units a touch landed correctly at the left edge and then fell further and further short towards the right, with the far edge unreachable, while other units on the same build were fine. The touch driver replaced the panel's factory calibration with a generic one on units whose stored calibration version was older; the Plus now gets its panel's real configuration, taken from Anbernic's firmware and checked against a working unit. This is separate from the 1.4.3 fix for touch after waking.
+- **SD cards that would not boot.** Some microSD cards that wrote and verified fine on a PC left the device stuck in recovery, or worse, read back silently corrupted data, because their fast transfer mode never calibrated properly and the card was left in it anyway. A card is now checked with a real read, and if the fast mode does not work it steps down to a slower mode that does.
+- **Reboot and power off after trying ROCKNIX.** A device that had booted ROCKNIX once, from the SD card or internal storage, went completely dark on every reboot or power off afterwards and needed a twelve second power key hold to come back. ROCKNIX's bootloader leaves a saved power rail map in the battery backed power chip that the kernel then replayed; GammaOS now ignores it and clears it on the first boot.
+- **Android text too small on the RG DS Plus.** Android's own screens and apps (Settings, Android apps) were drawn at about half the size they should be on the Plus's panels, because the display density was set as if the screens were half as dense as they are. They are now scaled to the panel, so text and controls are about half again as large. The GammaOS home and DraStic-nano are unaffected.
+
 ## v1.4.3 (September 2026)
 
 A follow-up to 1.4.2 focused on the RG DS Plus and the DS player: headphones get the low latency audio path, the GPU 3D renderer now matches DraStic's own rasterizer on fine texture detail and shading, touch works the moment the device wakes, the Plus no longer powers off during setup on battery or loses Wi-Fi after sleep, and the Quick Resume loop is gone. The home gains a Boxart Folder on the SD card, vertical arcade folders, your own DS cheat files and per-game performance modes.
