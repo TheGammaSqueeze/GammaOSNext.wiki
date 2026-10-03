@@ -1039,212 +1039,75 @@ Once back on stock with a known-good partition layout and unlocked bootloader, y
 
 ## Anbernic RG DS
 
-<details>
-<summary>Installation Video Guide</summary>
-
-- https://youtu.be/1Gb2Uttk-W8
-
-</details>
+The Anbernic RG DS runs GammaOS from its internal storage. A microSD card is only used to install it: you write an update card with the Rockchip SD Tool, boot the device from it once, and the device flashes itself. The card is free to reuse afterwards.
 
 <details>
 <summary>Prerequisites</summary>
 
-> **Note:** This is a **fresh install only**.  
-> **Note:** Installing GammaOS Next will wipe your device, regardless of whether the bootloader is already unlocked.
+1. **Password**
+   - If you are a Patreon supporter, the password is posted in the supporter channel on Discord (link your Patreon or Ko-fi account to your Discord profile). The release is locked behind that password until it goes public at a later date, when the password is posted on Patreon (https://www.patreon.com/GammaOS).
 
-1. **Password**  
-   - If you’re a Patreon supporter, obtain the GammaOS Next password from the Patreon post itself (https://www.patreon.com/GammaOS).  
-   - The release is locked behind that password until it goes public on **Thursday, April 2, 2026**.
+2. **GammaOS release (RG DS)**
+   - Download both parts of the build you want from the latest RG DS release:
+     https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.4-ANBERNICRGDS
+   - **Core** (recommended): `RG_DS_GammaOS_Core_v1.4.4.7z.001` and `.002`
+   - **Lite**: `RG_DS_GammaOS_Lite_v1.4.4.7z.001` and `.002`
+   - **Full** (Google apps): `RG_DS_GammaOS_Full_v1.4.4.7z.001` and `.002`
+   - All three boot into GammaOS Nano. Core has a lightweight Android underneath and is the best choice for this device. Lite carries the standard Android build without Google apps, and Full the standard Android build with Google apps, which is noticeably slower.
 
-2. **GammaOS Next Release (RG DS)**
-   - This release can be installed in **two ways**:
-     - **SD Card Install (preferred):** burn an image to SD card, insert it, and it auto-flashes internal storage.
-     - **Fastboot Install (advanced):** flash from a PC using ADB/Fastboot.
-   - Choose the package that matches your install method:
-     - **SD Card package (preferred):**
-       - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.001`
-       - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.002`
-       - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.003`
-     - **Fastboot package (advanced):**
-       - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.001`
-       - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.002`
-   - Both install methods provide **both** editions:
-     - **GammaOS Lite** (recommended, best performance)
-     - **GammaOS Full** (includes Google Services, noticeably slower on RG DS)
-   - **Recommendation:** Use **Lite** on this device. **Full** includes Google Services and slows the device down significantly.
+3. **7-Zip**
+   - Install 7-Zip (or another archiver that handles split 7z archives).
 
-3. **7-Zip**  
-   - Install 7-Zip (or another archive tool capable of extracting split archives).
+4. **Rockchip SD Tool v1.3.0 or newer** (Windows, Linux and macOS)
+   - https://github.com/TheGammaSqueeze/rockchip_sd_tool/releases
+   - Download the build for your system. It writes the card, reads every block back and verifies the card at the end, so a bad card is reported instead of leaving you with a card that silently fails. On macOS the app is not notarized, so open it the first time with right-click, Open.
 
-4. **SD Card Imaging Tool (for SD Card Install only)**
-   - You need a tool to write the `.img` to your microSD card (this will erase the card contents).
-   - Recommended options:
-     - **Windows:** Rufus, balenaEtcher, or `dd` (WSL).
-     - **macOS/Linux:** balenaEtcher or `dd`.
-     - **Any OS:** Raspberry Pi Imager can also be used to write raw images to SD cards.
-
-5. **ADB & Fastboot tools (for Fastboot Install only)**  
-   - **Windows:** use the Universal ADB Driver installer:  
-     https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases  
-     After installing, reboot your PC.  
-   - **macOS:** install via Homebrew (android-platform-tools).  
-   - **Linux:** install platform-tools via your distribution (for example, android-sdk-platform-tools).
-
-6. **Unisoc USB Drivers (Windows only, Fastboot Install only)**  
-   - Install the Unisoc USB drivers contained in the release (`UnisocDrivers/DPInst64.exe`).
-
-7. **On the device (RG DS)**
-   - **SD Card Install (preferred):** No ADB setup required.
-   - **Fastboot Install (advanced):**
-     - Enable **USB debugging** in Developer Options (Settings → About → tap Build Number seven times → back → Developer options).
-     - Remove any microSD card before proceeding to avoid issues entering fastboot/fastbootd.
+5. **A microSD card of 8 GB or more** and a reliable card reader. The card is erased by the tool. Any card will do for this; it only carries the installer.
 
 </details>
 
 <details>
-<summary>SD Card Install (Preferred)</summary>
+<summary>Fresh install (wipes the device)</summary>
 
-> This method is the simplest and recommended. It will overwrite the existing Anbernic stock OS on internal storage.
+> This replaces whatever is on the internal storage (Anbernic's stock firmware or an older GammaOS) and erases all user data on the device.
+> Do NOT write the `.img` with DD, Win32DiskImager, balenaEtcher, Rufus or Raspberry Pi Imager. Those make a card the device cannot use. Only the Rockchip SD Tool writes a working update card.
 
-### Step A: Prepare the SD Card Image
-1. Place these three files in the same folder:  
-   - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.001`  
-   - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.002`  
-   - `RG_DS_GammaOS_v1.2.2_SDCARDINSTALL.7z.003`  
-2. Right-click the `.7z.001` file and choose “7-Zip → Extract Here”. Enter the password when prompted.  
-3. Extraction will produce **two images**:
-   - `RG_DS_GammaOS_Full_v1.2.2_SDCARDINSTALL.img`
-   - `RG_DS_GammaOS_Lite_v1.2.2_SDCARDINSTALL.img`
-4. Choose which one to install (**Lite recommended**).
-
-### Step B: Burn the Image to SD Card
-1. Use an imaging tool to write the chosen `.img` to your microSD card (this will erase the card):
-   - **Rufus** (Windows)
-   - **balenaEtcher** (Windows/macOS/Linux)
-   - **Raspberry Pi Imager** (Windows/macOS/Linux)
-   - **dd** (macOS/Linux, or Windows via WSL)
-2. After writing completes, safely eject the SD card.
-
-### Step C: Flash Internal Storage from SD Card
-1. Insert the SD card into the RG DS.
-2. Power on the device and let it flash the onboard internal storage automatically.
-3. When flashing is finished, power off and remove the SD card.
-4. You **do not** need the SD card anymore after installation (you can reuse it afterward).
-
-Then proceed to **Step 4: Initial Boot and Setup** below.
+1. **Extract the image**: extract `RG_DS_GammaOS_Core_v1.4.4.7z.001` (or the Lite or Full `.001`) with the `.002` part in the same folder, using the password. You get a single `.img` file, for example `RG_DS_GammaOS_Core_v1.4.4.img`.
+2. **Launch the Rockchip SD Tool** (on Windows it asks for administrator rights; on Linux and macOS it asks for your password when it writes).
+3. **Choose image** and select the `.img` you extracted.
+4. **Choose storage** and pick your microSD card.
+5. In the write mode list choose **Firmware update card**.
+6. Click **Write** and wait for the verification to finish. Eject the card.
+7. **Power the RG DS off**, insert the card, and power on. The device boots from the card into recovery and installs GammaOS onto its internal storage. Leave it alone until it finishes; it takes a few minutes.
+8. When the device has powered off or rebooted on its own, **remove the card**. The first boot takes a few minutes while the system sets itself up.
 
 </details>
 
 <details>
-<summary>Fastboot Install (Advanced)</summary>
+<summary>Updating an existing GammaOS install</summary>
 
-<details>
-<summary>Step 0: Prepare the Firmware Archive</summary>
+If the device already runs GammaOS, you can move to the new version without losing your games, saves and settings. Three routes, in order of preference.
 
-1. Place these two files in the same folder:  
-   - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.001`  
-   - `RG_DS_GammaOS_v1.2.2_FASTBOOT.7z.002`  
-2. Right-click the `.7z.001` file and choose “7-Zip → Extract Here”. Enter the password when prompted.  
-3. Extraction will produce a folder containing both **Lite** and **Full** editions.  
-4. Open the folder for the edition you want to install (Lite is recommended). You should see the flashing scripts inside:  
-   - `FlashPartitions.bat` / `FlashPartitions.sh`  
-   - `EraseUserData.bat` / `EraseUserData.sh`
+### 1. Update card that keeps your data (recommended)
 
-</details>
+Write the same update card as a fresh install, but choose **Update card, keep user data** in the write mode list (Rockchip SD Tool **v1.3.0 or newer**). Boot the device from it once as above. Every partition of the new firmware is installed, including the bootloader and recovery, and the device comes back up with its user data in place.
 
-<details>
-<summary>Step 1: Install USB Drivers (Windows Only)</summary>
+Use the build you are already on (Core to Core, Full to Full). Switching between builds needs a fresh install.
 
-1. Open the `UnisocDrivers` folder provided with your GammaOS Next release.  
-2. Run `DPInst64.exe` (or the appropriate installer for your OS version).  
-3. After installation, when you connect the device in fastboot or fastbootd mode, Windows Device Manager should show the correct Unisoc/Android interface without warning icons.
+### 2. Over the air
 
-</details>
+On the device, open **Quick Menu > Settings > System Update > Update via Internet**. The device checks for a newer build, downloads it and installs it in place. From storage instead: download the OTA zip on a PC, copy it to the **root of the device's internal storage**, then choose **Update via Storage Media** in the same menu.
 
-<details>
-<summary>Step 2: Flash the Firmware (Fresh Install Only)</summary>
+The current packages are:
+- Core: https://updates.gammaos.net/anbernicrgds/1.4.4/RG_DS_GammaOS_Core_v1.4.4-OTA.zip
+- Full: https://updates.gammaos.net/anbernicrgds/1.4.4/RG_DS_GammaOS_Full_v1.4.4-OTA.zip
+- Lite: https://updates.gammaos.net/anbernicrgds/1.4.4/RG_DS_GammaOS_Lite_v1.4.4-OTA.zip
 
-> This step will completely erase your existing installation (stock, or any other ROM).
+The update is installed by the updater of the version you are on. The updater in v1.4.1 could fail part way through writing the bootloader and recovery, which this package carries, so if you are on v1.4.1 the update card route above is the safer one. From v1.4.4 on, every write is checked and a failed update stops instead of leaving a device that does not boot.
 
-1. Ensure your device is in **fastbootd** mode and connected via USB.  
-   - If you are booted into Android with USB debugging enabled: use `adb reboot fastboot`  
-   - If you are already in fastboot: use `fastboot reboot fastboot`  
-   You will know you are in the right mode when your device shows `fastbootd` in large red text on screen.  
-2. Close any other terminal or command prompt windows that might be using ADB/Fastboot.  
-3. Navigate to the extracted RG DS folder for your chosen edition (**Lite recommended**).  
-4. Run the flash script:  
-   - **Windows:** double-click `FlashPartitions.bat`  
-   - **macOS/Linux:** open a terminal in the folder and run `sh FlashPartitions.sh`  
-5. The script will detect the device, confirm connection, and then program all required partitions.  
-6. Flashing can take up to 10 minutes. Do not disconnect the cable or power off the device.
+### 3. If the device no longer boots
 
-When the script reports completion, leave the device connected for the next step.
-
-</details>
-
-<details>
-<summary>Step 3: Erase User Data (Mandatory)</summary>
-
-A full data wipe is required to ensure compatibility with the new Android 14 base and partition layout.
-
-1. In the same RG DS folder, run the erase script:  
-   - **Windows:** double-click `EraseUserData.bat`  
-   - **macOS/Linux:** run `sh EraseUserData.sh`  
-2. This will factory-reset the device and prepare it for GammaOS Next.  
-3. The process can take several minutes; the script will indicate when it is complete.
-
-Once this step is finished, you can safely disconnect the USB cable.
-
-</details>
-
-</details>
-
-<details>
-<summary>Step 4: Initial Boot and Setup</summary>
-
-1. Press the Power button once to reboot the device.  
-2. The first boot into GammaOS Next can take 1 to 3 minutes and may appear to hang at the Anbernic logo. This is normal while Android optimizes the system.  
-3. After boot completes:  
-   - Follow the standard Android setup flow.  
-   - The system will then run the GammaOS provisioning scripts (installing Daijisho, RetroArch, and other key components).  
-4. When provisioning is done, you will land on the GammaOS Next home screen.
-
-</details>
-
-<details>
-<summary>Troubleshooting Tips</summary>
-
-- **SD card install does not start flashing**
-  - Re-burn the image to the SD card and try again.
-  - Try a different SD card (some cards are unreliable or incompatible).
-  - Ensure you wrote the correct image (`*_SDCARDINSTALL.img`) and did not just copy the file onto the card.
-
-- **Device not detected by fastboot/fastbootd (Fastboot Install)**
-  - Reinstall ADB/Fastboot tools.
-  - Reinstall Unisoc drivers (Windows).
-  - Try `fastboot devices` to confirm the connection.
-  - Try a different USB cable and port.
-
-- **Fastboot flash script fails or hangs**
-  - Ensure no other fastboot instances are active.
-  - Re-extract the archive into a new folder and try again.
-  - Confirm you are running the scripts from your chosen edition folder (Lite or Full).
-
-- **Device stuck on boot logo after flashing**
-  - Fastboot method: re-run `EraseUserData.bat` or `sh EraseUserData.sh`.
-  - If you installed **Full** and performance is poor, re-install using **Lite**.
-
-For persistent issues, open a GitHub Issue with your device model, exact build name, and output from the flash scripts.
-
-</details>
-
-<details>
-<summary>Stock Firmware / Unbricking (Optional)</summary>
-
-If your device fails to boot or you want to return to stock:
-
-- Download the official Android firmware: https://win.anbernic.com/download/640.html
-- Follow these instructions to create your bootable SD card: https://github.com/TheGammaSqueeze/GammaOS-RK3566?tab=readme-ov-file#instructions---brand-new-install-flash-using-sd-card
+Write a plain **Firmware update card** (the fresh install route). It wipes user data, but it recovers a device that an interrupted update left unable to start.
 
 </details>
 
