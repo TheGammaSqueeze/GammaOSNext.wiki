@@ -1053,6 +1053,7 @@ The Anbernic RG DS runs GammaOS from its internal storage. A microSD card is onl
    - **Core** (recommended): `RG_DS_GammaOS_Core_v1.4.4.7z.001` and `.002`
    - **Lite**: `RG_DS_GammaOS_Lite_v1.4.4.7z.001` and `.002`
    - **Full** (Google apps): `RG_DS_GammaOS_Full_v1.4.4.7z.001` and `.002`
+   - **Core NO_OC_UV** (stock clocks and voltages, for units that crash or will not boot on the standard build): `RG_DS_GammaOS_Core_v1.4.4_NO_OC_UV.7z.001` and `.002`
    - All three boot into GammaOS Nano. Core has a lightweight Android underneath and is the best choice for this device. Lite carries the standard Android build without Google apps, and Full the standard Android build with Google apps, which is noticeably slower.
 
 3. **7-Zip**
