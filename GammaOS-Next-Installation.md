@@ -1097,18 +1097,40 @@ Use the build you are already on (Core to Core, Full to Full). Switching between
 
 ### 2. Over the air
 
-On the device, open **Quick Menu > Settings > System Update > Update via Internet**. The device checks for a newer build, downloads it and installs it in place. From storage instead: download the OTA zip on a PC, copy it to the **root of the device's internal storage**, then choose **Update via Storage Media** in the same menu.
-
-The current packages are:
-- Core: https://updates.gammaos.net/anbernicrgds/1.4.4/RG_DS_GammaOS_Core_v1.4.4-OTA.zip
-- Full: https://updates.gammaos.net/anbernicrgds/1.4.4/RG_DS_GammaOS_Full_v1.4.4-OTA.zip
-- Lite: https://updates.gammaos.net/anbernicrgds/1.4.4/RG_DS_GammaOS_Lite_v1.4.4-OTA.zip
+On the device, open **Quick Menu > Settings > System Update > Update via Internet**. The device checks for a newer build, downloads it and installs it in place. If you already have the OTA zip for your build, you can copy it to the **root of the device's internal storage** instead and choose **Update via Storage Media** in the same menu.
 
 The update is installed by the updater of the version you are on. The updater in v1.4.1 could fail part way through writing the bootloader and recovery, which this package carries, so if you are on v1.4.1 the update card route above is the safer one. From v1.4.4 on, every write is checked and a failed update stops instead of leaving a device that does not boot.
 
 ### 3. If the device no longer boots
 
 Write a plain **Firmware update card** (the fresh install route). It wipes user data, but it recovers a device that an interrupted update left unable to start.
+
+</details>
+
+<details>
+<summary>Installing v1.4.1 or older (including the public v1.4.0 release)</summary>
+
+> The steps above are for v1.4.4 and newer. Releases up to and including v1.4.1 ship a self-flashing SD card image instead, which is written with an ordinary imaging tool, not the Rockchip SD Tool.
+> This is a **fresh install**: it replaces whatever is on the internal storage and erases all user data on the device.
+
+**What you need**
+- The release, for example the public v1.4.0: https://github.com/TheGammaSqueeze/GammaOSNext/releases/tag/v1.4.0-ANBERNICRGDS. Download every part (`.7z.001`, `.002` and `.003`). The password is in the release notes once a release is public.
+- 7-Zip (or another archiver that handles split 7z archives).
+- An imaging tool: **balenaEtcher** or **Raspberry Pi Imager** (Windows, macOS and Linux), **Rufus** (Windows) or `dd` (macOS and Linux).
+- A microSD card of 8 GB or more. It is erased, and only carries the installer.
+
+**Steps**
+1. Put all the parts in the same folder, right-click the `.7z.001` and extract it with the password. You get a single `.img` file.
+2. Write the `.img` to the microSD card with your imaging tool. Do not just copy the file onto the card.
+3. Eject the card, power the RG DS off, insert the card and power on.
+4. The device flashes its internal storage from the card on its own. Leave it alone until it finishes.
+5. When it is done, power off and **remove the card**. The first boot can take 1 to 3 minutes and may sit on the Anbernic logo for a while; this is normal.
+
+**If it does not start flashing**
+- Write the image to the card again, or try a different card.
+- Make sure you wrote the `.img` to the card with an imaging tool and did not copy it as a file.
+
+Once installed, a supporter can move to the newest release over the air (**Quick Menu > Settings > System Update > Update via Internet**) or with a Rockchip SD Tool update card as described above.
 
 </details>
 
@@ -1508,10 +1530,7 @@ On the device, open **Quick Menu > Settings > System Update > Update via Interne
 
 ### 2. From storage, if the download will not run
 
-Download the OTA zip on a PC, copy it to the **root of the device's internal storage** (not the external SD card, which the updater does not scan), then choose **Update via Storage Media** in the same menu.
-
-The current package is:
-https://updates.gammaos.net/anbernicrgdsplus/1.4.3/RG_DS_Plus_GammaOS_Core_v1.4.3-OTA.zip
+Copy the OTA zip for your build to the **root of the device's internal storage** (not the external SD card, which the updater does not scan), then choose **Update via Storage Media** in the same menu.
 
 ### 3. Upgrade the card and keep your data (safest fallback)
 
