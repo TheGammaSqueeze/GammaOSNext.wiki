@@ -664,22 +664,21 @@ Grab it from here and follow the instructions: https://drive.google.com/drive/fo
 
 > ### Private beta
 >
-> GammaOS Next 1.5.0 for the Duo Lite is in a **private beta**. The packages are handed out to beta testers by the GammaOS team and are not on the public releases page yet. This is the first GammaOS release for the device, so there is no upgrade path from an older GammaOS: every install is a clean install and must end with the Erase User Data step.
+> GammaOS Next 1.5.0 for the Duo Lite is in a **private beta**. The packages are handed out to beta testers by the GammaOS team and are not on the public releases page yet. This is the first GammaOS release for the device, so there is no upgrade path from an older GammaOS: every install is a clean install and the flash script erases the device at the end.
+
+> **Read this first.** Installing wipes everything on the device: apps, saves, photos, files. Back up anything you want to keep. Keep the device charged above 50 percent and do not unplug it while a script is running. The whole install is done from your computer with one script and takes about fifteen minutes. No bootloader unlock is needed on this device.
 
 <details>
 <summary>Prerequisites</summary>
 
 - **Grab your release**
-   - Two editions, same GammaOS. Pick one:
-     - `RPDuoLite_GammaOSNext_Lite_v1.5.0_beta` - no Google apps or Play Store.
-     - `RPDuoLite_GammaOSNext_Full_v1.5.0_beta` - Google apps and the Play Store (MindTheGapps).
-   - The package also contains a step by step PDF, `Installation Guide.pdf`, which walks through everything below with more detail.
+   - The beta ships the Lite edition only: `RPDuoLite_GammaOSNext_Lite_v1.5.0_beta`, GammaOS Next without Google apps or the Play Store. Install apps from APK files or an app store of your choice.
 
 - **7-Zip**
-   - Install 7-Zip (or another archive tool capable of extracting split archives). You need it to combine and extract the `.7z.001/.002/...` files: put every part in the same folder, right-click the `.001` file, 7-Zip, Extract Here.
+   - Install 7-Zip (or another archive tool) to extract `RPDuoLite_GammaOSNext_Lite_v1.5.0_beta.7z`: right-click the file, 7-Zip, Extract Here. You get a folder with `FlashPartitions.bat` / `FlashPartitions.sh`, `EraseUserData.bat` / `EraseUserData.sh` and a `flash` folder with the partition images. Keep the folder structure as it is; the scripts look for the images in the `flash` folder next to them.
 
 - **ADB & Fastboot tools**
-  - **Windows:** install ADB & Fastboot++ from https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases (it also installs the USB driver the scripts need).
+  - **Windows:** install ADB & Fastboot++ from https://github.com/K3V1991/ADB-and-FastbootPlusPlus/releases/download/v1.1.1/ADB-and-Fastboot++_v1.1.1.msi (it also installs the USB driver the scripts need).
   - **macOS:** `brew install android-platform-tools`
   - **Linux:** your distribution's android platform tools package.
 
@@ -695,41 +694,40 @@ Grab it from here and follow the instructions: https://drive.google.com/drive/fo
 2. Run the Flash script from the extracted folder:
    - **Windows:** double-click `FlashPartitions.bat`
    - **macOS / Linux:** `bash FlashPartitions.sh`
-3. The script lists the connected device and asks you to confirm. It reboots the Duo Lite into fastbootd (both screens show a plain text menu) and flashes the partitions one after another. The system image is the long one, about three minutes; the whole script takes about ten.
-   - A few lines saying a partition could not be deleted are expected: those partitions do not exist on this device.
-4. When the script says the installation is complete, the device reboots on its own. Wait for it to come back before the next step.
+3. The script lists the connected device and asks you to confirm. It then reboots the Duo Lite into fastbootd, a flashing mode where both screens show a plain text menu, and flashes the partitions one after another. The system image is the long one, about three minutes; the whole script takes about ten.
+   - On the device the screens go black, then show the fastbootd text menu. Leave it alone; the script drives everything.
+   - A few lines in the script window saying a partition could not be deleted are expected: those partitions do not exist on this device.
+4. As its last step the script erases the user data, which removes the stock firmware's data that GammaOS cannot use. The device stays in fastbootd; the script does not reboot it.
 </details>
 
 <details>
-<summary>Step 2: Erase User Data (required)</summary>
+<summary>Step 2: Reboot the device</summary>
 
-1. Run the Erase script:
-   - **Windows:** double-click `EraseUserData.bat`
-   - **macOS / Linux:** `bash EraseUserData.sh`
-2. Confirm when asked. The script reboots the device into fastbootd if it is still booted, wipes the data and reboots again.
+1. When the script says the installation is complete, pick **Reboot system now** in the menu on the device: move with the volume keys and confirm with Power. From the computer, `fastboot reboot` does the same.
 
-This step is required on every install of this release: it removes the stock firmware's data, which GammaOS cannot use. Without it the first boot can hang or loop.
+You do not need the `EraseUserData` script for the install; the flash script already erased the device. Keep it for later: it resets a GammaOS install back to its first boot.
 </details>
 
 <details>
 <summary>First Boot</summary>
 
-- The first boot takes a few minutes while Android prepares its apps; the screens may stay dark or show the GammaOS logo for a while.
-- GammaOS Nano then starts and walks you through a short setup (language, Wi-Fi, time zone). Nano's home is on the top screen, its menu on the bottom screen.
-- Copy your games into the `ROMs` folders Nano creates, or over the network from Nano's settings. Open **Applications** on the home to start any installed app, and use **Boot Android** in Nano's settings for the regular Android desktop.
+- The very first boot may restart itself once a few seconds in: the bottom screen's display firmware is updated and the device reboots to bring the panel up cleanly. This is expected.
+- The GammaOS logo then shows on the top screen while a notice appears on the bottom screen. Read it and touch the bottom screen to continue.
+- GammaOS Nano walks you through a short setup: language and time zone first, then Wi-Fi. The Wi-Fi step waits for the first boot to finish in the background, which takes a couple of minutes on a fresh install; the wizard says so and continues on its own.
+- When setup finishes, Nano's home appears on the top screen with its menu on the bottom screen. Copy your games into the `ROMs` folders Nano creates, or over the network from Nano's settings. Open **Applications** on the home to start any installed app, and use **Boot Android** in Nano's settings for the regular Android desktop.
 </details>
 
 <details>
 <summary>Troubleshooting Tips</summary>
 
 - **The script says no device found**
-  - Check USB debugging is on and that you accepted the prompt on the device. Try another cable or port. `adb devices` should list the device.
+  - Check USB debugging is on and that you accepted the prompt on the device. Try another cable or port, and on Windows make sure ADB & Fastboot++ finished installing (it installs the driver). `adb devices` should list the device.
 - **The device is in fastbootd but the script cannot see it**
   - Windows needs a driver for the fastboot interface: in Device Manager, update the driver of the Android device with the warning sign and point it at the ADB & Fastboot++ installation (or let Windows search). `fastboot devices` should then list it.
 - **The script stopped half way**
   - Run it again from the start; every step is safe to repeat. A device sitting in fastbootd is detected and the script continues from there.
 - **Black screen or boot loop after flashing**
-  - Run `EraseUserData` and reboot. If it still loops, run `FlashPartitions` once more, then `EraseUserData`.
+  - Run `EraseUserData`, which erases the device again and reboots it. If it still loops, run `FlashPartitions` once more.
 - **Stuck in fastbootd**
   - Hold Power for about ten seconds, or run `fastboot reboot`.
 - **Other errors**
@@ -739,7 +737,16 @@ This step is required on every install of this release: it removes the stock fir
 <details>
 <summary>Stock Firmware (Optional)</summary>
 
-Retroid provides the stock firmware as a QFIL package, which restores every partition from a Windows PC and also recovers a device that no longer boots. Grab it from here and follow the instructions inside: https://drive.google.com/file/d/1m9FgGx1GpTGpptWJOGrJbe8c-BXPKRRd/view?usp=drive_link
+A stock restore package, `RPDuoLite_Stock_Backup_QFIL_20261004.7z`, is provided next to the GammaOS download. It is a backup of a Duo Lite's original firmware in QFIL form: it rewrites every partition from a Windows PC, brings back the original Retroid software and also recovers a device that no longer boots. It wipes the device completely.
+
+1. **Install the tools:** QFIL comes with Qualcomm's QPST suite; install it together with the Qualcomm USB driver (the device shows up as **Qualcomm HS-USB QDLoader 9008**).
+2. **Unpack the package** with 7-Zip. The folder holds `prog_firehose_ddr.elf`, `rawprogram0.xml`, `patch0.xml` and the partition images.
+3. **Enter EDL mode:**
+   - From a running GammaOS with USB debugging on: `adb reboot edl`
+   - A device that does not boot: power it off, hold **Volume Up + Volume Down** together and, still holding them, plug in the USB cable. Keep holding until Windows shows the QDLoader 9008 device.
+4. **Open QFIL:** Select Port and pick the QDLoader 9008 entry. Choose **Flat Build**. Under Select Programmer browse to `prog_firehose_ddr.elf`. Click Load XML and select `rawprogram0.xml`, then `patch0.xml`.
+5. **Configuration, FireHose Configuration:** Device Type `emmc`, Validation Mode `0 - No Validation`, Reset After Download ticked. Leave the rest at default.
+6. **Press Download.** The flash takes a few minutes and the device reboots into the stock Retroid software. GammaOS can be installed again at any time.
 </details>
 
 ## MANGMI Air X
