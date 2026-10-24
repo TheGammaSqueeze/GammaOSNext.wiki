@@ -697,13 +697,14 @@ Grab it from here and follow the instructions: https://drive.google.com/drive/fo
 3. The script lists the connected device and asks you to confirm. It then reboots the Duo Lite into fastbootd, a flashing mode where both screens show a plain text menu, and flashes the partitions one after another. The system image is the long one, about three minutes; the whole script takes about ten.
    - On the device the screens go black, then show the fastbootd text menu. Leave it alone; the script drives everything.
    - A few lines in the script window saying a partition could not be deleted are expected: those partitions do not exist on this device.
-4. As its last step the script erases the user data, which removes the stock firmware's data that GammaOS cannot use. The device stays in fastbootd; the script does not reboot it.
+4. As its last step the script arms a data wipe: on the next start the device erases its own data in recovery, which removes the stock firmware's data that GammaOS cannot use. The device stays in fastbootd; the script does not reboot it.
 </details>
 
 <details>
 <summary>Step 2: Reboot the device</summary>
 
 1. When the script says the installation is complete, pick **Reboot system now** in the menu on the device: move with the volume keys and confirm with Power. From the computer, `fastboot reboot` does the same.
+2. The device boots into recovery, erases itself (about half a minute), reboots again on its own and starts GammaOS.
 
 You do not need the `EraseUserData` script for the install; the flash script already erased the device. Keep it for later: it resets a GammaOS install back to its first boot.
 </details>
@@ -727,7 +728,7 @@ You do not need the `EraseUserData` script for the install; the flash script alr
 - **The script stopped half way**
   - Run it again from the start; every step is safe to repeat. A device sitting in fastbootd is detected and the script continues from there.
 - **Black screen or boot loop after flashing**
-  - Run `EraseUserData`, which erases the device again and reboots it. If it still loops, run `FlashPartitions` once more.
+  - Run `EraseUserData`: the device erases itself in recovery and reboots. If it still loops, run `FlashPartitions` once more.
 - **Stuck in fastbootd**
   - Hold Power for about ten seconds, or run `fastboot reboot`.
 - **Other errors**
